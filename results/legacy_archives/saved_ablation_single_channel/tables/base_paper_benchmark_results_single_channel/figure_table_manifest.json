@@ -1,0 +1,30 @@
+{
+  "figures": {
+    "dimension_scores": "/kaggle/working/TRIAGE/results/figures/base_paper_benchmark_results_single_channel/dimension_scores.png",
+    "difficulty_tiers": "/kaggle/working/TRIAGE/results/figures/base_paper_benchmark_results_single_channel/difficulty_tiers.png",
+    "latency_performance": "/kaggle/working/TRIAGE/results/figures/base_paper_benchmark_results_single_channel/latency_performance.png",
+    "latency_breakdown": "/kaggle/working/TRIAGE/results/figures/base_paper_benchmark_results_single_channel/latency_breakdown.png",
+    "citation_grounding": "/kaggle/working/TRIAGE/results/figures/base_paper_benchmark_results_single_channel/citation_grounding.png",
+    "methodology_pipeline": "/kaggle/working/TRIAGE/results/figures/base_paper_benchmark_results_single_channel/methodology_pipeline.png"
+  },
+  "tables": {
+    "table3_scores": "/kaggle/working/TRIAGE/results/tables/base_paper_benchmark_results_single_channel/table3_scores.csv",
+    "table4_win_rates": "/kaggle/working/TRIAGE/results/tables/base_paper_benchmark_results_single_channel/table4_win_rates.csv"
+  },
+  "figure_series": {
+    "win_rates": [],
+    "dimension_scores": [
+      {
+        "system": "HCAD-RAG",
+        "overall_score": 74.6,
+        "table": "table3_scores"
+      },
+      {
+        "system": "HCAD-RAG (Single-Channel)",
+        "overall_score": 73.5,
+        "table": "table3_scores"
+      }
+    ]
+  },
+  "consistency_problems": []
+}

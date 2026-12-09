@@ -1,0 +1,376 @@
+{
+  "run_manifest": {
+    "timestamp": "2026-11-28T21:14:05+0000",
+    "num_samples": 30,
+    "arms": {
+      "closed_book": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+      "bm25": "BM25 RAG (top-5)",
+      "dense": "Dense RAG (S-PubMedBERT, top-5)",
+      "hybrid": "Hybrid BM25+Dense RAG (RRF, top-5)",
+      "hcad": "HCAD-RAG"
+    },
+    "ablation_env": {},
+    "generator": {
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "label": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)"
+    },
+    "judges": [
+      {
+        "name": "ollama:mistral:7b-instruct-v0.3-q4_K_M",
+        "provider": "ollama",
+        "model": "mistral:7b-instruct-v0.3-q4_K_M",
+        "session_evaluations": 300,
+        "session_failures": 0
+      }
+    ],
+    "judge_selection": {
+      "model_index": "3",
+      "quant": "q4_K_M",
+      "ensemble_env": null
+    },
+    "hcad_evidence_config": {
+      "config_id": "evidence-v3|gen=llama3.1:8b-instruct-q4_K_M|dw=0.6|lw=0.2|pol=1|anchor=2@0.58|group=1|tm=static|tau=0.7963|exp=soft|mask=1|rv=1|ortho=0.7|gate=1|gmin=0.52|ce=0.2",
+      "dense_weight": 0.6,
+      "dense_anchor_k": 2,
+      "dense_anchor_min": 0.58,
+      "group_kg_facts": true
+    },
+    "judge_json_mode": true,
+    "latency_timed_runs": 3,
+    "bootstrap_resamples": 10000,
+    "prompt_mode": "zero_shot",
+    "random_seed": 42,
+    "question_pool": "test",
+    "question_set_id": "97617c8600a332e319c0a64143637ebfb4cf2ee189c2373f00086fd44daf6b38",
+    "gate_mode": "local-calibrated",
+    "tensor_mode": "static"
+  },
+  "latency_breakdown": {
+    "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "median": null
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0
+      },
+      "retrieval_stage_seconds": {},
+      "generation_seconds": {
+        "n": 30,
+        "mean": 28.259379495666554,
+        "std": 4.536740452531874,
+        "median": 29.02589650050004
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.39413496666666675,
+        "std": 0.03381143099959287,
+        "median": 0.38678049999999997
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 20.630714099899997,
+        "std": 3.9996798802875375,
+        "median": 21.2658255
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 281.0,
+        "std": 14.4937560872688,
+        "median": 279.0
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 662.5,
+        "std": 118.99224837111782,
+        "median": 682.0
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 32.21848769000555,
+        "std": 1.1843437351344919,
+        "median": 32.06953655620859
+      },
+      "abstention_rate": 0.0
+    },
+    "BM25 RAG (top-5)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.005743089777737018,
+        "std": 0.002108110562831705,
+        "median": 0.005618692333124878
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.005743089777737017,
+        "std": 0.0020935854915727207,
+        "median": 0.005640310499529733
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.008774273466694163,
+        "std": 0.004046572126862688,
+        "median": 0.008306781499413773
+      },
+      "retrieval_stage_seconds": {},
+      "generation_seconds": {
+        "n": 30,
+        "mean": 19.697576432199973,
+        "std": 4.785352503312021,
+        "median": 18.4411885505001
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.4896694666666667,
+        "std": 0.02690857510256859,
+        "median": 0.49302500000000005
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 19.164513866666667,
+        "std": 4.777381362242627,
+        "median": 17.908728
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 536.8,
+        "std": 30.4397652807118,
+        "median": 529.5
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 591.3666666666667,
+        "std": 148.59676594924505,
+        "median": 557.5
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 30.861696555029816,
+        "std": 1.1154931938185864,
+        "median": 30.730633068922984
+      },
+      "abstention_rate": 0.0
+    },
+    "Dense RAG (S-PubMedBERT, top-5)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.15078248321098928,
+        "std": 0.002287908784567731,
+        "median": 0.15057102966648017
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.15078248321098928,
+        "std": 0.004450015697274093,
+        "median": 0.14934332049961085
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.16499812673349273,
+        "std": 0.02488446088036125,
+        "median": 0.15762312649894739
+      },
+      "retrieval_stage_seconds": {},
+      "generation_seconds": {
+        "n": 30,
+        "mean": 19.804830819499998,
+        "std": 4.501387861811086,
+        "median": 17.87480500399988
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.41283876666666663,
+        "std": 0.02581280135458499,
+        "median": 0.414975
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 19.344009166666673,
+        "std": 4.498068987009196,
+        "median": 17.428987499999998
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 534.9666666666667,
+        "std": 32.70714709760495,
+        "median": 521.5
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 617.6666666666666,
+        "std": 142.76683023760089,
+        "median": 568.0
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 31.93963109161495,
+        "std": 0.6162919308807295,
+        "median": 31.852940076235015
+      },
+      "abstention_rate": 0.0
+    },
+    "Hybrid BM25+Dense RAG (RRF, top-5)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.16293622945550953,
+        "std": 0.00476014278011055,
+        "median": 0.16255963083328123
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.1629362294555095,
+        "std": 0.0071095924116349775,
+        "median": 0.1617591899994295
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.17421591650002785,
+        "std": 0.0102323970747511,
+        "median": 0.17033335849964715
+      },
+      "retrieval_stage_seconds": {},
+      "generation_seconds": {
+        "n": 30,
+        "mean": 19.990938889833387,
+        "std": 4.87871177528655,
+        "median": 19.780193243000213
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.40915396666666665,
+        "std": 0.026075735049623443,
+        "median": 0.410833
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 19.533534999966665,
+        "std": 4.875834703673505,
+        "median": 19.317026
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 534.4666666666667,
+        "std": 31.58648044854692,
+        "median": 522.0
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 623.0,
+        "std": 150.80176528739014,
+        "median": 613.5
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 31.94984660399608,
+        "std": 0.3472215985202815,
+        "median": 31.922737183045385
+      },
+      "abstention_rate": 0.0
+    },
+    "HCAD-RAG": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.1869472943666349,
+        "std": 0.16457113396769174,
+        "median": 0.14062440150003871
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.1869472943666349,
+        "std": 0.16279819134364473,
+        "median": 0.13857569350011545
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.4678573951003121,
+        "std": 0.2658986628784399,
+        "median": 0.3837207775004572
+      },
+      "retrieval_stage_seconds": {
+        "candidate_pool": {
+          "n": 30,
+          "mean": 0.08620320372219288,
+          "std": 0.1568389444392764,
+          "median": 0.03767829766669213
+        },
+        "decision_gate": {
+          "n": 30,
+          "mean": 8.45722000576643e-05,
+          "std": 1.584042175872938e-05,
+          "median": 8.444733308958044e-05
+        },
+        "query_understanding": {
+          "n": 30,
+          "mean": 0.017558895533299316,
+          "std": 0.003692731855632663,
+          "median": 0.017748189333512222
+        },
+        "scoring_and_filter": {
+          "n": 30,
+          "mean": 0.07646433407776386,
+          "std": 0.02612563737370368,
+          "median": 0.07349255166673174
+        },
+        "semantic_decoupling": {
+          "n": 30,
+          "mean": 0.006569731088832972,
+          "std": 0.0011045625384276238,
+          "median": 0.006400192666660587
+        }
+      },
+      "generation_seconds": {
+        "n": 30,
+        "mean": 20.353337211866908,
+        "std": 4.796617635605549,
+        "median": 20.156449711000278
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.4322247333,
+        "std": 0.07019401327826011,
+        "median": 0.4182245
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 19.8720326333,
+        "std": 4.803856813382101,
+        "median": 19.677546
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 561.8,
+        "std": 79.901404760859,
+        "median": 561.0
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 626.1333333333333,
+        "std": 148.31739808502792,
+        "median": 620.5
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 31.55438919935757,
+        "std": 0.3354346709412606,
+        "median": 31.494224335210124
+      },
+      "abstention_rate": 0.0
+    }
+  }
+}

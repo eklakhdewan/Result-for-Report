@@ -1,0 +1,160 @@
+{
+  "figures": {
+    "dimension_scores": "/kaggle/working/TRIAGE/results/figures/dimension_scores.png",
+    "difficulty_tiers": "/kaggle/working/TRIAGE/results/figures/difficulty_tiers.png",
+    "win_rates": "/kaggle/working/TRIAGE/results/figures/win_rates.png",
+    "latency_performance": "/kaggle/working/TRIAGE/results/figures/latency_performance.png",
+    "latency_breakdown": "/kaggle/working/TRIAGE/results/figures/latency_breakdown.png",
+    "citation_grounding": "/kaggle/working/TRIAGE/results/figures/citation_grounding.png",
+    "polarity_benchmark": "/kaggle/working/TRIAGE/results/figures/polarity_benchmark.png",
+    "hallucination::Dense RAG (S-PubMedBERT, top-5)": "/kaggle/working/TRIAGE/results/figures/hallucination_tiers_dense_rag_s-pubmedbert_top-5.png",
+    "hallucination::detector_granite3.3-8b": "/kaggle/working/TRIAGE/results/figures/hallucination_tiers_detector_granite3.3-8b.png",
+    "hallucination::HCAD-RAG": "/kaggle/working/TRIAGE/results/figures/hallucination_tiers_hcad-rag.png",
+    "hallucination_comparison": "/kaggle/working/TRIAGE/results/figures/hallucination_comparison.png",
+    "external_benchmarks": "/kaggle/working/TRIAGE/results/figures/external_benchmarks.png",
+    "methodology_pipeline": "/kaggle/working/TRIAGE/results/figures/methodology_pipeline.png"
+  },
+  "tables": {
+    "table3_scores": "/kaggle/working/TRIAGE/results/tables/table3_scores.csv",
+    "table4_win_rates": "/kaggle/working/TRIAGE/results/tables/table4_win_rates.csv"
+  },
+  "figure_series": {
+    "win_rates": [
+      {
+        "comparison": "hcad_vs_closed_book",
+        "win_pct": 63.33,
+        "tie_pct": 23.33,
+        "loss_pct": 13.33,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_bm25",
+        "win_pct": 46.67,
+        "tie_pct": 40.0,
+        "loss_pct": 13.33,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_dense",
+        "win_pct": 36.67,
+        "tie_pct": 50.0,
+        "loss_pct": 13.33,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_hybrid",
+        "win_pct": 20.0,
+        "tie_pct": 66.67,
+        "loss_pct": 13.33,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_reranker",
+        "win_pct": 40.0,
+        "tie_pct": 50.0,
+        "loss_pct": 10.0,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_graphrag",
+        "win_pct": 36.67,
+        "tie_pct": 43.33,
+        "loss_pct": 20.0,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_hcad_no_decoupling",
+        "win_pct": 26.67,
+        "tie_pct": 60.0,
+        "loss_pct": 13.33,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_hcad_no_gs",
+        "win_pct": 33.33,
+        "tie_pct": 40.0,
+        "loss_pct": 26.67,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_hcad_no_gate",
+        "win_pct": 23.33,
+        "tie_pct": 46.67,
+        "loss_pct": 30.0,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_hcad_no_aniso",
+        "win_pct": 33.33,
+        "tie_pct": 50.0,
+        "loss_pct": 16.67,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "dense_vs_closed_book",
+        "win_pct": 36.67,
+        "tie_pct": 30.0,
+        "loss_pct": 33.33,
+        "table": "table4_win_rates"
+      }
+    ],
+    "dimension_scores": [
+      {
+        "system": "Granite-3.3-8B (Zero-Retrieval / Closed-Book)",
+        "overall_score": 66.93,
+        "table": "table3_scores"
+      },
+      {
+        "system": "BM25 RAG (top-5)",
+        "overall_score": 74.83,
+        "table": "table3_scores"
+      },
+      {
+        "system": "Dense RAG (S-PubMedBERT, top-5)",
+        "overall_score": 75.23,
+        "table": "table3_scores"
+      },
+      {
+        "system": "Hybrid BM25+Dense RAG (RRF, top-5)",
+        "overall_score": 76.2,
+        "table": "table3_scores"
+      },
+      {
+        "system": "Cross-Encoder Rerank RAG (MedCPT, top-5)",
+        "overall_score": 75.47,
+        "table": "table3_scores"
+      },
+      {
+        "system": "GraphRAG (PrimeKG 2-hop + Dense, top-5)",
+        "overall_score": 78.2,
+        "table": "table3_scores"
+      },
+      {
+        "system": "HCAD-RAG",
+        "overall_score": 82.8,
+        "table": "table3_scores"
+      },
+      {
+        "system": "HCAD-RAG w/o Decoupling",
+        "overall_score": 81.8,
+        "table": "table3_scores"
+      },
+      {
+        "system": "HCAD-RAG w/o Soft Gram-Schmidt",
+        "overall_score": 80.57,
+        "table": "table3_scores"
+      },
+      {
+        "system": "HCAD-RAG w/o Anisotropic Weighting",
+        "overall_score": 82.33,
+        "table": "table3_scores"
+      },
+      {
+        "system": "HCAD-RAG w/o Decision Gate",
+        "overall_score": 81.87,
+        "table": "table3_scores"
+      }
+    ]
+  },
+  "consistency_problems": []
+}

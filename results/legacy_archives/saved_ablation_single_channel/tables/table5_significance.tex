@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lllllllllll}
+\toprule
+comparison & judge & n & mean\_a & mean\_b & mean\_diff & ci\_low & ci\_high & wilcoxon\_p & t\_test\_p & mcnemar\_p \\
+\midrule
+hcad\_vs\_closed\_book & consensus & 30 & 74.60 & 64.43 & 10.17 & 4.93 & 15.60 & 0.00 & 0.00 & 0.07 \\
+hcad\_vs\_closed\_book & ollama:qwen3:14b-q4\_K\_M & 30 & 74.60 & 64.43 & 10.17 & 4.93 & 15.60 & 0.00 & 0.00 & 0.07 \\
+hcad\_vs\_bm25 & consensus & 30 & 74.60 & 72.17 & 2.43 & -2.97 & 7.47 & 0.20 & 0.38 & 0.45 \\
+hcad\_vs\_bm25 & ollama:qwen3:14b-q4\_K\_M & 30 & 74.60 & 72.17 & 2.43 & -2.97 & 7.47 & 0.20 & 0.38 & 0.45 \\
+hcad\_vs\_dense & consensus & 30 & 74.60 & 74.47 & 0.13 & -4.47 & 4.53 & 0.91 & 0.96 & 1.00 \\
+hcad\_vs\_dense & ollama:qwen3:14b-q4\_K\_M & 30 & 74.60 & 74.47 & 0.13 & -4.47 & 4.53 & 0.91 & 0.96 & 1.00 \\
+hcad\_vs\_hybrid & consensus & 30 & 74.60 & 74.17 & 0.43 & -5.57 & 6.00 & 0.69 & 0.89 & 1.00 \\
+hcad\_vs\_hybrid & ollama:qwen3:14b-q4\_K\_M & 30 & 74.60 & 74.17 & 0.43 & -5.57 & 6.00 & 0.69 & 0.89 & 1.00 \\
+dense\_vs\_closed\_book & consensus & 30 & 74.47 & 64.43 & 10.03 & 3.67 & 16.60 & 0.01 & 0.01 & 0.15 \\
+dense\_vs\_closed\_book & ollama:qwen3:14b-q4\_K\_M & 30 & 74.47 & 64.43 & 10.03 & 3.67 & 16.60 & 0.01 & 0.01 & 0.15 \\
+\bottomrule
+\end{tabular}
+\caption{Paired significance tests on overall score}
+\label{tab:table5_significance}
+\end{table}

@@ -1,0 +1,396 @@
+{
+  "benchmark": "MIRAGE_MedQA_PubMedQA",
+  "n_per_dataset": 30,
+  "n_total": 60,
+  "generator": "llama3.1:8b-instruct-q4_K_M",
+  "arms": {
+    "closed_book": {
+      "overall_accuracy": {
+        "n": 60,
+        "mean": 0.55,
+        "ci_low": 0.4166666666666667,
+        "ci_high": 0.6666666666666666,
+        "std": 0.5016920522135438,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "retrieval_abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "by_dataset": {
+        "MedQA-USMLE": {
+          "n": 30,
+          "mean": 0.6,
+          "ci_low": 0.43333333333333335,
+          "ci_high": 0.7666666666666667,
+          "std": 0.4982728791224399,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "PubMedQA": {
+          "n": 30,
+          "mean": 0.5,
+          "ci_low": 0.3333333333333333,
+          "ci_high": 0.6666666666666666,
+          "std": 0.5085476277156078,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    },
+    "bm25": {
+      "overall_accuracy": {
+        "n": 60,
+        "mean": 0.48333333333333334,
+        "ci_low": 0.36666666666666664,
+        "ci_high": 0.6166666666666667,
+        "std": 0.5039392842990978,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "retrieval_abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "by_dataset": {
+        "MedQA-USMLE": {
+          "n": 30,
+          "mean": 0.6666666666666666,
+          "ci_low": 0.5,
+          "ci_high": 0.8333333333333334,
+          "std": 0.47946330148538413,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "PubMedQA": {
+          "n": 30,
+          "mean": 0.3,
+          "ci_low": 0.13333333333333333,
+          "ci_high": 0.4666666666666667,
+          "std": 0.46609159969939906,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    },
+    "dense": {
+      "overall_accuracy": {
+        "n": 60,
+        "mean": 0.5,
+        "ci_low": 0.38333333333333336,
+        "ci_high": 0.6333333333333333,
+        "std": 0.5042194840896107,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "retrieval_abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "by_dataset": {
+        "MedQA-USMLE": {
+          "n": 30,
+          "mean": 0.6333333333333333,
+          "ci_low": 0.4666666666666667,
+          "ci_high": 0.8,
+          "std": 0.4901325178535609,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "PubMedQA": {
+          "n": 30,
+          "mean": 0.36666666666666664,
+          "ci_low": 0.2,
+          "ci_high": 0.5333333333333333,
+          "std": 0.4901325178535609,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    },
+    "hybrid": {
+      "overall_accuracy": {
+        "n": 60,
+        "mean": 0.5,
+        "ci_low": 0.3829166666666704,
+        "ci_high": 0.6333333333333333,
+        "std": 0.5042194840896107,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "retrieval_abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "by_dataset": {
+        "MedQA-USMLE": {
+          "n": 30,
+          "mean": 0.6333333333333333,
+          "ci_low": 0.4666666666666667,
+          "ci_high": 0.8,
+          "std": 0.4901325178535609,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "PubMedQA": {
+          "n": 30,
+          "mean": 0.36666666666666664,
+          "ci_low": 0.2,
+          "ci_high": 0.5333333333333333,
+          "std": 0.4901325178535609,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    },
+    "reranker": {
+      "overall_accuracy": {
+        "n": 60,
+        "mean": 0.5166666666666667,
+        "ci_low": 0.4,
+        "ci_high": 0.65,
+        "std": 0.5039392842990978,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "retrieval_abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "by_dataset": {
+        "MedQA-USMLE": {
+          "n": 30,
+          "mean": 0.6666666666666666,
+          "ci_low": 0.5,
+          "ci_high": 0.8333333333333334,
+          "std": 0.4794633014853841,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "PubMedQA": {
+          "n": 30,
+          "mean": 0.36666666666666664,
+          "ci_low": 0.2,
+          "ci_high": 0.5333333333333333,
+          "std": 0.4901325178535609,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    },
+    "graphrag": {
+      "overall_accuracy": {
+        "n": 60,
+        "mean": 0.5,
+        "ci_low": 0.38333333333333336,
+        "ci_high": 0.6333333333333333,
+        "std": 0.5042194840896107,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "retrieval_abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "by_dataset": {
+        "MedQA-USMLE": {
+          "n": 30,
+          "mean": 0.6666666666666666,
+          "ci_low": 0.5,
+          "ci_high": 0.8333333333333334,
+          "std": 0.47946330148538413,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "PubMedQA": {
+          "n": 30,
+          "mean": 0.3333333333333333,
+          "ci_low": 0.16666666666666666,
+          "ci_high": 0.5,
+          "std": 0.47946330148538413,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    },
+    "hcad": {
+      "overall_accuracy": {
+        "n": 60,
+        "mean": 0.48333333333333334,
+        "ci_low": 0.36666666666666664,
+        "ci_high": 0.6166666666666667,
+        "std": 0.5039392842990978,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "retrieval_abstention_rate": {
+        "n": 60,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "by_dataset": {
+        "MedQA-USMLE": {
+          "n": 30,
+          "mean": 0.6333333333333333,
+          "ci_low": 0.4666666666666667,
+          "ci_high": 0.8,
+          "std": 0.4901325178535609,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "PubMedQA": {
+          "n": 30,
+          "mean": 0.3333333333333333,
+          "ci_low": 0.16666666666666666,
+          "ci_high": 0.5,
+          "std": 0.47946330148538413,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    }
+  },
+  "significance_mcnemar_accuracy": {
+    "hcad_vs_closed_book": {
+      "n01": 6,
+      "n10": 10,
+      "n_discordant": 16,
+      "p_value": 0.454498291015625,
+      "significant_at_05": false
+    },
+    "hcad_vs_bm25": {
+      "n01": 7,
+      "n10": 7,
+      "n_discordant": 14,
+      "p_value": 1.0,
+      "significant_at_05": false
+    },
+    "hcad_vs_dense": {
+      "n01": 5,
+      "n10": 6,
+      "n_discordant": 11,
+      "p_value": 1.0,
+      "significant_at_05": false
+    },
+    "hcad_vs_hybrid": {
+      "n01": 4,
+      "n10": 5,
+      "n_discordant": 9,
+      "p_value": 1.0,
+      "significant_at_05": false
+    },
+    "hcad_vs_reranker": {
+      "n01": 6,
+      "n10": 8,
+      "n_discordant": 14,
+      "p_value": 0.79052734375,
+      "significant_at_05": false
+    },
+    "hcad_vs_graphrag": {
+      "n01": 7,
+      "n10": 8,
+      "n_discordant": 15,
+      "p_value": 1.0,
+      "significant_at_05": false
+    }
+  },
+  "timestamp": "2026-12-04T13:20:26+0000"
+}

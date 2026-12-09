@@ -1,0 +1,36 @@
+{
+  "system": "Dense RAG (S-PubMedBERT, top-5)",
+  "evaluation_mode": "system_answers",
+  "num_samples": 200,
+  "num_classifications": 200,
+  "classifier_model": "qwen3:14b-q4_K_M",
+  "note": "system_answers mode classifies SYSTEM-GENERATED answers (RAG-mediated hallucination measurement).",
+  "overall": {
+    "n": 200,
+    "n_hallucinated": 166,
+    "n_faithful": 34,
+    "n_invalid": 0,
+    "hallucination_rate": 0.83
+  },
+  "easy": {
+    "n": 55,
+    "n_hallucinated": 45,
+    "n_faithful": 10,
+    "n_invalid": 0,
+    "hallucination_rate": 0.8182
+  },
+  "medium": {
+    "n": 69,
+    "n_hallucinated": 58,
+    "n_faithful": 11,
+    "n_invalid": 0,
+    "hallucination_rate": 0.8406
+  },
+  "hard": {
+    "n": 76,
+    "n_hallucinated": 63,
+    "n_faithful": 13,
+    "n_invalid": 0,
+    "hallucination_rate": 0.8289
+  }
+}

@@ -1,0 +1,6 @@
+system,comprehensiveness,diversity,empowerment,logical,readability,overall_score,overall_ci_low,overall_ci_high,n
+Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book),61.0,50.5,56.67,74.83,79.17,64.43,57.5,70.9,30
+BM25 RAG (top-5),70.5,53.83,71.17,81.5,83.83,72.17,67.13,76.93,30
+"Dense RAG (S-PubMedBERT, top-5)",71.5,56.17,74.67,83.83,86.17,74.47,69.63,78.7,30
+"Hybrid BM25+Dense RAG (RRF, top-5)",73.67,53.17,74.5,83.83,85.67,74.17,69.77,78.3,30
+HCAD-RAG,73.83,55.33,75.83,84.0,84.0,74.6,68.67,79.5,30

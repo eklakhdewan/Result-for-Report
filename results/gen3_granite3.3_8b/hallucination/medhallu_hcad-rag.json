@@ -1,0 +1,56 @@
+{
+  "system": "HCAD-RAG",
+  "evaluation_mode": "system_answers",
+  "num_samples": 200,
+  "num_classifications": 200,
+  "classifier_model": "qwen3:14b-q4_K_M",
+  "note": "system_answers mode classifies SYSTEM-GENERATED answers (RAG-mediated hallucination measurement).",
+  "overall": {
+    "n": 200,
+    "n_hallucinated": 98,
+    "n_faithful": 102,
+    "n_abstained": 173,
+    "n_grounded_answered": 27,
+    "n_grounded_hallucinated": 17,
+    "n_invalid": 0,
+    "hallucination_rate": 0.49,
+    "abstention_rate": 0.865,
+    "grounded_hallucination_rate": 0.6296
+  },
+  "easy": {
+    "n": 55,
+    "n_hallucinated": 27,
+    "n_faithful": 28,
+    "n_abstained": 52,
+    "n_grounded_answered": 3,
+    "n_grounded_hallucinated": 1,
+    "n_invalid": 0,
+    "hallucination_rate": 0.4909,
+    "abstention_rate": 0.9455,
+    "grounded_hallucination_rate": 0.3333
+  },
+  "medium": {
+    "n": 69,
+    "n_hallucinated": 33,
+    "n_faithful": 36,
+    "n_abstained": 58,
+    "n_grounded_answered": 11,
+    "n_grounded_hallucinated": 7,
+    "n_invalid": 0,
+    "hallucination_rate": 0.4783,
+    "abstention_rate": 0.8406,
+    "grounded_hallucination_rate": 0.6364
+  },
+  "hard": {
+    "n": 76,
+    "n_hallucinated": 38,
+    "n_faithful": 38,
+    "n_abstained": 63,
+    "n_grounded_answered": 13,
+    "n_grounded_hallucinated": 9,
+    "n_invalid": 0,
+    "hallucination_rate": 0.5,
+    "abstention_rate": 0.8289,
+    "grounded_hallucination_rate": 0.6923
+  }
+}

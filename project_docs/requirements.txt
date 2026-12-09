@@ -1,0 +1,46 @@
+# HCAD-RAG pinned environment (Python 3.12 tested)
+torch>=2.1
+sentence-transformers>=2.7,<4.0
+# spacy/thinc pinned to the tested pair: spacy 3.8.12+ rejects the 0.5.4 NER
+# model configs ('True' string where a bool is expected), silently dropping
+# scispacy NER to regex fallback. 3.8.11 + thinc 8.3.11 load them (verified).
+spacy==3.8.11
+thinc==8.3.11  # numpy 2.x ABI compatible build required
+scispacy>=0.6,<0.7
+faiss-cpu>=1.7.4
+transformers>=4.40,<5.0
+scikit-learn>=1.3
+scipy>=1.11  # Wilcoxon / paired t-test (src/evaluation/stats.py), BM25 sparse index
+# NOTE: numpy cannot be exact-pinned here - scispacy 0.6.2 declares
+# numpy<2.0, so the resolver would fail (ResolutionImpossible). The 2.x
+# force happens as a separate notebook install step; that step pins
+# numpy==2.5.4, the version every successful run used.
+numpy>=1.26
+murmurhash==1.0.12  # exact pin: newer murmurhash returns unsigned
+                     # 64-bit hashes that overflow the ssize_t keys in
+                     # spacy 3.8.11's tokenizer specials (PreshMap) -
+                     # the Oct 25 scispacy load failure
+pandas>=2.0
+networkx>=3.1,<4.0
+matplotlib>=3.8,<4.0
+tqdm>=4.66
+python-dotenv>=1.0
+wandb>=0.17
+chromadb==1.5.9
+ollama>=0.3
+datasets>=2.19
+joblib>=1.3
+huggingface_hub>=0.23
+requests>=2.31
+# SciSpacy biomedical NER models (BOTH required - per-model loading is fault-isolated).
+# The 0.5.4 model tarballs declare spacy<3.8 but run fine under 3.8 (tested);
+# install them with --no-deps in a separate command, see README Quick Start.
+# https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz
+# https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_jnlpba_md-0.5.4.tar.gz
+fastapi>=0.115
+pydantic>=2.0
+uvicorn[standard]>=0.30
+httpx>=0.27
+
+# Testing
+pytest>=8.0

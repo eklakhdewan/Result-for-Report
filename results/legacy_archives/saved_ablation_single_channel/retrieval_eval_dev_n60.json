@@ -1,0 +1,91 @@
+{
+  "pool": "dev",
+  "num_samples": 60,
+  "k": 5,
+  "baseline": {
+    "num_samples": 60,
+    "mean_ndcg_at_k": 0.6989,
+    "mean_recall_at_k": 0.79,
+    "gold_score_percentiles": {
+      "p25": 0.6177,
+      "n_gold_in_pool": 60
+    },
+    "presence_diagnostics": {
+      "query_missing_relation_frac": 0.4667,
+      "query_missing_modifier_frac": 0.05,
+      "candidate_missing_relation_frac": 0.0,
+      "candidate_missing_modifier_frac": 0.0402
+    }
+  },
+  "masking": {
+    "num_samples": 60,
+    "mean_ndcg_at_k": 0.6549,
+    "mean_recall_at_k": 0.7528,
+    "gold_score_percentiles": {
+      "p25": 0.6246,
+      "n_gold_in_pool": 60
+    },
+    "presence_diagnostics": {
+      "query_missing_relation_frac": 0.4667,
+      "query_missing_modifier_frac": 0.05,
+      "candidate_missing_relation_frac": 0.0,
+      "candidate_missing_modifier_frac": 0.0414
+    }
+  },
+  "masking_vocab": {
+    "num_samples": 60,
+    "mean_ndcg_at_k": 0.6189,
+    "mean_recall_at_k": 0.6758,
+    "gold_score_percentiles": {
+      "p25": 0.7019,
+      "n_gold_in_pool": 60
+    },
+    "presence_diagnostics": {
+      "query_missing_relation_frac": 0.4667,
+      "query_missing_modifier_frac": 0.05,
+      "candidate_missing_relation_frac": 0.0,
+      "candidate_missing_modifier_frac": 0.0414
+    }
+  },
+  "hybrid": {
+    "num_samples": 60,
+    "mean_ndcg_at_k": 0.9438,
+    "mean_recall_at_k": 0.9404,
+    "gold_score_percentiles": {
+      "p25": 0.8041,
+      "n_gold_in_pool": 60
+    },
+    "presence_diagnostics": {
+      "query_missing_relation_frac": 0.4667,
+      "query_missing_modifier_frac": 0.05,
+      "candidate_missing_relation_frac": 0.0,
+      "candidate_missing_modifier_frac": 0.0414
+    }
+  },
+  "tau_sat": 0.8041,
+  "full": {
+    "num_samples": 60,
+    "mean_ndcg_at_k": 0.9296,
+    "mean_recall_at_k": 0.9217,
+    "gold_score_percentiles": {
+      "p25": 0.8041,
+      "n_gold_in_pool": 60
+    },
+    "presence_diagnostics": {
+      "query_missing_relation_frac": 0.4667,
+      "query_missing_modifier_frac": 0.05,
+      "candidate_missing_relation_frac": 0.0,
+      "candidate_missing_modifier_frac": 0.0414
+    }
+  },
+  "delta_vs_baseline": {
+    "recall_at_k": 0.1317,
+    "ndcg_at_k": 0.2307
+  },
+  "go_stop": {
+    "required_delta_recall": -0.1,
+    "required_delta_ndcg": 0.0,
+    "decision": "GO",
+    "note": "Citation precision (>= 0.95) is validated by the test-pool confirmation run; this harness measures retrieval only."
+  }
+}

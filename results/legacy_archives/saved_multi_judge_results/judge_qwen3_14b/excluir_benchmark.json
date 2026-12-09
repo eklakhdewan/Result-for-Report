@@ -1,0 +1,178 @@
+{
+  "benchmark": "ExcluIR",
+  "dataset": "joey234/ExcluIR",
+  "split": "train",
+  "n_queries": 200,
+  "arms": {
+    "bm25": {
+      "n_queries": 200,
+      "exclusion_accuracy": {
+        "n": 200,
+        "mean": 0.545,
+        "ci_low": 0.475,
+        "ci_high": 0.615,
+        "std": 0.4992204979041207,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "polarity_error_rate": {
+        "n": 200,
+        "mean": 0.455,
+        "ci_low": 0.385,
+        "ci_high": 0.525,
+        "std": 0.49922049790412065,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "seconds": 0.18
+    },
+    "dense": {
+      "n_queries": 200,
+      "exclusion_accuracy": {
+        "n": 200,
+        "mean": 0.655,
+        "ci_low": 0.585,
+        "ci_high": 0.72,
+        "std": 0.47656117420937594,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "polarity_error_rate": {
+        "n": 200,
+        "mean": 0.345,
+        "ci_low": 0.28,
+        "ci_high": 0.415,
+        "std": 0.47656117420937594,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "seconds": 7.32
+    },
+    "hybrid": {
+      "n_queries": 200,
+      "exclusion_accuracy": {
+        "n": 200,
+        "mean": 0.545,
+        "ci_low": 0.475,
+        "ci_high": 0.615,
+        "std": 0.4992204979041207,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "polarity_error_rate": {
+        "n": 200,
+        "mean": 0.455,
+        "ci_low": 0.385,
+        "ci_high": 0.525,
+        "std": 0.49922049790412065,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "seconds": 7.29
+    },
+    "reranker": {
+      "n_queries": 200,
+      "exclusion_accuracy": {
+        "n": 200,
+        "mean": 0.61,
+        "ci_low": 0.54,
+        "ci_high": 0.675,
+        "std": 0.4889739025622274,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "polarity_error_rate": {
+        "n": 200,
+        "mean": 0.39,
+        "ci_low": 0.325,
+        "ci_high": 0.46,
+        "std": 0.4889739025622274,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "seconds": 7.07
+    },
+    "rel_prefix": {
+      "n_queries": 200,
+      "exclusion_accuracy": {
+        "n": 200,
+        "mean": 0.64,
+        "ci_low": 0.57,
+        "ci_high": 0.71,
+        "std": 0.4812045188324021,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "polarity_error_rate": {
+        "n": 200,
+        "mean": 0.36,
+        "ci_low": 0.29,
+        "ci_high": 0.43,
+        "std": 0.4812045188324021,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "seconds": 7.94
+    },
+    "hcad": {
+      "n_queries": 200,
+      "exclusion_accuracy": {
+        "n": 200,
+        "mean": 0.62,
+        "ci_low": 0.55,
+        "ci_high": 0.69,
+        "std": 0.48660447963206216,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "polarity_error_rate": {
+        "n": 200,
+        "mean": 0.38,
+        "ci_low": 0.31,
+        "ci_high": 0.45,
+        "std": 0.48660447963206216,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "seconds": 60.45
+    }
+  },
+  "significance_mcnemar_accuracy": {
+    "hcad_vs_bm25": {
+      "n01": 39,
+      "n10": 24,
+      "n_discordant": 63,
+      "p_value": 0.07692583360960925,
+      "significant_at_05": false
+    },
+    "hcad_vs_dense": {
+      "n01": 27,
+      "n10": 34,
+      "n_discordant": 61,
+      "p_value": 0.4426260049464714,
+      "significant_at_05": false
+    },
+    "hcad_vs_hybrid": {
+      "n01": 39,
+      "n10": 24,
+      "n_discordant": 63,
+      "p_value": 0.07692583360960925,
+      "significant_at_05": false
+    },
+    "hcad_vs_reranker": {
+      "n01": 35,
+      "n10": 33,
+      "n_discordant": 68,
+      "p_value": 0.9035973456835125,
+      "significant_at_05": false
+    },
+    "hcad_vs_rel_prefix": {
+      "n01": 30,
+      "n10": 34,
+      "n_discordant": 64,
+      "p_value": 0.707980754134764,
+      "significant_at_05": false
+    }
+  },
+  "timestamp": "2026-11-28T12:23:22+0000"
+}

@@ -1,0 +1,11 @@
+comparison,judge,n,mean_a,mean_b,mean_diff,ci_low,ci_high,wilcoxon_p,t_test_p,mcnemar_p
+hcad_vs_closed_book,consensus,30,74.6,64.43,10.17,4.93,15.6,0.0006,0.001,0.0703
+hcad_vs_closed_book,ollama:qwen3:14b-q4_K_M,30,74.6,64.43,10.17,4.93,15.6,0.0006,0.001,0.0703
+hcad_vs_bm25,consensus,30,74.6,72.17,2.43,-2.97,7.47,0.1977,0.3803,0.4531
+hcad_vs_bm25,ollama:qwen3:14b-q4_K_M,30,74.6,72.17,2.43,-2.97,7.47,0.1977,0.3803,0.4531
+hcad_vs_dense,consensus,30,74.6,74.47,0.13,-4.47,4.53,0.9098,0.9554,1.0
+hcad_vs_dense,ollama:qwen3:14b-q4_K_M,30,74.6,74.47,0.13,-4.47,4.53,0.9098,0.9554,1.0
+hcad_vs_hybrid,consensus,30,74.6,74.17,0.43,-5.57,6.0,0.688,0.8865,1.0
+hcad_vs_hybrid,ollama:qwen3:14b-q4_K_M,30,74.6,74.17,0.43,-5.57,6.0,0.688,0.8865,1.0
+dense_vs_closed_book,consensus,30,74.47,64.43,10.03,3.67,16.6,0.0091,0.0059,0.146
+dense_vs_closed_book,ollama:qwen3:14b-q4_K_M,30,74.47,64.43,10.03,3.67,16.6,0.0091,0.0059,0.146

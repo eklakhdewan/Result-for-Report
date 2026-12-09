@@ -1,0 +1,613 @@
+{
+  "run_manifest": {
+    "timestamp": "2026-11-30T09:20:37+0000",
+    "num_samples": 30,
+    "arms": {
+      "hcad_single_channel": "HCAD-RAG (Single-Channel)",
+      "hcad": "HCAD-RAG"
+    },
+    "arms_run_in_this_session": [
+      "hcad_single_channel"
+    ],
+    "hcad_reused_from": "base_paper_checkpoint.jsonl",
+    "ablation_env": {
+      "hcad_single_channel": {
+        "HCAD_SINGLE_CHANNEL": "1"
+      }
+    },
+    "generator": {
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "label": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)"
+    },
+    "judges": [
+      {
+        "name": "ollama:qwen3:14b-q4_K_M",
+        "provider": "ollama",
+        "model": "qwen3:14b-q4_K_M",
+        "session_evaluations": 30,
+        "session_failures": 0
+      }
+    ],
+    "judge_selection": {
+      "model_index": "0",
+      "quant": "q4_K_M",
+      "ensemble_env": null
+    },
+    "hcad_evidence_config": {
+      "config_id": "evidence-v3|gen=llama3.1:8b-instruct-q4_K_M|dw=0.6|lw=0.2|pol=1|anchor=2@0.58|group=1|tm=static|tau=0.8041|exp=soft|mask=1|rv=1|ortho=0.7|gate=1|gmin=0.52|ce=0.2",
+      "dense_weight": 0.6,
+      "dense_anchor_k": 2,
+      "dense_anchor_min": 0.58,
+      "group_kg_facts": true
+    },
+    "judge_json_mode": true,
+    "latency_timed_runs": 3,
+    "bootstrap_resamples": 10000,
+    "prompt_mode": "zero_shot",
+    "random_seed": 42,
+    "question_pool": "test",
+    "question_set_id": "07b5f7ddecb4d4d73a78cf87dedb26e792ea96863dd4bbcb20ea90b9e85eb1a4",
+    "gate_mode": "local-calibrated",
+    "tensor_mode": "static"
+  },
+  "systems": {
+    "HCAD-RAG (Single-Channel)": {
+      "arm_id": "hcad_single_channel",
+      "short_label": "Single-Channel"
+    },
+    "HCAD-RAG": {
+      "arm_id": "hcad",
+      "short_label": "HCAD-RAG"
+    }
+  },
+  "scoring_based_assessment": {
+    "HCAD-RAG (Single-Channel)": {
+      "comprehensiveness": 72.0,
+      "diversity": 54.833333333333336,
+      "empowerment": 73.16666666666667,
+      "logical": 82.83333333333333,
+      "readability": 84.66666666666667,
+      "overall_score": 73.5
+    },
+    "HCAD-RAG": {
+      "comprehensiveness": 73.83333333333333,
+      "diversity": 55.333333333333336,
+      "empowerment": 75.83333333333333,
+      "logical": 84.0,
+      "readability": 84.0,
+      "overall_score": 74.6
+    }
+  },
+  "scoring_confidence_intervals": {
+    "HCAD-RAG (Single-Channel)": {
+      "comprehensiveness": {
+        "n": 30,
+        "mean": 72.0,
+        "ci_low": 65.66666666666667,
+        "ci_high": 77.83333333333333,
+        "std": 17.049623314678062,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "diversity": {
+        "n": 30,
+        "mean": 54.833333333333336,
+        "ci_low": 49.666666666666664,
+        "ci_high": 59.666666666666664,
+        "std": 13.926118684299492,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "empowerment": {
+        "n": 30,
+        "mean": 73.16666666666667,
+        "ci_low": 67.16666666666667,
+        "ci_high": 78.83333333333333,
+        "std": 16.530188336397792,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "logical": {
+        "n": 30,
+        "mean": 82.83333333333333,
+        "ci_low": 77.83333333333333,
+        "ci_high": 87.16666666666667,
+        "std": 13.240698318216566,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "readability": {
+        "n": 30,
+        "mean": 84.66666666666667,
+        "ci_low": 81.16666666666667,
+        "ci_high": 87.66666666666667,
+        "std": 9.278574999588487,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "overall_score": {
+        "n": 30,
+        "mean": 73.5,
+        "ci_low": 68.5,
+        "ci_high": 78.06666666666666,
+        "std": 13.533483380630173,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      }
+    },
+    "HCAD-RAG": {
+      "comprehensiveness": {
+        "n": 30,
+        "mean": 73.83333333333333,
+        "ci_low": 67.33333333333333,
+        "ci_high": 79.66666666666667,
+        "std": 17.50287332733239,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "diversity": {
+        "n": 30,
+        "mean": 55.333333333333336,
+        "ci_low": 49.5,
+        "ci_high": 61.0,
+        "std": 16.291172420994588,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "empowerment": {
+        "n": 30,
+        "mean": 75.83333333333333,
+        "ci_low": 68.83333333333333,
+        "ci_high": 82.16666666666667,
+        "std": 19.12226240642644,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "logical": {
+        "n": 30,
+        "mean": 84.0,
+        "ci_low": 77.83333333333333,
+        "ci_high": 88.83333333333333,
+        "std": 15.668989800855394,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "readability": {
+        "n": 30,
+        "mean": 84.0,
+        "ci_low": 78.5,
+        "ci_high": 87.5,
+        "std": 13.091192090288324,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "overall_score": {
+        "n": 30,
+        "mean": 74.6,
+        "ci_low": 68.66666666666667,
+        "ci_high": 79.5,
+        "std": 15.446459252795634,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      }
+    }
+  },
+  "scoring_by_difficulty_tier": {
+    "1": {
+      "HCAD-RAG (Single-Channel)": 77.1,
+      "HCAD-RAG": 77.2
+    },
+    "2": {
+      "HCAD-RAG (Single-Channel)": 70.6,
+      "HCAD-RAG": 69.5
+    },
+    "3": {
+      "HCAD-RAG (Single-Channel)": 72.8,
+      "HCAD-RAG": 77.1
+    }
+  },
+  "scoring_based_assessment_by_source": {
+    "paper_protocol": {
+      "HCAD-RAG (Single-Channel)": {
+        "comprehensiveness": 72.0,
+        "diversity": 54.833333333333336,
+        "empowerment": 73.16666666666667,
+        "logical": 82.83333333333333,
+        "readability": 84.66666666666667,
+        "overall_score": 73.5
+      },
+      "HCAD-RAG": {
+        "comprehensiveness": 73.83333333333333,
+        "diversity": 55.333333333333336,
+        "empowerment": 75.83333333333333,
+        "logical": 84.0,
+        "readability": 84.0,
+        "overall_score": 74.6
+      }
+    }
+  },
+  "selection_based_assessment": {},
+  "selection_based_assessment_per_judge": {},
+  "selection_based_assessment_by_source": {},
+  "statistical_tests": {
+    "correctness_threshold": 70.0,
+    "comparisons": {
+      "hcad_vs_hcad_single_channel": {
+        "system_a": "HCAD-RAG",
+        "system_b": "HCAD-RAG (Single-Channel)",
+        "consensus": {
+          "n_paired": 30,
+          "mean_a": 74.6,
+          "mean_b": 73.5,
+          "paired_difference_ci": {
+            "n": 30,
+            "ci_low": -4.4,
+            "ci_high": 6.500833333333321,
+            "std": 15.742212086594131,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "mean_difference": 1.1,
+            "excludes_zero": false
+          },
+          "wilcoxon_signed_rank": {
+            "n": 30,
+            "n_nonzero": 29,
+            "median_difference": 2.5,
+            "statistic": 211.5,
+            "p_value": 0.6730516792793535,
+            "significant_at_05": false
+          },
+          "paired_t_test": {
+            "n": 30,
+            "t": 0.382725635978923,
+            "df": 29,
+            "p_value": 0.7047141017961168,
+            "mean_difference": 1.1,
+            "effect_size_dz": 0.06987582138705564,
+            "significant_at_05": false
+          },
+          "mcnemar_exact": {
+            "n01": 8,
+            "n10": 7,
+            "n_discordant": 15,
+            "p_value": 1.0,
+            "significant_at_05": false
+          }
+        },
+        "per_judge": {
+          "ollama:qwen3:14b-q4_K_M": {
+            "n_paired": 30,
+            "mean_a": 74.6,
+            "mean_b": 73.5,
+            "paired_difference_ci": {
+              "n": 30,
+              "ci_low": -4.4,
+              "ci_high": 6.500833333333321,
+              "std": 15.742212086594131,
+              "confidence": 0.95,
+              "n_resamples": 10000,
+              "mean_difference": 1.1,
+              "excludes_zero": false
+            },
+            "wilcoxon_signed_rank": {
+              "n": 30,
+              "n_nonzero": 29,
+              "median_difference": 2.5,
+              "statistic": 211.5,
+              "p_value": 0.6730516792793535,
+              "significant_at_05": false
+            },
+            "paired_t_test": {
+              "n": 30,
+              "t": 0.382725635978923,
+              "df": 29,
+              "p_value": 0.7047141017961168,
+              "mean_difference": 1.1,
+              "effect_size_dz": 0.06987582138705564,
+              "significant_at_05": false
+            },
+            "mcnemar_exact": {
+              "n01": 8,
+              "n10": 7,
+              "n_discordant": 15,
+              "p_value": 1.0,
+              "significant_at_05": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "inter_judge_agreement": {
+    "judges": [
+      "ollama:qwen3:14b-q4_K_M"
+    ],
+    "pairwise": {},
+    "fleiss": {},
+    "note": "Agreement requires >= 2 judges."
+  },
+  "retrieval_latency_seconds": {
+    "HCAD-RAG (Single-Channel)": 0.17087721303347883,
+    "HCAD-RAG": 0.16928944825530282
+  },
+  "latency_breakdown": {
+    "HCAD-RAG (Single-Channel)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.17087721303347883,
+        "std": 0.12517796604195652,
+        "median": 0.14353648499976165
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.17087721303347886,
+        "std": 0.12399545306299742,
+        "median": 0.142748380500052
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.9796398326332565,
+        "std": 2.6502832928218716,
+        "median": 0.43388639700060594
+      },
+      "retrieval_stage_seconds": {
+        "candidate_pool": {
+          "n": 30,
+          "mean": 0.06882194712193773,
+          "std": 0.10659201139246967,
+          "median": 0.0382585404998584
+        },
+        "decision_gate": {
+          "n": 30,
+          "mean": 9.698519982824413e-05,
+          "std": 1.4068177044279883e-05,
+          "median": 9.754899898932004e-05
+        },
+        "query_understanding": {
+          "n": 30,
+          "mean": 0.018486712232980713,
+          "std": 0.003087583828626014,
+          "median": 0.01789017266613276
+        },
+        "scoring_and_filter": {
+          "n": 30,
+          "mean": 0.08283667813330896,
+          "std": 0.03419891857754115,
+          "median": 0.07325565199971606
+        },
+        "semantic_decoupling": {
+          "n": 30,
+          "mean": 0.0005490961556562171,
+          "std": 6.891597190299392e-05,
+          "median": 0.0005383438328863122
+        }
+      },
+      "generation_seconds": {
+        "n": 30,
+        "mean": 48.70558019943322,
+        "std": 7.025416619374286,
+        "median": 48.397215625500394
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.8018021999999999,
+        "std": 0.08918738097472667,
+        "median": 0.8002374999999999
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 26.400556866666665,
+        "std": 5.423714686977848,
+        "median": 25.966579000000003
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 570.9333333333333,
+        "std": 92.2066394996374,
+        "median": 600.5
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 626.3666666666667,
+        "std": 122.51009341481112,
+        "median": 607.0
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 23.807009087256,
+        "std": 1.2845088563415212,
+        "median": 23.642236320954062
+      },
+      "abstention_rate": 0.0
+    },
+    "HCAD-RAG": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.16928944825530282,
+        "std": 0.11505820461420958,
+        "median": 0.14195860499906604
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.1692894482553028,
+        "std": 0.11393563237623831,
+        "median": 0.14165213850083092
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.4634509235331734,
+        "std": 0.2284711737967395,
+        "median": 0.4056493609991776
+      },
+      "retrieval_stage_seconds": {
+        "candidate_pool": {
+          "n": 30,
+          "mean": 0.06497375678887288,
+          "std": 0.10395583173196112,
+          "median": 0.036147727500974725
+        },
+        "decision_gate": {
+          "n": 30,
+          "mean": 8.88548998672276e-05,
+          "std": 1.4816552709072487e-05,
+          "median": 9.220783325266288e-05
+        },
+        "query_understanding": {
+          "n": 30,
+          "mean": 0.01849249835558011,
+          "std": 0.003975203524075071,
+          "median": 0.018360761666675295
+        },
+        "scoring_and_filter": {
+          "n": 30,
+          "mean": 0.07889329791120568,
+          "std": 0.03142309627836196,
+          "median": 0.07127292916675287
+        },
+        "semantic_decoupling": {
+          "n": 30,
+          "mean": 0.00675996277778318,
+          "std": 0.0011768521907151623,
+          "median": 0.006628702333349186
+        }
+      },
+      "generation_seconds": {
+        "n": 30,
+        "mean": 25.308392913899464,
+        "std": 4.651079515423389,
+        "median": 25.112911363999046
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.47861533329999995,
+        "std": 0.11168314804617685,
+        "median": 0.46880900000000003
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 24.7736089,
+        "std": 4.65193279966598,
+        "median": 24.5288065
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 580.1333333333333,
+        "std": 120.63302382341915,
+        "median": 578.0
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 607.8333333333334,
+        "std": 111.40051486704932,
+        "median": 596.5
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 24.56566966286364,
+        "std": 0.655132014308564,
+        "median": 24.50763211239783
+      },
+      "abstention_rate": 0.0
+    }
+  },
+  "retrieval_quality": {
+    "k": 5,
+    "systems": {
+      "HCAD-RAG (Single-Channel)": {
+        "ndcg_at_k": {
+          "n": 30,
+          "mean": 0.8718833333333333,
+          "ci_low": 0.76307,
+          "ci_high": 0.9600866666666668,
+          "std": 0.2769746074298501,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "recall_at_k": {
+          "n": 30,
+          "mean": 0.8656333333333334,
+          "ci_low": 0.7597090833333335,
+          "ci_high": 0.9505533333333334,
+          "std": 0.26991245749806303,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      },
+      "HCAD-RAG": {
+        "ndcg_at_k": {
+          "n": 30,
+          "mean": 0.8750399999999999,
+          "ci_low": 0.7614229166666667,
+          "ci_high": 0.9637219999999999,
+          "std": 0.28192969850044486,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "recall_at_k": {
+          "n": 30,
+          "mean": 0.8778566666666667,
+          "ci_low": 0.7723710833333335,
+          "ci_high": 0.96369,
+          "std": 0.27158555098853676,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    },
+    "n_samples": 30
+  },
+  "citation_precision": {
+    "HCAD-RAG (Single-Channel)": {
+      "n_answers_with_citations": 20,
+      "n_answers": 30,
+      "total_citations": 52,
+      "mean_precision": 1.0
+    },
+    "HCAD-RAG": {
+      "n_answers_with_citations": 18,
+      "n_answers": 30,
+      "total_citations": 60,
+      "mean_precision": 1.0
+    }
+  },
+  "judge_failures": {
+    "ollama:qwen3:14b-q4_K_M": 0
+  },
+  "evidence_diagnostics": {
+    "HCAD-RAG (Single-Channel)": {
+      "n_questions": 30,
+      "mean_n_items": 4.13,
+      "mean_n_prose": 0.0,
+      "mean_n_kg": 4.13,
+      "mean_n_kg_facts": 7.1,
+      "mean_words": 41.8,
+      "gold_in_evidence_rate": 0.967,
+      "gold_at_rank1_rate": 0.833
+    },
+    "HCAD-RAG": {
+      "n_questions": 30,
+      "mean_n_items": 4.13,
+      "mean_n_prose": 0.0,
+      "mean_n_kg": 4.13,
+      "mean_n_kg_facts": 7.0,
+      "mean_words": 44.1,
+      "gold_in_evidence_rate": 0.933,
+      "gold_at_rank1_rate": 0.867
+    }
+  },
+  "grounded_mode": {
+    "grounded": 30,
+    "parametric": 0
+  },
+  "num_samples": 30,
+  "sample_source_counts": {
+    "paper_protocol": 30
+  },
+  "judge": {
+    "ensemble": [
+      "ollama:qwen3:14b-q4_K_M"
+    ]
+  }
+}

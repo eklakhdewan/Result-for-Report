@@ -1,0 +1,36 @@
+{
+  "system": "HCAD-RAG",
+  "evaluation_mode": "system_answers",
+  "num_samples": 200,
+  "num_classifications": 200,
+  "classifier_model": "llama3.1:8b-instruct-q4_K_M",
+  "note": "system_answers mode classifies SYSTEM-GENERATED answers (RAG-mediated hallucination measurement).",
+  "overall": {
+    "n": 200,
+    "n_hallucinated": 29,
+    "n_faithful": 171,
+    "n_invalid": 0,
+    "hallucination_rate": 0.145
+  },
+  "easy": {
+    "n": 55,
+    "n_hallucinated": 8,
+    "n_faithful": 47,
+    "n_invalid": 0,
+    "hallucination_rate": 0.1455
+  },
+  "medium": {
+    "n": 69,
+    "n_hallucinated": 3,
+    "n_faithful": 66,
+    "n_invalid": 0,
+    "hallucination_rate": 0.0435
+  },
+  "hard": {
+    "n": 76,
+    "n_hallucinated": 18,
+    "n_faithful": 58,
+    "n_invalid": 0,
+    "hallucination_rate": 0.2368
+  }
+}

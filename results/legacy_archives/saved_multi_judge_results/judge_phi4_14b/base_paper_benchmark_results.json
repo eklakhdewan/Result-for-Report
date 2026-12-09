@@ -1,0 +1,2983 @@
+{
+  "run_manifest": {
+    "timestamp": "2026-11-29T12:53:06+0000",
+    "num_samples": 30,
+    "arms": {
+      "closed_book": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+      "bm25": "BM25 RAG (top-5)",
+      "dense": "Dense RAG (S-PubMedBERT, top-5)",
+      "hybrid": "Hybrid BM25+Dense RAG (RRF, top-5)",
+      "hcad": "HCAD-RAG"
+    },
+    "ablation_env": {},
+    "generator": {
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "label": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)"
+    },
+    "judges": [
+      {
+        "name": "ollama:phi4:14b-q4_K_M",
+        "provider": "ollama",
+        "model": "phi4:14b-q4_K_M",
+        "session_evaluations": 300,
+        "session_failures": 0
+      }
+    ],
+    "judge_selection": {
+      "model_index": "2",
+      "quant": "q4_K_M",
+      "ensemble_env": null
+    },
+    "hcad_evidence_config": {
+      "config_id": "evidence-v3|gen=llama3.1:8b-instruct-q4_K_M|dw=0.6|lw=0.2|pol=1|anchor=2@0.58|group=1|tm=static|tau=0.8125|exp=soft|mask=1|rv=1|ortho=0.7|gate=1|gmin=0.52|ce=0.2",
+      "dense_weight": 0.6,
+      "dense_anchor_k": 2,
+      "dense_anchor_min": 0.58,
+      "group_kg_facts": true
+    },
+    "judge_json_mode": true,
+    "latency_timed_runs": 3,
+    "bootstrap_resamples": 10000,
+    "prompt_mode": "zero_shot",
+    "random_seed": 42,
+    "question_pool": "test",
+    "question_set_id": "46c0d5c8f090fbad2d6f89779bd48ee19fab7124c03d2d40baf094f8f1ed4529",
+    "gate_mode": "local-calibrated",
+    "tensor_mode": "static"
+  },
+  "systems": {
+    "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": {
+      "arm_id": "closed_book",
+      "short_label": "Llama-3.1-8B (Closed-Book)"
+    },
+    "BM25 RAG (top-5)": {
+      "arm_id": "bm25",
+      "short_label": "BM25"
+    },
+    "Dense RAG (S-PubMedBERT, top-5)": {
+      "arm_id": "dense",
+      "short_label": "Dense"
+    },
+    "Hybrid BM25+Dense RAG (RRF, top-5)": {
+      "arm_id": "hybrid",
+      "short_label": "Hybrid"
+    },
+    "HCAD-RAG": {
+      "arm_id": "hcad",
+      "short_label": "HCAD-RAG"
+    }
+  },
+  "scoring_based_assessment": {
+    "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": {
+      "comprehensiveness": 78.16666666666667,
+      "diversity": 69.0,
+      "empowerment": 70.0,
+      "logical": 85.5,
+      "readability": 85.0,
+      "overall_score": 77.53333333333333
+    },
+    "BM25 RAG (top-5)": {
+      "comprehensiveness": 78.83333333333333,
+      "diversity": 67.0,
+      "empowerment": 78.5,
+      "logical": 85.66666666666667,
+      "readability": 85.5,
+      "overall_score": 79.1
+    },
+    "Dense RAG (S-PubMedBERT, top-5)": {
+      "comprehensiveness": 80.33333333333333,
+      "diversity": 69.16666666666667,
+      "empowerment": 80.33333333333333,
+      "logical": 85.16666666666667,
+      "readability": 85.83333333333333,
+      "overall_score": 80.16666666666667
+    },
+    "Hybrid BM25+Dense RAG (RRF, top-5)": {
+      "comprehensiveness": 79.16666666666667,
+      "diversity": 66.33333333333333,
+      "empowerment": 78.5,
+      "logical": 84.66666666666667,
+      "readability": 85.0,
+      "overall_score": 78.73333333333333
+    },
+    "HCAD-RAG": {
+      "comprehensiveness": 78.33333333333333,
+      "diversity": 67.83333333333333,
+      "empowerment": 78.0,
+      "logical": 83.83333333333333,
+      "readability": 85.66666666666667,
+      "overall_score": 78.73333333333333
+    }
+  },
+  "scoring_confidence_intervals": {
+    "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": {
+      "comprehensiveness": {
+        "n": 30,
+        "mean": 78.16666666666667,
+        "ci_low": 72.33333333333333,
+        "ci_high": 82.66666666666667,
+        "std": 14.883648360054304,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "diversity": {
+        "n": 30,
+        "mean": 69.0,
+        "ci_low": 64.0,
+        "ci_high": 72.5,
+        "std": 12.345598126597524,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "empowerment": {
+        "n": 30,
+        "mean": 70.0,
+        "ci_low": 63.666666666666664,
+        "ci_high": 75.16666666666667,
+        "std": 16.452648880116957,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "logical": {
+        "n": 30,
+        "mean": 85.5,
+        "ci_low": 81.5,
+        "ci_high": 88.33333333333333,
+        "std": 9.856732339563305,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "readability": {
+        "n": 30,
+        "mean": 85.0,
+        "ci_low": 82.83333333333333,
+        "ci_high": 86.5,
+        "std": 5.252257314388902,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "overall_score": {
+        "n": 30,
+        "mean": 77.53333333333333,
+        "ci_low": 73.06666666666666,
+        "ci_high": 80.73333333333333,
+        "std": 11.04140587417023,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      }
+    },
+    "BM25 RAG (top-5)": {
+      "comprehensiveness": {
+        "n": 30,
+        "mean": 78.83333333333333,
+        "ci_low": 74.5,
+        "ci_high": 82.5,
+        "std": 11.271212440773951,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "diversity": {
+        "n": 30,
+        "mean": 67.0,
+        "ci_low": 62.166666666666664,
+        "ci_high": 71.0,
+        "std": 12.498275743146497,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "empowerment": {
+        "n": 30,
+        "mean": 78.5,
+        "ci_low": 73.66666666666667,
+        "ci_high": 82.66666666666667,
+        "std": 12.942179105544785,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "logical": {
+        "n": 30,
+        "mean": 85.66666666666667,
+        "ci_low": 82.83333333333333,
+        "ci_high": 88.0,
+        "std": 7.279320417946063,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "readability": {
+        "n": 30,
+        "mean": 85.5,
+        "ci_low": 84.0,
+        "ci_high": 86.83333333333333,
+        "std": 4.015057864486191,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "overall_score": {
+        "n": 30,
+        "mean": 79.1,
+        "ci_low": 75.63333333333334,
+        "ci_high": 81.9,
+        "std": 9.037660667718587,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      }
+    },
+    "Dense RAG (S-PubMedBERT, top-5)": {
+      "comprehensiveness": {
+        "n": 30,
+        "mean": 80.33333333333333,
+        "ci_low": 76.5,
+        "ci_high": 83.33333333333333,
+        "std": 9.732042112432566,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "diversity": {
+        "n": 30,
+        "mean": 69.16666666666667,
+        "ci_low": 65.0,
+        "ci_high": 72.5,
+        "std": 10.834438493584445,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "empowerment": {
+        "n": 30,
+        "mean": 80.33333333333333,
+        "ci_low": 74.83333333333333,
+        "ci_high": 84.33749999999993,
+        "std": 13.767361035618173,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "logical": {
+        "n": 30,
+        "mean": 85.16666666666667,
+        "ci_low": 80.66666666666667,
+        "ci_high": 88.0,
+        "std": 11.02374657300081,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "readability": {
+        "n": 30,
+        "mean": 85.83333333333333,
+        "ci_low": 83.5,
+        "ci_high": 87.5,
+        "std": 5.736052549495578,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "overall_score": {
+        "n": 30,
+        "mean": 80.16666666666667,
+        "ci_low": 76.3,
+        "ci_high": 82.9,
+        "std": 9.588366993873118,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      }
+    },
+    "Hybrid BM25+Dense RAG (RRF, top-5)": {
+      "comprehensiveness": {
+        "n": 30,
+        "mean": 79.16666666666667,
+        "ci_low": 74.0,
+        "ci_high": 82.66666666666667,
+        "std": 12.531569330497176,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "diversity": {
+        "n": 30,
+        "mean": 66.33333333333333,
+        "ci_low": 61.166666666666664,
+        "ci_high": 70.16666666666667,
+        "std": 12.994251602637364,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "empowerment": {
+        "n": 30,
+        "mean": 78.5,
+        "ci_low": 72.16666666666667,
+        "ci_high": 83.16666666666667,
+        "std": 15.710198752007761,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "logical": {
+        "n": 30,
+        "mean": 84.66666666666667,
+        "ci_low": 80.0,
+        "ci_high": 87.83333333333333,
+        "std": 11.442007701006194,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "readability": {
+        "n": 30,
+        "mean": 85.0,
+        "ci_low": 82.83333333333333,
+        "ci_high": 86.5,
+        "std": 5.252257314388902,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "overall_score": {
+        "n": 30,
+        "mean": 78.73333333333333,
+        "ci_low": 74.16666666666667,
+        "ci_high": 81.93333333333334,
+        "std": 11.270753526604654,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      }
+    },
+    "HCAD-RAG": {
+      "comprehensiveness": {
+        "n": 30,
+        "mean": 78.33333333333333,
+        "ci_low": 73.0,
+        "ci_high": 82.5,
+        "std": 13.603583030377246,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "diversity": {
+        "n": 30,
+        "mean": 67.83333333333333,
+        "ci_low": 62.333333333333336,
+        "ci_high": 71.83333333333333,
+        "std": 13.498616361618732,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "empowerment": {
+        "n": 30,
+        "mean": 78.0,
+        "ci_low": 71.66666666666667,
+        "ci_high": 82.66666666666667,
+        "std": 15.624913792865636,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "logical": {
+        "n": 30,
+        "mean": 83.83333333333333,
+        "ci_low": 79.33333333333333,
+        "ci_high": 87.0,
+        "std": 11.19446702411611,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "readability": {
+        "n": 30,
+        "mean": 85.66666666666667,
+        "ci_low": 83.33333333333333,
+        "ci_high": 87.33333333333333,
+        "std": 5.6832077715593545,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      },
+      "overall_score": {
+        "n": 30,
+        "mean": 78.73333333333333,
+        "ci_low": 74.09916666666666,
+        "ci_high": 81.96666666666667,
+        "std": 11.461880851050502,
+        "confidence": 0.95,
+        "n_resamples": 10000
+      }
+    }
+  },
+  "scoring_by_difficulty_tier": {
+    "1": {
+      "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": 78.2,
+      "BM25 RAG (top-5)": 79.6,
+      "Dense RAG (S-PubMedBERT, top-5)": 82.3,
+      "Hybrid BM25+Dense RAG (RRF, top-5)": 81.9,
+      "HCAD-RAG": 79.8
+    },
+    "2": {
+      "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": 79.9,
+      "BM25 RAG (top-5)": 80.6,
+      "Dense RAG (S-PubMedBERT, top-5)": 77.1,
+      "Hybrid BM25+Dense RAG (RRF, top-5)": 80.3,
+      "HCAD-RAG": 81.1
+    },
+    "3": {
+      "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": 74.5,
+      "BM25 RAG (top-5)": 77.1,
+      "Dense RAG (S-PubMedBERT, top-5)": 81.1,
+      "Hybrid BM25+Dense RAG (RRF, top-5)": 74.0,
+      "HCAD-RAG": 75.3
+    }
+  },
+  "scoring_based_assessment_by_source": {
+    "paper_protocol": {
+      "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": {
+        "comprehensiveness": 78.16666666666667,
+        "diversity": 69.0,
+        "empowerment": 70.0,
+        "logical": 85.5,
+        "readability": 85.0,
+        "overall_score": 77.53333333333333
+      },
+      "BM25 RAG (top-5)": {
+        "comprehensiveness": 78.83333333333333,
+        "diversity": 67.0,
+        "empowerment": 78.5,
+        "logical": 85.66666666666667,
+        "readability": 85.5,
+        "overall_score": 79.1
+      },
+      "Dense RAG (S-PubMedBERT, top-5)": {
+        "comprehensiveness": 80.33333333333333,
+        "diversity": 69.16666666666667,
+        "empowerment": 80.33333333333333,
+        "logical": 85.16666666666667,
+        "readability": 85.83333333333333,
+        "overall_score": 80.16666666666667
+      },
+      "Hybrid BM25+Dense RAG (RRF, top-5)": {
+        "comprehensiveness": 79.16666666666667,
+        "diversity": 66.33333333333333,
+        "empowerment": 78.5,
+        "logical": 84.66666666666667,
+        "readability": 85.0,
+        "overall_score": 78.73333333333333
+      },
+      "HCAD-RAG": {
+        "comprehensiveness": 78.33333333333333,
+        "diversity": 67.83333333333333,
+        "empowerment": 78.0,
+        "logical": 83.83333333333333,
+        "readability": 85.66666666666667,
+        "overall_score": 78.73333333333333
+      }
+    }
+  },
+  "selection_based_assessment": {
+    "hcad_vs_closed_book": {
+      "system_a": "HCAD-RAG",
+      "system_b": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+      "n": 30,
+      "n_missing_verdicts": 0,
+      "overall": {
+        "n": 30,
+        "wins": 8,
+        "ties": 15,
+        "losses": 7,
+        "win_pct": 26.666666666666668,
+        "tie_pct": 50.0,
+        "loss_pct": 23.333333333333332
+      },
+      "criteria": {
+        "comprehensiveness": {
+          "n": 30,
+          "wins": 3,
+          "ties": 22,
+          "losses": 5,
+          "win_pct": 10.0,
+          "tie_pct": 73.33333333333333,
+          "loss_pct": 16.666666666666664
+        },
+        "empowerment": {
+          "n": 30,
+          "wins": 6,
+          "ties": 17,
+          "losses": 7,
+          "win_pct": 20.0,
+          "tie_pct": 56.666666666666664,
+          "loss_pct": 23.333333333333332
+        },
+        "accuracy": {
+          "n": 30,
+          "wins": 9,
+          "ties": 12,
+          "losses": 9,
+          "win_pct": 30.0,
+          "tie_pct": 40.0,
+          "loss_pct": 30.0
+        },
+        "relevance": {
+          "n": 30,
+          "wins": 11,
+          "ties": 8,
+          "losses": 11,
+          "win_pct": 36.666666666666664,
+          "tie_pct": 26.666666666666668,
+          "loss_pct": 36.666666666666664
+        },
+        "coherence": {
+          "n": 30,
+          "wins": 6,
+          "ties": 16,
+          "losses": 8,
+          "win_pct": 20.0,
+          "tie_pct": 53.333333333333336,
+          "loss_pct": 26.666666666666668
+        },
+        "clarity": {
+          "n": 30,
+          "wins": 7,
+          "ties": 11,
+          "losses": 12,
+          "win_pct": 23.333333333333332,
+          "tie_pct": 36.666666666666664,
+          "loss_pct": 40.0
+        },
+        "logical": {
+          "n": 30,
+          "wins": 6,
+          "ties": 16,
+          "losses": 8,
+          "win_pct": 20.0,
+          "tie_pct": 53.333333333333336,
+          "loss_pct": 26.666666666666668
+        },
+        "flexibility": {
+          "n": 30,
+          "wins": 2,
+          "ties": 26,
+          "losses": 2,
+          "win_pct": 6.666666666666667,
+          "tie_pct": 86.66666666666667,
+          "loss_pct": 6.666666666666667
+        }
+      },
+      "decisive_win_rate_pct": 53.333333333333336,
+      "target_system": "HCAD-RAG",
+      "overall_win_rate_pct": 26.666666666666668,
+      "tie_rate_pct": 50.0,
+      "loss_rate_pct": 23.333333333333332,
+      "criteria_win_rates_pct": {
+        "comprehensiveness": 10.0,
+        "empowerment": 20.0,
+        "accuracy": 30.0,
+        "relevance": 36.666666666666664,
+        "coherence": 20.0,
+        "clarity": 23.333333333333332,
+        "logical": 20.0,
+        "flexibility": 6.666666666666667
+      }
+    },
+    "hcad_vs_bm25": {
+      "system_a": "HCAD-RAG",
+      "system_b": "BM25 RAG (top-5)",
+      "n": 30,
+      "n_missing_verdicts": 0,
+      "overall": {
+        "n": 30,
+        "wins": 5,
+        "ties": 19,
+        "losses": 6,
+        "win_pct": 16.666666666666664,
+        "tie_pct": 63.33333333333333,
+        "loss_pct": 20.0
+      },
+      "criteria": {
+        "comprehensiveness": {
+          "n": 30,
+          "wins": 2,
+          "ties": 25,
+          "losses": 3,
+          "win_pct": 6.666666666666667,
+          "tie_pct": 83.33333333333334,
+          "loss_pct": 10.0
+        },
+        "empowerment": {
+          "n": 30,
+          "wins": 4,
+          "ties": 20,
+          "losses": 6,
+          "win_pct": 13.333333333333334,
+          "tie_pct": 66.66666666666666,
+          "loss_pct": 20.0
+        },
+        "accuracy": {
+          "n": 30,
+          "wins": 4,
+          "ties": 18,
+          "losses": 8,
+          "win_pct": 13.333333333333334,
+          "tie_pct": 60.0,
+          "loss_pct": 26.666666666666668
+        },
+        "relevance": {
+          "n": 30,
+          "wins": 4,
+          "ties": 17,
+          "losses": 9,
+          "win_pct": 13.333333333333334,
+          "tie_pct": 56.666666666666664,
+          "loss_pct": 30.0
+        },
+        "coherence": {
+          "n": 30,
+          "wins": 1,
+          "ties": 25,
+          "losses": 4,
+          "win_pct": 3.3333333333333335,
+          "tie_pct": 83.33333333333334,
+          "loss_pct": 13.333333333333334
+        },
+        "clarity": {
+          "n": 30,
+          "wins": 5,
+          "ties": 14,
+          "losses": 11,
+          "win_pct": 16.666666666666664,
+          "tie_pct": 46.666666666666664,
+          "loss_pct": 36.666666666666664
+        },
+        "logical": {
+          "n": 30,
+          "wins": 2,
+          "ties": 20,
+          "losses": 8,
+          "win_pct": 6.666666666666667,
+          "tie_pct": 66.66666666666666,
+          "loss_pct": 26.666666666666668
+        },
+        "flexibility": {
+          "n": 30,
+          "wins": 5,
+          "ties": 22,
+          "losses": 3,
+          "win_pct": 16.666666666666664,
+          "tie_pct": 73.33333333333333,
+          "loss_pct": 10.0
+        }
+      },
+      "decisive_win_rate_pct": 45.45454545454545,
+      "target_system": "HCAD-RAG",
+      "overall_win_rate_pct": 16.666666666666664,
+      "tie_rate_pct": 63.33333333333333,
+      "loss_rate_pct": 20.0,
+      "criteria_win_rates_pct": {
+        "comprehensiveness": 6.666666666666667,
+        "empowerment": 13.333333333333334,
+        "accuracy": 13.333333333333334,
+        "relevance": 13.333333333333334,
+        "coherence": 3.3333333333333335,
+        "clarity": 16.666666666666664,
+        "logical": 6.666666666666667,
+        "flexibility": 16.666666666666664
+      }
+    },
+    "hcad_vs_dense": {
+      "system_a": "HCAD-RAG",
+      "system_b": "Dense RAG (S-PubMedBERT, top-5)",
+      "n": 30,
+      "n_missing_verdicts": 0,
+      "overall": {
+        "n": 30,
+        "wins": 5,
+        "ties": 19,
+        "losses": 6,
+        "win_pct": 16.666666666666664,
+        "tie_pct": 63.33333333333333,
+        "loss_pct": 20.0
+      },
+      "criteria": {
+        "comprehensiveness": {
+          "n": 30,
+          "wins": 3,
+          "ties": 22,
+          "losses": 5,
+          "win_pct": 10.0,
+          "tie_pct": 73.33333333333333,
+          "loss_pct": 16.666666666666664
+        },
+        "empowerment": {
+          "n": 30,
+          "wins": 6,
+          "ties": 19,
+          "losses": 5,
+          "win_pct": 20.0,
+          "tie_pct": 63.33333333333333,
+          "loss_pct": 16.666666666666664
+        },
+        "accuracy": {
+          "n": 30,
+          "wins": 6,
+          "ties": 13,
+          "losses": 11,
+          "win_pct": 20.0,
+          "tie_pct": 43.333333333333336,
+          "loss_pct": 36.666666666666664
+        },
+        "relevance": {
+          "n": 30,
+          "wins": 8,
+          "ties": 8,
+          "losses": 14,
+          "win_pct": 26.666666666666668,
+          "tie_pct": 26.666666666666668,
+          "loss_pct": 46.666666666666664
+        },
+        "coherence": {
+          "n": 30,
+          "wins": 3,
+          "ties": 22,
+          "losses": 5,
+          "win_pct": 10.0,
+          "tie_pct": 73.33333333333333,
+          "loss_pct": 16.666666666666664
+        },
+        "clarity": {
+          "n": 30,
+          "wins": 7,
+          "ties": 9,
+          "losses": 14,
+          "win_pct": 23.333333333333332,
+          "tie_pct": 30.0,
+          "loss_pct": 46.666666666666664
+        },
+        "logical": {
+          "n": 30,
+          "wins": 4,
+          "ties": 20,
+          "losses": 6,
+          "win_pct": 13.333333333333334,
+          "tie_pct": 66.66666666666666,
+          "loss_pct": 20.0
+        },
+        "flexibility": {
+          "n": 30,
+          "wins": 4,
+          "ties": 21,
+          "losses": 5,
+          "win_pct": 13.333333333333334,
+          "tie_pct": 70.0,
+          "loss_pct": 16.666666666666664
+        }
+      },
+      "decisive_win_rate_pct": 45.45454545454545,
+      "target_system": "HCAD-RAG",
+      "overall_win_rate_pct": 16.666666666666664,
+      "tie_rate_pct": 63.33333333333333,
+      "loss_rate_pct": 20.0,
+      "criteria_win_rates_pct": {
+        "comprehensiveness": 10.0,
+        "empowerment": 20.0,
+        "accuracy": 20.0,
+        "relevance": 26.666666666666668,
+        "coherence": 10.0,
+        "clarity": 23.333333333333332,
+        "logical": 13.333333333333334,
+        "flexibility": 13.333333333333334
+      }
+    },
+    "hcad_vs_hybrid": {
+      "system_a": "HCAD-RAG",
+      "system_b": "Hybrid BM25+Dense RAG (RRF, top-5)",
+      "n": 30,
+      "n_missing_verdicts": 0,
+      "overall": {
+        "n": 30,
+        "wins": 8,
+        "ties": 14,
+        "losses": 8,
+        "win_pct": 26.666666666666668,
+        "tie_pct": 46.666666666666664,
+        "loss_pct": 26.666666666666668
+      },
+      "criteria": {
+        "comprehensiveness": {
+          "n": 30,
+          "wins": 6,
+          "ties": 22,
+          "losses": 2,
+          "win_pct": 20.0,
+          "tie_pct": 73.33333333333333,
+          "loss_pct": 6.666666666666667
+        },
+        "empowerment": {
+          "n": 30,
+          "wins": 7,
+          "ties": 16,
+          "losses": 7,
+          "win_pct": 23.333333333333332,
+          "tie_pct": 53.333333333333336,
+          "loss_pct": 23.333333333333332
+        },
+        "accuracy": {
+          "n": 30,
+          "wins": 9,
+          "ties": 9,
+          "losses": 12,
+          "win_pct": 30.0,
+          "tie_pct": 30.0,
+          "loss_pct": 40.0
+        },
+        "relevance": {
+          "n": 30,
+          "wins": 6,
+          "ties": 6,
+          "losses": 18,
+          "win_pct": 20.0,
+          "tie_pct": 20.0,
+          "loss_pct": 60.0
+        },
+        "coherence": {
+          "n": 30,
+          "wins": 8,
+          "ties": 15,
+          "losses": 7,
+          "win_pct": 26.666666666666668,
+          "tie_pct": 50.0,
+          "loss_pct": 23.333333333333332
+        },
+        "clarity": {
+          "n": 30,
+          "wins": 6,
+          "ties": 7,
+          "losses": 17,
+          "win_pct": 20.0,
+          "tie_pct": 23.333333333333332,
+          "loss_pct": 56.666666666666664
+        },
+        "logical": {
+          "n": 30,
+          "wins": 9,
+          "ties": 12,
+          "losses": 9,
+          "win_pct": 30.0,
+          "tie_pct": 40.0,
+          "loss_pct": 30.0
+        },
+        "flexibility": {
+          "n": 30,
+          "wins": 5,
+          "ties": 24,
+          "losses": 1,
+          "win_pct": 16.666666666666664,
+          "tie_pct": 80.0,
+          "loss_pct": 3.3333333333333335
+        }
+      },
+      "decisive_win_rate_pct": 50.0,
+      "target_system": "HCAD-RAG",
+      "overall_win_rate_pct": 26.666666666666668,
+      "tie_rate_pct": 46.666666666666664,
+      "loss_rate_pct": 26.666666666666668,
+      "criteria_win_rates_pct": {
+        "comprehensiveness": 20.0,
+        "empowerment": 23.333333333333332,
+        "accuracy": 30.0,
+        "relevance": 20.0,
+        "coherence": 26.666666666666668,
+        "clarity": 20.0,
+        "logical": 30.0,
+        "flexibility": 16.666666666666664
+      }
+    },
+    "dense_vs_closed_book": {
+      "system_a": "Dense RAG (S-PubMedBERT, top-5)",
+      "system_b": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+      "n": 30,
+      "n_missing_verdicts": 0,
+      "overall": {
+        "n": 30,
+        "wins": 8,
+        "ties": 16,
+        "losses": 6,
+        "win_pct": 26.666666666666668,
+        "tie_pct": 53.333333333333336,
+        "loss_pct": 20.0
+      },
+      "criteria": {
+        "comprehensiveness": {
+          "n": 30,
+          "wins": 5,
+          "ties": 20,
+          "losses": 5,
+          "win_pct": 16.666666666666664,
+          "tie_pct": 66.66666666666666,
+          "loss_pct": 16.666666666666664
+        },
+        "empowerment": {
+          "n": 30,
+          "wins": 7,
+          "ties": 15,
+          "losses": 8,
+          "win_pct": 23.333333333333332,
+          "tie_pct": 50.0,
+          "loss_pct": 26.666666666666668
+        },
+        "accuracy": {
+          "n": 30,
+          "wins": 9,
+          "ties": 12,
+          "losses": 9,
+          "win_pct": 30.0,
+          "tie_pct": 40.0,
+          "loss_pct": 30.0
+        },
+        "relevance": {
+          "n": 30,
+          "wins": 12,
+          "ties": 10,
+          "losses": 8,
+          "win_pct": 40.0,
+          "tie_pct": 33.33333333333333,
+          "loss_pct": 26.666666666666668
+        },
+        "coherence": {
+          "n": 30,
+          "wins": 6,
+          "ties": 18,
+          "losses": 6,
+          "win_pct": 20.0,
+          "tie_pct": 60.0,
+          "loss_pct": 20.0
+        },
+        "clarity": {
+          "n": 30,
+          "wins": 9,
+          "ties": 12,
+          "losses": 9,
+          "win_pct": 30.0,
+          "tie_pct": 40.0,
+          "loss_pct": 30.0
+        },
+        "logical": {
+          "n": 30,
+          "wins": 6,
+          "ties": 16,
+          "losses": 8,
+          "win_pct": 20.0,
+          "tie_pct": 53.333333333333336,
+          "loss_pct": 26.666666666666668
+        },
+        "flexibility": {
+          "n": 30,
+          "wins": 4,
+          "ties": 21,
+          "losses": 5,
+          "win_pct": 13.333333333333334,
+          "tie_pct": 70.0,
+          "loss_pct": 16.666666666666664
+        }
+      },
+      "decisive_win_rate_pct": 57.14285714285714,
+      "target_system": "Dense RAG (S-PubMedBERT, top-5)",
+      "overall_win_rate_pct": 26.666666666666668,
+      "tie_rate_pct": 53.333333333333336,
+      "loss_rate_pct": 20.0,
+      "criteria_win_rates_pct": {
+        "comprehensiveness": 16.666666666666664,
+        "empowerment": 23.333333333333332,
+        "accuracy": 30.0,
+        "relevance": 40.0,
+        "coherence": 20.0,
+        "clarity": 30.0,
+        "logical": 20.0,
+        "flexibility": 13.333333333333334
+      }
+    }
+  },
+  "selection_based_assessment_per_judge": {
+    "hcad_vs_closed_book": {
+      "ollama:phi4:14b-q4_K_M": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 8,
+          "ties": 15,
+          "losses": 7,
+          "win_pct": 26.666666666666668,
+          "tie_pct": 50.0,
+          "loss_pct": 23.333333333333332
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 3,
+            "ties": 22,
+            "losses": 5,
+            "win_pct": 10.0,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 16.666666666666664
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 6,
+            "ties": 17,
+            "losses": 7,
+            "win_pct": 20.0,
+            "tie_pct": 56.666666666666664,
+            "loss_pct": 23.333333333333332
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 9,
+            "ties": 12,
+            "losses": 9,
+            "win_pct": 30.0,
+            "tie_pct": 40.0,
+            "loss_pct": 30.0
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 11,
+            "ties": 8,
+            "losses": 11,
+            "win_pct": 36.666666666666664,
+            "tie_pct": 26.666666666666668,
+            "loss_pct": 36.666666666666664
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 6,
+            "ties": 16,
+            "losses": 8,
+            "win_pct": 20.0,
+            "tie_pct": 53.333333333333336,
+            "loss_pct": 26.666666666666668
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 7,
+            "ties": 11,
+            "losses": 12,
+            "win_pct": 23.333333333333332,
+            "tie_pct": 36.666666666666664,
+            "loss_pct": 40.0
+          },
+          "logical": {
+            "n": 30,
+            "wins": 6,
+            "ties": 16,
+            "losses": 8,
+            "win_pct": 20.0,
+            "tie_pct": 53.333333333333336,
+            "loss_pct": 26.666666666666668
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 2,
+            "ties": 26,
+            "losses": 2,
+            "win_pct": 6.666666666666667,
+            "tie_pct": 86.66666666666667,
+            "loss_pct": 6.666666666666667
+          }
+        },
+        "decisive_win_rate_pct": 53.333333333333336,
+        "target_system": "HCAD-RAG",
+        "overall_win_rate_pct": 26.666666666666668,
+        "tie_rate_pct": 50.0,
+        "loss_rate_pct": 23.333333333333332,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 10.0,
+          "empowerment": 20.0,
+          "accuracy": 30.0,
+          "relevance": 36.666666666666664,
+          "coherence": 20.0,
+          "clarity": 23.333333333333332,
+          "logical": 20.0,
+          "flexibility": 6.666666666666667
+        }
+      }
+    },
+    "hcad_vs_bm25": {
+      "ollama:phi4:14b-q4_K_M": {
+        "system_a": "HCAD-RAG",
+        "system_b": "BM25 RAG (top-5)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 5,
+          "ties": 19,
+          "losses": 6,
+          "win_pct": 16.666666666666664,
+          "tie_pct": 63.33333333333333,
+          "loss_pct": 20.0
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 2,
+            "ties": 25,
+            "losses": 3,
+            "win_pct": 6.666666666666667,
+            "tie_pct": 83.33333333333334,
+            "loss_pct": 10.0
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 4,
+            "ties": 20,
+            "losses": 6,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 66.66666666666666,
+            "loss_pct": 20.0
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 4,
+            "ties": 18,
+            "losses": 8,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 60.0,
+            "loss_pct": 26.666666666666668
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 4,
+            "ties": 17,
+            "losses": 9,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 56.666666666666664,
+            "loss_pct": 30.0
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 1,
+            "ties": 25,
+            "losses": 4,
+            "win_pct": 3.3333333333333335,
+            "tie_pct": 83.33333333333334,
+            "loss_pct": 13.333333333333334
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 5,
+            "ties": 14,
+            "losses": 11,
+            "win_pct": 16.666666666666664,
+            "tie_pct": 46.666666666666664,
+            "loss_pct": 36.666666666666664
+          },
+          "logical": {
+            "n": 30,
+            "wins": 2,
+            "ties": 20,
+            "losses": 8,
+            "win_pct": 6.666666666666667,
+            "tie_pct": 66.66666666666666,
+            "loss_pct": 26.666666666666668
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 5,
+            "ties": 22,
+            "losses": 3,
+            "win_pct": 16.666666666666664,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 10.0
+          }
+        },
+        "decisive_win_rate_pct": 45.45454545454545,
+        "target_system": "HCAD-RAG",
+        "overall_win_rate_pct": 16.666666666666664,
+        "tie_rate_pct": 63.33333333333333,
+        "loss_rate_pct": 20.0,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 6.666666666666667,
+          "empowerment": 13.333333333333334,
+          "accuracy": 13.333333333333334,
+          "relevance": 13.333333333333334,
+          "coherence": 3.3333333333333335,
+          "clarity": 16.666666666666664,
+          "logical": 6.666666666666667,
+          "flexibility": 16.666666666666664
+        }
+      }
+    },
+    "hcad_vs_dense": {
+      "ollama:phi4:14b-q4_K_M": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Dense RAG (S-PubMedBERT, top-5)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 5,
+          "ties": 19,
+          "losses": 6,
+          "win_pct": 16.666666666666664,
+          "tie_pct": 63.33333333333333,
+          "loss_pct": 20.0
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 3,
+            "ties": 22,
+            "losses": 5,
+            "win_pct": 10.0,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 16.666666666666664
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 6,
+            "ties": 19,
+            "losses": 5,
+            "win_pct": 20.0,
+            "tie_pct": 63.33333333333333,
+            "loss_pct": 16.666666666666664
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 6,
+            "ties": 13,
+            "losses": 11,
+            "win_pct": 20.0,
+            "tie_pct": 43.333333333333336,
+            "loss_pct": 36.666666666666664
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 8,
+            "ties": 8,
+            "losses": 14,
+            "win_pct": 26.666666666666668,
+            "tie_pct": 26.666666666666668,
+            "loss_pct": 46.666666666666664
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 3,
+            "ties": 22,
+            "losses": 5,
+            "win_pct": 10.0,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 16.666666666666664
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 7,
+            "ties": 9,
+            "losses": 14,
+            "win_pct": 23.333333333333332,
+            "tie_pct": 30.0,
+            "loss_pct": 46.666666666666664
+          },
+          "logical": {
+            "n": 30,
+            "wins": 4,
+            "ties": 20,
+            "losses": 6,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 66.66666666666666,
+            "loss_pct": 20.0
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 4,
+            "ties": 21,
+            "losses": 5,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 70.0,
+            "loss_pct": 16.666666666666664
+          }
+        },
+        "decisive_win_rate_pct": 45.45454545454545,
+        "target_system": "HCAD-RAG",
+        "overall_win_rate_pct": 16.666666666666664,
+        "tie_rate_pct": 63.33333333333333,
+        "loss_rate_pct": 20.0,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 10.0,
+          "empowerment": 20.0,
+          "accuracy": 20.0,
+          "relevance": 26.666666666666668,
+          "coherence": 10.0,
+          "clarity": 23.333333333333332,
+          "logical": 13.333333333333334,
+          "flexibility": 13.333333333333334
+        }
+      }
+    },
+    "hcad_vs_hybrid": {
+      "ollama:phi4:14b-q4_K_M": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Hybrid BM25+Dense RAG (RRF, top-5)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 8,
+          "ties": 14,
+          "losses": 8,
+          "win_pct": 26.666666666666668,
+          "tie_pct": 46.666666666666664,
+          "loss_pct": 26.666666666666668
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 6,
+            "ties": 22,
+            "losses": 2,
+            "win_pct": 20.0,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 6.666666666666667
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 7,
+            "ties": 16,
+            "losses": 7,
+            "win_pct": 23.333333333333332,
+            "tie_pct": 53.333333333333336,
+            "loss_pct": 23.333333333333332
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 9,
+            "ties": 9,
+            "losses": 12,
+            "win_pct": 30.0,
+            "tie_pct": 30.0,
+            "loss_pct": 40.0
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 6,
+            "ties": 6,
+            "losses": 18,
+            "win_pct": 20.0,
+            "tie_pct": 20.0,
+            "loss_pct": 60.0
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 8,
+            "ties": 15,
+            "losses": 7,
+            "win_pct": 26.666666666666668,
+            "tie_pct": 50.0,
+            "loss_pct": 23.333333333333332
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 6,
+            "ties": 7,
+            "losses": 17,
+            "win_pct": 20.0,
+            "tie_pct": 23.333333333333332,
+            "loss_pct": 56.666666666666664
+          },
+          "logical": {
+            "n": 30,
+            "wins": 9,
+            "ties": 12,
+            "losses": 9,
+            "win_pct": 30.0,
+            "tie_pct": 40.0,
+            "loss_pct": 30.0
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 5,
+            "ties": 24,
+            "losses": 1,
+            "win_pct": 16.666666666666664,
+            "tie_pct": 80.0,
+            "loss_pct": 3.3333333333333335
+          }
+        },
+        "decisive_win_rate_pct": 50.0,
+        "target_system": "HCAD-RAG",
+        "overall_win_rate_pct": 26.666666666666668,
+        "tie_rate_pct": 46.666666666666664,
+        "loss_rate_pct": 26.666666666666668,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 20.0,
+          "empowerment": 23.333333333333332,
+          "accuracy": 30.0,
+          "relevance": 20.0,
+          "coherence": 26.666666666666668,
+          "clarity": 20.0,
+          "logical": 30.0,
+          "flexibility": 16.666666666666664
+        }
+      }
+    },
+    "dense_vs_closed_book": {
+      "ollama:phi4:14b-q4_K_M": {
+        "system_a": "Dense RAG (S-PubMedBERT, top-5)",
+        "system_b": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 8,
+          "ties": 16,
+          "losses": 6,
+          "win_pct": 26.666666666666668,
+          "tie_pct": 53.333333333333336,
+          "loss_pct": 20.0
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 5,
+            "ties": 20,
+            "losses": 5,
+            "win_pct": 16.666666666666664,
+            "tie_pct": 66.66666666666666,
+            "loss_pct": 16.666666666666664
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 7,
+            "ties": 15,
+            "losses": 8,
+            "win_pct": 23.333333333333332,
+            "tie_pct": 50.0,
+            "loss_pct": 26.666666666666668
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 9,
+            "ties": 12,
+            "losses": 9,
+            "win_pct": 30.0,
+            "tie_pct": 40.0,
+            "loss_pct": 30.0
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 12,
+            "ties": 10,
+            "losses": 8,
+            "win_pct": 40.0,
+            "tie_pct": 33.33333333333333,
+            "loss_pct": 26.666666666666668
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 6,
+            "ties": 18,
+            "losses": 6,
+            "win_pct": 20.0,
+            "tie_pct": 60.0,
+            "loss_pct": 20.0
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 9,
+            "ties": 12,
+            "losses": 9,
+            "win_pct": 30.0,
+            "tie_pct": 40.0,
+            "loss_pct": 30.0
+          },
+          "logical": {
+            "n": 30,
+            "wins": 6,
+            "ties": 16,
+            "losses": 8,
+            "win_pct": 20.0,
+            "tie_pct": 53.333333333333336,
+            "loss_pct": 26.666666666666668
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 4,
+            "ties": 21,
+            "losses": 5,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 70.0,
+            "loss_pct": 16.666666666666664
+          }
+        },
+        "decisive_win_rate_pct": 57.14285714285714,
+        "target_system": "Dense RAG (S-PubMedBERT, top-5)",
+        "overall_win_rate_pct": 26.666666666666668,
+        "tie_rate_pct": 53.333333333333336,
+        "loss_rate_pct": 20.0,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 16.666666666666664,
+          "empowerment": 23.333333333333332,
+          "accuracy": 30.0,
+          "relevance": 40.0,
+          "coherence": 20.0,
+          "clarity": 30.0,
+          "logical": 20.0,
+          "flexibility": 13.333333333333334
+        }
+      }
+    }
+  },
+  "selection_based_assessment_by_source": {
+    "paper_protocol": {
+      "hcad_vs_closed_book": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 8,
+          "ties": 15,
+          "losses": 7,
+          "win_pct": 26.666666666666668,
+          "tie_pct": 50.0,
+          "loss_pct": 23.333333333333332
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 3,
+            "ties": 22,
+            "losses": 5,
+            "win_pct": 10.0,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 16.666666666666664
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 6,
+            "ties": 17,
+            "losses": 7,
+            "win_pct": 20.0,
+            "tie_pct": 56.666666666666664,
+            "loss_pct": 23.333333333333332
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 9,
+            "ties": 12,
+            "losses": 9,
+            "win_pct": 30.0,
+            "tie_pct": 40.0,
+            "loss_pct": 30.0
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 11,
+            "ties": 8,
+            "losses": 11,
+            "win_pct": 36.666666666666664,
+            "tie_pct": 26.666666666666668,
+            "loss_pct": 36.666666666666664
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 6,
+            "ties": 16,
+            "losses": 8,
+            "win_pct": 20.0,
+            "tie_pct": 53.333333333333336,
+            "loss_pct": 26.666666666666668
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 7,
+            "ties": 11,
+            "losses": 12,
+            "win_pct": 23.333333333333332,
+            "tie_pct": 36.666666666666664,
+            "loss_pct": 40.0
+          },
+          "logical": {
+            "n": 30,
+            "wins": 6,
+            "ties": 16,
+            "losses": 8,
+            "win_pct": 20.0,
+            "tie_pct": 53.333333333333336,
+            "loss_pct": 26.666666666666668
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 2,
+            "ties": 26,
+            "losses": 2,
+            "win_pct": 6.666666666666667,
+            "tie_pct": 86.66666666666667,
+            "loss_pct": 6.666666666666667
+          }
+        },
+        "decisive_win_rate_pct": 53.333333333333336,
+        "target_system": "HCAD-RAG",
+        "overall_win_rate_pct": 26.666666666666668,
+        "tie_rate_pct": 50.0,
+        "loss_rate_pct": 23.333333333333332,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 10.0,
+          "empowerment": 20.0,
+          "accuracy": 30.0,
+          "relevance": 36.666666666666664,
+          "coherence": 20.0,
+          "clarity": 23.333333333333332,
+          "logical": 20.0,
+          "flexibility": 6.666666666666667
+        }
+      },
+      "hcad_vs_bm25": {
+        "system_a": "HCAD-RAG",
+        "system_b": "BM25 RAG (top-5)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 5,
+          "ties": 19,
+          "losses": 6,
+          "win_pct": 16.666666666666664,
+          "tie_pct": 63.33333333333333,
+          "loss_pct": 20.0
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 2,
+            "ties": 25,
+            "losses": 3,
+            "win_pct": 6.666666666666667,
+            "tie_pct": 83.33333333333334,
+            "loss_pct": 10.0
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 4,
+            "ties": 20,
+            "losses": 6,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 66.66666666666666,
+            "loss_pct": 20.0
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 4,
+            "ties": 18,
+            "losses": 8,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 60.0,
+            "loss_pct": 26.666666666666668
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 4,
+            "ties": 17,
+            "losses": 9,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 56.666666666666664,
+            "loss_pct": 30.0
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 1,
+            "ties": 25,
+            "losses": 4,
+            "win_pct": 3.3333333333333335,
+            "tie_pct": 83.33333333333334,
+            "loss_pct": 13.333333333333334
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 5,
+            "ties": 14,
+            "losses": 11,
+            "win_pct": 16.666666666666664,
+            "tie_pct": 46.666666666666664,
+            "loss_pct": 36.666666666666664
+          },
+          "logical": {
+            "n": 30,
+            "wins": 2,
+            "ties": 20,
+            "losses": 8,
+            "win_pct": 6.666666666666667,
+            "tie_pct": 66.66666666666666,
+            "loss_pct": 26.666666666666668
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 5,
+            "ties": 22,
+            "losses": 3,
+            "win_pct": 16.666666666666664,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 10.0
+          }
+        },
+        "decisive_win_rate_pct": 45.45454545454545,
+        "target_system": "HCAD-RAG",
+        "overall_win_rate_pct": 16.666666666666664,
+        "tie_rate_pct": 63.33333333333333,
+        "loss_rate_pct": 20.0,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 6.666666666666667,
+          "empowerment": 13.333333333333334,
+          "accuracy": 13.333333333333334,
+          "relevance": 13.333333333333334,
+          "coherence": 3.3333333333333335,
+          "clarity": 16.666666666666664,
+          "logical": 6.666666666666667,
+          "flexibility": 16.666666666666664
+        }
+      },
+      "hcad_vs_dense": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Dense RAG (S-PubMedBERT, top-5)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 5,
+          "ties": 19,
+          "losses": 6,
+          "win_pct": 16.666666666666664,
+          "tie_pct": 63.33333333333333,
+          "loss_pct": 20.0
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 3,
+            "ties": 22,
+            "losses": 5,
+            "win_pct": 10.0,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 16.666666666666664
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 6,
+            "ties": 19,
+            "losses": 5,
+            "win_pct": 20.0,
+            "tie_pct": 63.33333333333333,
+            "loss_pct": 16.666666666666664
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 6,
+            "ties": 13,
+            "losses": 11,
+            "win_pct": 20.0,
+            "tie_pct": 43.333333333333336,
+            "loss_pct": 36.666666666666664
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 8,
+            "ties": 8,
+            "losses": 14,
+            "win_pct": 26.666666666666668,
+            "tie_pct": 26.666666666666668,
+            "loss_pct": 46.666666666666664
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 3,
+            "ties": 22,
+            "losses": 5,
+            "win_pct": 10.0,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 16.666666666666664
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 7,
+            "ties": 9,
+            "losses": 14,
+            "win_pct": 23.333333333333332,
+            "tie_pct": 30.0,
+            "loss_pct": 46.666666666666664
+          },
+          "logical": {
+            "n": 30,
+            "wins": 4,
+            "ties": 20,
+            "losses": 6,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 66.66666666666666,
+            "loss_pct": 20.0
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 4,
+            "ties": 21,
+            "losses": 5,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 70.0,
+            "loss_pct": 16.666666666666664
+          }
+        },
+        "decisive_win_rate_pct": 45.45454545454545,
+        "target_system": "HCAD-RAG",
+        "overall_win_rate_pct": 16.666666666666664,
+        "tie_rate_pct": 63.33333333333333,
+        "loss_rate_pct": 20.0,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 10.0,
+          "empowerment": 20.0,
+          "accuracy": 20.0,
+          "relevance": 26.666666666666668,
+          "coherence": 10.0,
+          "clarity": 23.333333333333332,
+          "logical": 13.333333333333334,
+          "flexibility": 13.333333333333334
+        }
+      },
+      "hcad_vs_hybrid": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Hybrid BM25+Dense RAG (RRF, top-5)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 8,
+          "ties": 14,
+          "losses": 8,
+          "win_pct": 26.666666666666668,
+          "tie_pct": 46.666666666666664,
+          "loss_pct": 26.666666666666668
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 6,
+            "ties": 22,
+            "losses": 2,
+            "win_pct": 20.0,
+            "tie_pct": 73.33333333333333,
+            "loss_pct": 6.666666666666667
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 7,
+            "ties": 16,
+            "losses": 7,
+            "win_pct": 23.333333333333332,
+            "tie_pct": 53.333333333333336,
+            "loss_pct": 23.333333333333332
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 9,
+            "ties": 9,
+            "losses": 12,
+            "win_pct": 30.0,
+            "tie_pct": 30.0,
+            "loss_pct": 40.0
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 6,
+            "ties": 6,
+            "losses": 18,
+            "win_pct": 20.0,
+            "tie_pct": 20.0,
+            "loss_pct": 60.0
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 8,
+            "ties": 15,
+            "losses": 7,
+            "win_pct": 26.666666666666668,
+            "tie_pct": 50.0,
+            "loss_pct": 23.333333333333332
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 6,
+            "ties": 7,
+            "losses": 17,
+            "win_pct": 20.0,
+            "tie_pct": 23.333333333333332,
+            "loss_pct": 56.666666666666664
+          },
+          "logical": {
+            "n": 30,
+            "wins": 9,
+            "ties": 12,
+            "losses": 9,
+            "win_pct": 30.0,
+            "tie_pct": 40.0,
+            "loss_pct": 30.0
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 5,
+            "ties": 24,
+            "losses": 1,
+            "win_pct": 16.666666666666664,
+            "tie_pct": 80.0,
+            "loss_pct": 3.3333333333333335
+          }
+        },
+        "decisive_win_rate_pct": 50.0,
+        "target_system": "HCAD-RAG",
+        "overall_win_rate_pct": 26.666666666666668,
+        "tie_rate_pct": 46.666666666666664,
+        "loss_rate_pct": 26.666666666666668,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 20.0,
+          "empowerment": 23.333333333333332,
+          "accuracy": 30.0,
+          "relevance": 20.0,
+          "coherence": 26.666666666666668,
+          "clarity": 20.0,
+          "logical": 30.0,
+          "flexibility": 16.666666666666664
+        }
+      },
+      "dense_vs_closed_book": {
+        "system_a": "Dense RAG (S-PubMedBERT, top-5)",
+        "system_b": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+        "n": 30,
+        "n_missing_verdicts": 0,
+        "overall": {
+          "n": 30,
+          "wins": 8,
+          "ties": 16,
+          "losses": 6,
+          "win_pct": 26.666666666666668,
+          "tie_pct": 53.333333333333336,
+          "loss_pct": 20.0
+        },
+        "criteria": {
+          "comprehensiveness": {
+            "n": 30,
+            "wins": 5,
+            "ties": 20,
+            "losses": 5,
+            "win_pct": 16.666666666666664,
+            "tie_pct": 66.66666666666666,
+            "loss_pct": 16.666666666666664
+          },
+          "empowerment": {
+            "n": 30,
+            "wins": 7,
+            "ties": 15,
+            "losses": 8,
+            "win_pct": 23.333333333333332,
+            "tie_pct": 50.0,
+            "loss_pct": 26.666666666666668
+          },
+          "accuracy": {
+            "n": 30,
+            "wins": 9,
+            "ties": 12,
+            "losses": 9,
+            "win_pct": 30.0,
+            "tie_pct": 40.0,
+            "loss_pct": 30.0
+          },
+          "relevance": {
+            "n": 30,
+            "wins": 12,
+            "ties": 10,
+            "losses": 8,
+            "win_pct": 40.0,
+            "tie_pct": 33.33333333333333,
+            "loss_pct": 26.666666666666668
+          },
+          "coherence": {
+            "n": 30,
+            "wins": 6,
+            "ties": 18,
+            "losses": 6,
+            "win_pct": 20.0,
+            "tie_pct": 60.0,
+            "loss_pct": 20.0
+          },
+          "clarity": {
+            "n": 30,
+            "wins": 9,
+            "ties": 12,
+            "losses": 9,
+            "win_pct": 30.0,
+            "tie_pct": 40.0,
+            "loss_pct": 30.0
+          },
+          "logical": {
+            "n": 30,
+            "wins": 6,
+            "ties": 16,
+            "losses": 8,
+            "win_pct": 20.0,
+            "tie_pct": 53.333333333333336,
+            "loss_pct": 26.666666666666668
+          },
+          "flexibility": {
+            "n": 30,
+            "wins": 4,
+            "ties": 21,
+            "losses": 5,
+            "win_pct": 13.333333333333334,
+            "tie_pct": 70.0,
+            "loss_pct": 16.666666666666664
+          }
+        },
+        "decisive_win_rate_pct": 57.14285714285714,
+        "target_system": "Dense RAG (S-PubMedBERT, top-5)",
+        "overall_win_rate_pct": 26.666666666666668,
+        "tie_rate_pct": 53.333333333333336,
+        "loss_rate_pct": 20.0,
+        "criteria_win_rates_pct": {
+          "comprehensiveness": 16.666666666666664,
+          "empowerment": 23.333333333333332,
+          "accuracy": 30.0,
+          "relevance": 40.0,
+          "coherence": 20.0,
+          "clarity": 30.0,
+          "logical": 20.0,
+          "flexibility": 13.333333333333334
+        }
+      }
+    }
+  },
+  "statistical_tests": {
+    "correctness_threshold": 70.0,
+    "comparisons": {
+      "hcad_vs_closed_book": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+        "consensus": {
+          "n_paired": 30,
+          "mean_a": 78.73333333333333,
+          "mean_b": 77.53333333333333,
+          "paired_difference_ci": {
+            "n": 30,
+            "ci_low": -1.1666666666666667,
+            "ci_high": 3.7,
+            "std": 7.014271166700073,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "mean_difference": 1.2,
+            "excludes_zero": false
+          },
+          "wilcoxon_signed_rank": {
+            "n": 30,
+            "n_nonzero": 23,
+            "median_difference": 1.0,
+            "statistic": 140.0,
+            "p_value": 0.10315063618098343,
+            "significant_at_05": false
+          },
+          "paired_t_test": {
+            "n": 30,
+            "t": 0.9370425713316363,
+            "df": 29,
+            "p_value": 0.3564753355734458,
+            "mean_difference": 1.2,
+            "effect_size_dz": 0.1710797845536603,
+            "significant_at_05": false
+          },
+          "mcnemar_exact": {
+            "n01": 2,
+            "n10": 1,
+            "n_discordant": 3,
+            "p_value": 1.0,
+            "significant_at_05": false
+          }
+        },
+        "per_judge": {
+          "ollama:phi4:14b-q4_K_M": {
+            "n_paired": 30,
+            "mean_a": 78.73333333333333,
+            "mean_b": 77.53333333333333,
+            "paired_difference_ci": {
+              "n": 30,
+              "ci_low": -1.1666666666666667,
+              "ci_high": 3.7,
+              "std": 7.014271166700073,
+              "confidence": 0.95,
+              "n_resamples": 10000,
+              "mean_difference": 1.2,
+              "excludes_zero": false
+            },
+            "wilcoxon_signed_rank": {
+              "n": 30,
+              "n_nonzero": 23,
+              "median_difference": 1.0,
+              "statistic": 140.0,
+              "p_value": 0.10315063618098343,
+              "significant_at_05": false
+            },
+            "paired_t_test": {
+              "n": 30,
+              "t": 0.9370425713316363,
+              "df": 29,
+              "p_value": 0.3564753355734458,
+              "mean_difference": 1.2,
+              "effect_size_dz": 0.1710797845536603,
+              "significant_at_05": false
+            },
+            "mcnemar_exact": {
+              "n01": 2,
+              "n10": 1,
+              "n_discordant": 3,
+              "p_value": 1.0,
+              "significant_at_05": false
+            }
+          }
+        }
+      },
+      "hcad_vs_bm25": {
+        "system_a": "HCAD-RAG",
+        "system_b": "BM25 RAG (top-5)",
+        "consensus": {
+          "n_paired": 30,
+          "mean_a": 78.73333333333333,
+          "mean_b": 79.1,
+          "paired_difference_ci": {
+            "n": 30,
+            "ci_low": -2.2666666666666666,
+            "ci_high": 1.2666666666666666,
+            "std": 4.937424522920854,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "mean_difference": -0.36666666666666664,
+            "excludes_zero": false
+          },
+          "wilcoxon_signed_rank": {
+            "n": 30,
+            "n_nonzero": 20,
+            "median_difference": 0.0,
+            "statistic": 201.5,
+            "p_value": 0.9413297588503885,
+            "significant_at_05": false
+          },
+          "paired_t_test": {
+            "n": 30,
+            "t": -0.40675377109310024,
+            "df": 29,
+            "p_value": 0.6871753279486054,
+            "mean_difference": -0.36666666666666664,
+            "effect_size_dz": -0.07426273859266126,
+            "significant_at_05": false
+          },
+          "mcnemar_exact": {
+            "n01": 0,
+            "n10": 0,
+            "n_discordant": 0,
+            "p_value": 1.0,
+            "significant_at_05": false
+          }
+        },
+        "per_judge": {
+          "ollama:phi4:14b-q4_K_M": {
+            "n_paired": 30,
+            "mean_a": 78.73333333333333,
+            "mean_b": 79.1,
+            "paired_difference_ci": {
+              "n": 30,
+              "ci_low": -2.2666666666666666,
+              "ci_high": 1.2666666666666666,
+              "std": 4.937424522920854,
+              "confidence": 0.95,
+              "n_resamples": 10000,
+              "mean_difference": -0.36666666666666664,
+              "excludes_zero": false
+            },
+            "wilcoxon_signed_rank": {
+              "n": 30,
+              "n_nonzero": 20,
+              "median_difference": 0.0,
+              "statistic": 201.5,
+              "p_value": 0.9413297588503885,
+              "significant_at_05": false
+            },
+            "paired_t_test": {
+              "n": 30,
+              "t": -0.40675377109310024,
+              "df": 29,
+              "p_value": 0.6871753279486054,
+              "mean_difference": -0.36666666666666664,
+              "effect_size_dz": -0.07426273859266126,
+              "significant_at_05": false
+            },
+            "mcnemar_exact": {
+              "n01": 0,
+              "n10": 0,
+              "n_discordant": 0,
+              "p_value": 1.0,
+              "significant_at_05": false
+            }
+          }
+        }
+      },
+      "hcad_vs_dense": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Dense RAG (S-PubMedBERT, top-5)",
+        "consensus": {
+          "n_paired": 30,
+          "mean_a": 78.73333333333333,
+          "mean_b": 80.16666666666667,
+          "paired_difference_ci": {
+            "n": 30,
+            "ci_low": -5.366666666666666,
+            "ci_high": 2.6666666666666665,
+            "std": 11.21170365513532,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "mean_difference": -1.4333333333333333,
+            "excludes_zero": false
+          },
+          "wilcoxon_signed_rank": {
+            "n": 30,
+            "n_nonzero": 19,
+            "median_difference": 0.0,
+            "statistic": 141.0,
+            "p_value": 0.21573856991703,
+            "significant_at_05": false
+          },
+          "paired_t_test": {
+            "n": 30,
+            "t": -0.7002227522586643,
+            "df": 29,
+            "p_value": 0.489368113163506,
+            "mean_difference": -1.4333333333333333,
+            "effect_size_dz": -0.12784259889680732,
+            "significant_at_05": false
+          },
+          "mcnemar_exact": {
+            "n01": 1,
+            "n10": 1,
+            "n_discordant": 2,
+            "p_value": 1.0,
+            "significant_at_05": false
+          }
+        },
+        "per_judge": {
+          "ollama:phi4:14b-q4_K_M": {
+            "n_paired": 30,
+            "mean_a": 78.73333333333333,
+            "mean_b": 80.16666666666667,
+            "paired_difference_ci": {
+              "n": 30,
+              "ci_low": -5.366666666666666,
+              "ci_high": 2.6666666666666665,
+              "std": 11.21170365513532,
+              "confidence": 0.95,
+              "n_resamples": 10000,
+              "mean_difference": -1.4333333333333333,
+              "excludes_zero": false
+            },
+            "wilcoxon_signed_rank": {
+              "n": 30,
+              "n_nonzero": 19,
+              "median_difference": 0.0,
+              "statistic": 141.0,
+              "p_value": 0.21573856991703,
+              "significant_at_05": false
+            },
+            "paired_t_test": {
+              "n": 30,
+              "t": -0.7002227522586643,
+              "df": 29,
+              "p_value": 0.489368113163506,
+              "mean_difference": -1.4333333333333333,
+              "effect_size_dz": -0.12784259889680732,
+              "significant_at_05": false
+            },
+            "mcnemar_exact": {
+              "n01": 1,
+              "n10": 1,
+              "n_discordant": 2,
+              "p_value": 1.0,
+              "significant_at_05": false
+            }
+          }
+        }
+      },
+      "hcad_vs_hybrid": {
+        "system_a": "HCAD-RAG",
+        "system_b": "Hybrid BM25+Dense RAG (RRF, top-5)",
+        "consensus": {
+          "n_paired": 30,
+          "mean_a": 78.73333333333333,
+          "mean_b": 78.73333333333333,
+          "paired_difference_ci": {
+            "n": 30,
+            "ci_low": -1.5666666666666667,
+            "ci_high": 1.5333333333333334,
+            "std": 4.425630677830192,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "mean_difference": 0.0,
+            "excludes_zero": false
+          },
+          "wilcoxon_signed_rank": {
+            "n": 30,
+            "n_nonzero": 20,
+            "median_difference": 0.0,
+            "statistic": 178.0,
+            "p_value": 0.5697490985892748,
+            "significant_at_05": false
+          },
+          "paired_t_test": {
+            "n": 30,
+            "t": 0.0,
+            "df": 29,
+            "p_value": 1.0,
+            "mean_difference": 0.0,
+            "effect_size_dz": 0.0,
+            "significant_at_05": false
+          },
+          "mcnemar_exact": {
+            "n01": 0,
+            "n10": 0,
+            "n_discordant": 0,
+            "p_value": 1.0,
+            "significant_at_05": false
+          }
+        },
+        "per_judge": {
+          "ollama:phi4:14b-q4_K_M": {
+            "n_paired": 30,
+            "mean_a": 78.73333333333333,
+            "mean_b": 78.73333333333333,
+            "paired_difference_ci": {
+              "n": 30,
+              "ci_low": -1.5666666666666667,
+              "ci_high": 1.5333333333333334,
+              "std": 4.425630677830192,
+              "confidence": 0.95,
+              "n_resamples": 10000,
+              "mean_difference": 0.0,
+              "excludes_zero": false
+            },
+            "wilcoxon_signed_rank": {
+              "n": 30,
+              "n_nonzero": 20,
+              "median_difference": 0.0,
+              "statistic": 178.0,
+              "p_value": 0.5697490985892748,
+              "significant_at_05": false
+            },
+            "paired_t_test": {
+              "n": 30,
+              "t": 0.0,
+              "df": 29,
+              "p_value": 1.0,
+              "mean_difference": 0.0,
+              "effect_size_dz": 0.0,
+              "significant_at_05": false
+            },
+            "mcnemar_exact": {
+              "n01": 0,
+              "n10": 0,
+              "n_discordant": 0,
+              "p_value": 1.0,
+              "significant_at_05": false
+            }
+          }
+        }
+      },
+      "dense_vs_closed_book": {
+        "system_a": "Dense RAG (S-PubMedBERT, top-5)",
+        "system_b": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+        "consensus": {
+          "n_paired": 30,
+          "mean_a": 80.16666666666667,
+          "mean_b": 77.53333333333333,
+          "paired_difference_ci": {
+            "n": 30,
+            "ci_low": -2.066666666666667,
+            "ci_high": 6.733333333333333,
+            "std": 12.38041649718127,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "mean_difference": 2.6333333333333333,
+            "excludes_zero": false
+          },
+          "wilcoxon_signed_rank": {
+            "n": 30,
+            "n_nonzero": 27,
+            "median_difference": 2.0,
+            "statistic": 90.5,
+            "p_value": 0.00414622165592051,
+            "significant_at_05": true
+          },
+          "paired_t_test": {
+            "n": 30,
+            "t": 1.1650141725242629,
+            "df": 29,
+            "p_value": 0.2535071722048634,
+            "mean_difference": 2.6333333333333333,
+            "effect_size_dz": 0.21270151403491808,
+            "significant_at_05": false
+          },
+          "mcnemar_exact": {
+            "n01": 2,
+            "n10": 1,
+            "n_discordant": 3,
+            "p_value": 1.0,
+            "significant_at_05": false
+          }
+        },
+        "per_judge": {
+          "ollama:phi4:14b-q4_K_M": {
+            "n_paired": 30,
+            "mean_a": 80.16666666666667,
+            "mean_b": 77.53333333333333,
+            "paired_difference_ci": {
+              "n": 30,
+              "ci_low": -2.066666666666667,
+              "ci_high": 6.733333333333333,
+              "std": 12.38041649718127,
+              "confidence": 0.95,
+              "n_resamples": 10000,
+              "mean_difference": 2.6333333333333333,
+              "excludes_zero": false
+            },
+            "wilcoxon_signed_rank": {
+              "n": 30,
+              "n_nonzero": 27,
+              "median_difference": 2.0,
+              "statistic": 90.5,
+              "p_value": 0.00414622165592051,
+              "significant_at_05": true
+            },
+            "paired_t_test": {
+              "n": 30,
+              "t": 1.1650141725242629,
+              "df": 29,
+              "p_value": 0.2535071722048634,
+              "mean_difference": 2.6333333333333333,
+              "effect_size_dz": 0.21270151403491808,
+              "significant_at_05": false
+            },
+            "mcnemar_exact": {
+              "n01": 2,
+              "n10": 1,
+              "n_discordant": 3,
+              "p_value": 1.0,
+              "significant_at_05": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "inter_judge_agreement": {
+    "judges": [
+      "ollama:phi4:14b-q4_K_M"
+    ],
+    "pairwise": {},
+    "fleiss": {},
+    "note": "Agreement requires >= 2 judges."
+  },
+  "retrieval_latency_seconds": {
+    "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": 0.0,
+    "BM25 RAG (top-5)": 0.006549178600026709,
+    "Dense RAG (S-PubMedBERT, top-5)": 0.1553715429221888,
+    "Hybrid BM25+Dense RAG (RRF, top-5)": 0.17409855983334838,
+    "HCAD-RAG": 0.20658961814437538
+  },
+  "latency_breakdown": {
+    "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "median": null
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0
+      },
+      "retrieval_stage_seconds": {},
+      "generation_seconds": {
+        "n": 30,
+        "mean": 39.139283262299706,
+        "std": 6.735077945105197,
+        "median": 39.73467321249882
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.5087805333333333,
+        "std": 0.0725079728542309,
+        "median": 0.506157
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 19.882573633266666,
+        "std": 3.481833245198478,
+        "median": 19.982106
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 278.23333333333335,
+        "std": 11.874874469995921,
+        "median": 277.5
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 638.7,
+        "std": 103.01695541729177,
+        "median": 641.5
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 32.20933529250551,
+        "std": 0.809043040719284,
+        "median": 32.10277684784487
+      },
+      "abstention_rate": 0.0
+    },
+    "BM25 RAG (top-5)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.006549178600026709,
+        "std": 0.0028951514421743847,
+        "median": 0.006920272333294028
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.006549178600026708,
+        "std": 0.002877400492711756,
+        "median": 0.006906212999638228
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.013674571700100084,
+        "std": 0.006901429611374752,
+        "median": 0.012981792000573478
+      },
+      "retrieval_stage_seconds": {},
+      "generation_seconds": {
+        "n": 30,
+        "mean": 21.29036946436681,
+        "std": 5.1292515106074825,
+        "median": 20.712423023000156
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.7507945666666667,
+        "std": 0.48555202323737584,
+        "median": 0.561177
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 20.45587769993334,
+        "std": 5.1376511820487485,
+        "median": 19.982321
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 530.4666666666667,
+        "std": 28.546070849059774,
+        "median": 524.0
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 623.3333333333334,
+        "std": 156.91691922871124,
+        "median": 605.0
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 30.485440437300163,
+        "std": 0.9631815304035354,
+        "median": 30.29195079440592
+      },
+      "abstention_rate": 0.0
+    },
+    "Dense RAG (S-PubMedBERT, top-5)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.1553715429221888,
+        "std": 0.003392997783787409,
+        "median": 0.15569251183327046
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.1553715429221888,
+        "std": 0.004316139222180509,
+        "median": 0.15546936999908212
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 1.6644236526333165,
+        "std": 2.038725000468204,
+        "median": 0.47445598799959043
+      },
+      "retrieval_stage_seconds": {},
+      "generation_seconds": {
+        "n": 30,
+        "mean": 19.707800479566384,
+        "std": 4.509125851681656,
+        "median": 18.31059395650027
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.49791076659999994,
+        "std": 0.048080658465284164,
+        "median": 0.4834175
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 19.114310566666667,
+        "std": 4.516750265668095,
+        "median": 17.706273
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 532.9,
+        "std": 29.386074581514706,
+        "median": 526.5
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 617.5,
+        "std": 147.17424577924513,
+        "median": 575.5
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 32.29655197352173,
+        "std": 0.653624977528491,
+        "median": 32.44448029452619
+      },
+      "abstention_rate": 0.0
+    },
+    "Hybrid BM25+Dense RAG (RRF, top-5)": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.17409855983334838,
+        "std": 0.00932219882320845,
+        "median": 0.17303028416654342
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.1740985598333484,
+        "std": 0.012139729008738531,
+        "median": 0.17080749900060255
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.2005100070000329,
+        "std": 0.02090279085025524,
+        "median": 0.19664321250047578
+      },
+      "retrieval_stage_seconds": {},
+      "generation_seconds": {
+        "n": 30,
+        "mean": 19.282316160233464,
+        "std": 4.184172129197859,
+        "median": 18.96042144399962
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.4636847666666667,
+        "std": 0.028447238457189997,
+        "median": 0.47202350000000004
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 18.723405800000002,
+        "std": 4.186627203203473,
+        "median": 18.401659000000002
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 530.9,
+        "std": 27.281862106535176,
+        "median": 527.0
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 602.6333333333333,
+        "std": 128.5702500402107,
+        "median": 593.5
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 32.24691961828967,
+        "std": 0.49168180376995646,
+        "median": 32.27494601775723
+      },
+      "abstention_rate": 0.0
+    },
+    "HCAD-RAG": {
+      "n_questions": 30,
+      "retrieval_seconds_per_question": {
+        "n": 30,
+        "mean": 0.20658961814437538,
+        "std": 0.18786376131889176,
+        "median": 0.1458809633333355
+      },
+      "retrieval_seconds_all_runs": {
+        "n": 90,
+        "mean": 0.20658961814437538,
+        "std": 0.1858653959135795,
+        "median": 0.14538514250011758
+      },
+      "retrieval_cold_seconds": {
+        "n": 30,
+        "mean": 0.507571674033458,
+        "std": 0.29697983633002606,
+        "median": 0.4489139085012539
+      },
+      "retrieval_stage_seconds": {
+        "candidate_pool": {
+          "n": 30,
+          "mean": 0.09602713060010805,
+          "std": 0.1742965202144112,
+          "median": 0.04299437566684598
+        },
+        "decision_gate": {
+          "n": 30,
+          "mean": 9.04141888188153e-05,
+          "std": 1.5266374385284936e-05,
+          "median": 9.340616679764935e-05
+        },
+        "query_understanding": {
+          "n": 30,
+          "mean": 0.018296367211097377,
+          "std": 0.0034694846437901606,
+          "median": 0.01861369066652211
+        },
+        "scoring_and_filter": {
+          "n": 30,
+          "mean": 0.08494224099995844,
+          "std": 0.030978976530700277,
+          "median": 0.08315265216636665
+        },
+        "semantic_decoupling": {
+          "n": 30,
+          "mean": 0.007153945844452715,
+          "std": 0.0011594527157011262,
+          "median": 0.007091107166540192
+        }
+      },
+      "generation_seconds": {
+        "n": 30,
+        "mean": 20.474177128566694,
+        "std": 4.030844283092648,
+        "median": 20.416551292499207
+      },
+      "prefill_seconds": {
+        "n": 30,
+        "mean": 0.5512650666666666,
+        "std": 0.34023655491010785,
+        "median": 0.48744299999999996
+      },
+      "decode_seconds": {
+        "n": 30,
+        "mean": 19.82695779996666,
+        "std": 4.061968997909317,
+        "median": 19.4761575
+      },
+      "prompt_tokens": {
+        "n": 30,
+        "mean": 558.4,
+        "std": 98.27779066468189,
+        "median": 531.5
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 628.1333333333333,
+        "std": 124.1275021162079,
+        "median": 620.0
+      },
+      "tokens_per_second": {
+        "n": 30,
+        "mean": 31.729766552640562,
+        "std": 0.4492458781285025,
+        "median": 31.638310742089075
+      },
+      "abstention_rate": 0.0
+    }
+  },
+  "retrieval_quality": {
+    "k": 5,
+    "systems": {
+      "BM25 RAG (top-5)": {
+        "ndcg_at_k": {
+          "n": 30,
+          "mean": 0.94122,
+          "ci_low": 0.86183,
+          "ci_high": 1.0,
+          "std": 0.202377006326448,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "recall_at_k": {
+          "n": 30,
+          "mean": 0.9666666666666667,
+          "ci_low": 0.9,
+          "ci_high": 1.0,
+          "std": 0.18257418583505533,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      },
+      "Dense RAG (S-PubMedBERT, top-5)": {
+        "ndcg_at_k": {
+          "n": 30,
+          "mean": 0.91896,
+          "ci_low": 0.8173733333333334,
+          "ci_high": 0.9925233333333333,
+          "std": 0.2539211791902741,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "recall_at_k": {
+          "n": 30,
+          "mean": 0.9333333333333333,
+          "ci_low": 0.8333333333333334,
+          "ci_high": 1.0,
+          "std": 0.2537081317024625,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      },
+      "Hybrid BM25+Dense RAG (RRF, top-5)": {
+        "ndcg_at_k": {
+          "n": 30,
+          "mean": 0.9780599999999999,
+          "ci_low": 0.9512397499999999,
+          "ci_high": 0.99558,
+          "std": 0.06697571664931742,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "recall_at_k": {
+          "n": 30,
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "std": 0.0,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      },
+      "HCAD-RAG": {
+        "ndcg_at_k": {
+          "n": 30,
+          "mean": 0.87466,
+          "ci_low": 0.7674648333333334,
+          "ci_high": 0.9629837499999999,
+          "std": 0.2783996886145702,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        },
+        "recall_at_k": {
+          "n": 30,
+          "mean": 0.8550000000000002,
+          "ci_low": 0.7511932500000001,
+          "ci_high": 0.9408333333333334,
+          "std": 0.2752708346588739,
+          "confidence": 0.95,
+          "n_resamples": 10000
+        }
+      }
+    },
+    "n_samples": 30
+  },
+  "citation_precision": {
+    "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)": {
+      "n_answers_with_citations": 0,
+      "n_answers": 30,
+      "total_citations": 0,
+      "mean_precision": null
+    },
+    "BM25 RAG (top-5)": {
+      "n_answers_with_citations": 19,
+      "n_answers": 30,
+      "total_citations": 48,
+      "mean_precision": 1.0
+    },
+    "Dense RAG (S-PubMedBERT, top-5)": {
+      "n_answers_with_citations": 21,
+      "n_answers": 30,
+      "total_citations": 65,
+      "mean_precision": 1.0
+    },
+    "Hybrid BM25+Dense RAG (RRF, top-5)": {
+      "n_answers_with_citations": 24,
+      "n_answers": 30,
+      "total_citations": 67,
+      "mean_precision": 0.9583
+    },
+    "HCAD-RAG": {
+      "n_answers_with_citations": 20,
+      "n_answers": 30,
+      "total_citations": 61,
+      "mean_precision": 0.99
+    }
+  },
+  "judge_failures": {
+    "ollama:phi4:14b-q4_K_M": 0
+  },
+  "evidence_diagnostics": {
+    "BM25 RAG (top-5)": {
+      "n_questions": 30,
+      "mean_n_items": 5.0,
+      "mean_n_prose": 0.0,
+      "mean_n_kg": 5.0,
+      "mean_n_kg_facts": 5.0,
+      "mean_words": 35.9,
+      "gold_in_evidence_rate": 0.967,
+      "gold_at_rank1_rate": 0.9
+    },
+    "Dense RAG (S-PubMedBERT, top-5)": {
+      "n_questions": 30,
+      "mean_n_items": 5.0,
+      "mean_n_prose": 0.0,
+      "mean_n_kg": 5.0,
+      "mean_n_kg_facts": 5.0,
+      "mean_words": 38.33,
+      "gold_in_evidence_rate": 0.933,
+      "gold_at_rank1_rate": 0.9
+    },
+    "Hybrid BM25+Dense RAG (RRF, top-5)": {
+      "n_questions": 30,
+      "mean_n_items": 5.0,
+      "mean_n_prose": 0.0,
+      "mean_n_kg": 5.0,
+      "mean_n_kg_facts": 5.0,
+      "mean_words": 35.87,
+      "gold_in_evidence_rate": 1.0,
+      "gold_at_rank1_rate": 0.967
+    },
+    "HCAD-RAG": {
+      "n_questions": 30,
+      "mean_n_items": 4.03,
+      "mean_n_prose": 0.0,
+      "mean_n_kg": 4.03,
+      "mean_n_kg_facts": 6.67,
+      "mean_words": 37.5,
+      "gold_in_evidence_rate": 0.933,
+      "gold_at_rank1_rate": 0.867
+    }
+  },
+  "grounded_mode": {
+    "grounded": 30,
+    "parametric": 0
+  },
+  "num_samples": 30,
+  "sample_source_counts": {
+    "paper_protocol": 30
+  },
+  "judge": {
+    "ensemble": [
+      "ollama:phi4:14b-q4_K_M"
+    ]
+  }
+}

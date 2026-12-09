@@ -1,0 +1,52 @@
+{
+  "system": "detector_gemma2-9b-instruct-q4_K_M",
+  "evaluation_mode": "detector",
+  "num_samples": 200,
+  "num_classifications": 400,
+  "classifier_model": "gemma2:9b-instruct-q4_K_M",
+  "note": "detector mode measures only the classifier LLM on fixed gt/hallucinated pairs - it does NOT evaluate the RAG pipeline.",
+  "overall": {
+    "precision": 0.7949,
+    "recall": 0.93,
+    "specificity": 0.76,
+    "f1": 0.8571,
+    "accuracy": 0.845,
+    "tp": 186,
+    "fp": 48,
+    "tn": 152,
+    "fn": 14
+  },
+  "easy": {
+    "precision": 0.8308,
+    "recall": 0.9818,
+    "specificity": 0.8,
+    "f1": 0.9,
+    "accuracy": 0.8909,
+    "tp": 54,
+    "fp": 11,
+    "tn": 44,
+    "fn": 1
+  },
+  "medium": {
+    "precision": 0.825,
+    "recall": 0.9565,
+    "specificity": 0.7971,
+    "f1": 0.8859,
+    "accuracy": 0.8768,
+    "tp": 66,
+    "fp": 14,
+    "tn": 55,
+    "fn": 3
+  },
+  "hard": {
+    "precision": 0.7416,
+    "recall": 0.8684,
+    "specificity": 0.6974,
+    "f1": 0.8,
+    "accuracy": 0.7829,
+    "tp": 66,
+    "fp": 23,
+    "tn": 53,
+    "fn": 10
+  }
+}

@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llllllll}
+\toprule
+comparison & system\_a & system\_b & n & win\_pct & tie\_pct & loss\_pct & decisive\_win\_rate\_pct \\
+\midrule
+hcad\_vs\_closed\_book & HCAD-RAG & Mistral-7B-Instruct-v0.3 (Zero-Retrieval / Closed-Book) & 30 & 56.67 & 30.00 & 13.33 & 80.95 \\
+hcad\_vs\_bm25 & HCAD-RAG & BM25 RAG (top-5) & 30 & 46.67 & 36.67 & 16.67 & 73.68 \\
+hcad\_vs\_dense & HCAD-RAG & Dense RAG (S-PubMedBERT, top-5) & 30 & 36.67 & 43.33 & 20.00 & 64.71 \\
+hcad\_vs\_hybrid & HCAD-RAG & Hybrid BM25+Dense RAG (RRF, top-5) & 30 & 40.00 & 30.00 & 30.00 & 57.14 \\
+hcad\_vs\_reranker & HCAD-RAG & Cross-Encoder Rerank RAG (MedCPT, top-5) & 30 & 43.33 & 36.67 & 20.00 & 68.42 \\
+hcad\_vs\_graphrag & HCAD-RAG & GraphRAG (PrimeKG 2-hop + Dense, top-5) & 30 & 40.00 & 40.00 & 20.00 & 66.67 \\
+hcad\_vs\_hcad\_no\_decoupling & HCAD-RAG & HCAD-RAG w/o Decoupling & 30 & 30.00 & 33.33 & 36.67 & 45.00 \\
+hcad\_vs\_hcad\_no\_gs & HCAD-RAG & HCAD-RAG w/o Soft Gram-Schmidt & 30 & 26.67 & 43.33 & 30.00 & 47.06 \\
+hcad\_vs\_hcad\_no\_gate & HCAD-RAG & HCAD-RAG w/o Decision Gate & 30 & 46.67 & 36.67 & 16.67 & 73.68 \\
+hcad\_vs\_hcad\_no\_aniso & HCAD-RAG & HCAD-RAG w/o Anisotropic Weighting & 30 & 30.00 & 43.33 & 26.67 & 52.94 \\
+dense\_vs\_closed\_book & Dense RAG (S-PubMedBERT, top-5) & Mistral-7B-Instruct-v0.3 (Zero-Retrieval / Closed-Book) & 30 & 50.00 & 16.67 & 33.33 & 60.00 \\
+\bottomrule
+\end{tabular}
+\caption{Pairwise outcomes from system A's perspective (judge consensus, AB+BA counterbalanced)}
+\label{tab:table4_win_rates}
+\end{table}

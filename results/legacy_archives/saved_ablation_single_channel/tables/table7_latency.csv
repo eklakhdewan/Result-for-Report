@@ -1,0 +1,6 @@
+system,retrieval_mean_s,retrieval_std_s,generation_mean_s,generation_std_s,prompt_tokens,generated_tokens,tokens_per_s,abstention_rate,n
+Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book),0.0,0.0,47.204,8.019,281.0,638.3,24.79,0.0,30
+BM25 RAG (top-5),0.0066,0.0027,26.645,6.283,536.0,613.9,23.48,0.0,30
+"Dense RAG (S-PubMedBERT, top-5)",0.152,0.0052,22.85,3.227,537.8,581.7,26.04,0.0,30
+"Hybrid BM25+Dense RAG (RRF, top-5)",0.1666,0.008,24.78,5.337,534.9,608.6,25.23,0.0,30
+HCAD-RAG,0.1693,0.1151,25.308,4.651,580.1,607.8,24.57,0.0,30

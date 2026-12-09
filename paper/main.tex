@@ -1,0 +1,667 @@
+\documentclass[10pt,letterpaper]{article}
+
+% Single-Column Academic Layout (NeurIPS / TMLR / ML4H style, 6.6in text width)
+\usepackage[letterpaper,top=0.95in,bottom=0.95in,left=0.95in,right=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\IfFileExists{helvet.sty}{\usepackage[scaled=0.90]{helvet}}{}
+\IfFileExists{courier.sty}{\usepackage{courier}}{}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\emergencystretch=2em
+\raggedbottom
+\setlength{\parskip}{4.5pt plus 1pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+
+% Math & tables
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{placeins}
+
+% Graphics & diagrams
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+
+% Clean Page Headers & Section Styling
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .3ex minus .2ex}{0.7ex plus .1ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus .2ex minus .2ex}{0.5ex plus .1ex}
+
+% Citations & anonymized PDF links
+\usepackage[authoryear,round]{natbib}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{0pt plus 0.4pt}
+\hyphenation{PubMedBERT MedCPT GraphRAG LightRAG PrimeKG SciSpaCy SapBERT Metformin Granite Mistral Gemma Llama}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Does Your Retriever Know What Contraindicated Means? Relation-Aware Retrieval for Biomedical RAG},
+  pdfauthor={Niraj Kumar Das, Ajhesh Basnet, Eklakh Dewan, Rahul Vyas},
+  pdfsubject={Relation-Aware Retrieval for Biomedical RAG},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+]{hyperref}
+
+\graphicspath{{figures/}}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{6}
+
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \cfoot{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\newcommand{\stagebadge}[2]{%
+  \fcolorbox{#1!70!black}{white}{\scriptsize\bfseries\color{#1!70!black}#2}%
+}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  \noindent\rule{\linewidth}{2.5pt}\\[1.1em]
+  {\Large\bfseries Does Your Retriever Know What ``Contraindicated'' Means?\\Relation-Aware Retrieval for Biomedical RAG}\\[1.0em]
+  \noindent\rule{\linewidth}{1pt}\\[1.0em]
+  \begin{tabular}{@{}c@{\hspace{4.2em}}c@{}}
+    {\large Niraj Kumar Das} & {\large Ajhesh Basnet} \\
+    {\small\texttt{nirajkd.official@gmail.com}} & {\small\texttt{ajheshbasnet@gmail.com}} \\[0.55em]
+    {\large Eklakh Dewan} & {\large Rahul Vyas} \\
+    {\small\texttt{eklakhdewan78@gmail.com}} & {\small\texttt{rahulvyas11021998@gmail.com}} \\
+  \end{tabular}\\[0.55em]
+  {\normalsize Department of Artificial Intelligence and Data Science}\\[0.15em]
+  {\normalsize KPR Institute of Engineering and Technology, Coimbatore, Tamil Nadu, India}
+\end{center}
+\vspace{0.6em}
+
+\begin{abstract}
+Biomedical dense bi-encoders often capture entity overlap while ignoring relational polarity, which causes retrieval systems to rank therapeutic \emph{indications} above serious \emph{contraindications} for the same drug. We present \textbf{HCAD-RAG} (\emph{Hypergraph Contextual Anisotropic Decoupling Retrieval-Augmented Generation}), a five-stage retrieval and evidence-selection pipeline that enforces clinical predicate and polarity constraints without modifying generator weights. First, a query parser identifies biomedical entities, rule-derived clinical predicates, and clause-bounded negation cues normalized to PrimeKG relation phrasing. Second, candidate generation merges dense passage search, relation-grouped PrimeKG neighborhoods ordered by inverse-log-degree damping, and shared-tail $n$-ary clinical records. Third, a decoupling stage separates queries and candidates into Entity, Relation, and Modifier ($E/R/M$) channels via two-pass soft modified Gram--Schmidt ($\eta = 0.70$) with query-conditioned presence masking. Fourth, full-text cosine, BM25, and MedCPT cross-encoder scores are combined with structured channel similarity and an explicit clinical polarity and exclusion adjustment, followed by dual-stage Heaviside filtering and a local-calibrated Decision Gate capped at 350 evidence words. On a controlled 140-query indication-versus-contraindication suite covering 35 drugs, HCAD-RAG attains \textbf{1.000} pair accuracy and \textbf{0.000} polarity error (MRR \textbf{0.993} text-only, \textbf{1.000} with graph metadata), removing the \textbf{0.229} dense bi-encoder and \textbf{0.193} MedCPT cross-encoder error rates ($p < 1.5 \times 10^{-8}$, exact McNemar). On a held-out 30-question, 11-arm clinical synthesis benchmark evaluated across four 4-bit generators (\texttt{Llama-\allowbreak 3.1-\allowbreak 8B}, \texttt{Gemma-\allowbreak 2-\allowbreak 9B}, \texttt{Mistral-\allowbreak 7B-\allowbreak v0.3}, and \texttt{Granite-\allowbreak 3.3-\allowbreak 8B}; deterministic \texttt{Qwen3-\allowbreak 14B} judge), HCAD-RAG leads all non-ablation systems on every generator (77.00, 81.10, 79.80, and 82.80), improving by 3.77--7.57 rubric points over Dense RAG and 2.33--4.60 points over a source-matched GraphRAG baseline. Unconfounded warm retrieval averages 1.05\,s (vs.\ 0.18\,s Dense and 0.44\,s GraphRAG), while evaluations on \textsc{NevIR}, \textsc{ExcluIR}, \textsc{MIRAGE}, and \textsc{MedHallu} establish where rule-based biomedical polarity handling helps and where general syntactic negation still limits dense scorers.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+
+Conditioning Large Language Models (LLMs) on retrieved biomedical literature and curated clinical facts reduces unsupported claims relative to closed-book generation~\citep{lewis2020rag,xiong2024mirage}. Most clinical Retrieval-Augmented Generation (RAG) pipelines rank candidate passages with sparse lexical scorers such as BM25~\citep{robertson2009bm25} or dense bi-encoders such as \texttt{S-\allowbreak PubMedBERT-\allowbreak MS-\allowbreak MARCO}~\citep{deka2022spubmedbert} and \texttt{MedCPT}~\citep{jin2023medcpt}. In pharmacotherapy and clinical decision support, however, matching surface entities without resolving predicate direction creates a serious safety gap. A question asking when a drug must be withheld shares almost identical terminology with a statement describing its standard clinical indication. Collapsing entity, predicate, and negation cues into one embedding vector often leaves high-frequency indication passages ranked ahead of contraindication warnings.
+
+Outside biomedical knowledge graphs, neural ranking failures under negation and exclusion constraints are well documented on \textsc{NevIR}~\citep{weller2024nevir} and \textsc{ExcluIR}~\citep{zhang2025excluir}. Recent graph-augmented frameworks such as \textsc{GraphRAG}~\citep{edge2024graphrag}, \textsc{LightRAG}~\citep{guo2024lightrag}, and \textsc{Hyper-RAG}~\citep{feng2025hyperrag} mitigate isolated-passage blindness by expanding over entity neighborhoods or $n$-ary relations, yet serialized graph sentences scored with a flat vector similarity still confuse opposing predicates attached to the same drug or disease node.
+
+To address relation conflation directly within retrieval, we propose \textbf{HCAD-RAG} (\emph{Hypergraph Contextual Anisotropic Decoupling RAG}) over a 125,845-document corpus uniting PrimeKG~\citep{chandak2023primekg}, PubMed Central articles, and medical textbooks. Instead of fine-tuning the generator or calling external verifier APIs, HCAD-RAG restructures retrieval and evidence assembly in four parts:
+\begin{enumerate}
+    \item \textbf{Masked $E/R/M$ semantic decoupling:} Query and candidate spans are split into Entity, Relation, and Modifier channels, partially orthogonalized with soft modified Gram--Schmidt ($\eta=0.70$) using orthogonal neutral-channel anchors and missing-channel priors (\S\ref{sec:decoupling}).
+    \item \textbf{Hub-damped PrimeKG expansion and $n$-ary facts:} Candidate pools pair dense retrieval with relation-grouped 1- and 2-hop graph neighborhoods weighted by inverse-log-degree damping alongside shared-tail $n$-ary clinical records (\S\ref{sec:pool}).
+    \item \textbf{Polarity-adjusted fusion and calibrated gating:} Dense, BM25, MedCPT cross-encoder, and channel similarities are combined with an explicit clinical polarity and exclusion term before statistical Heaviside filtering and a deterministic local Decision Gate enforcing a 350-word evidence limit (\S\ref{sec:scoring}).
+    \item \textbf{Controlled empirical validation:} Across four 4-bit open-weight LLMs, we compare against six retrieval baselines (Closed-Book, BM25, Dense, Hybrid RRF, MedCPT Cross-Encoder, and source-matched GraphRAG) and four component ablations, supplemented by clinical polarity, \textsc{NevIR}, \textsc{ExcluIR}, \textsc{MIRAGE}, \textsc{MedHallu}, and unconfounded retrieval-latency benchmarks (\S\ref{sec:setup}--\ref{sec:results}).
+\end{enumerate}
+
+% =============================================================================
+\section{Related Work}
+% =============================================================================
+
+\paragraph{Sparse, Dense, and Reranked Biomedical IR.}
+Lexical scoring with Okapi BM25~\citep{robertson2009bm25} retains exact drug names and explicit warning tokens but misses clinical paraphrases, whereas domain-adapted bi-encoders~\citep{deka2022spubmedbert,jin2023medcpt} bridge terminological variation across abstracts. Common hybrid pipelines merge sparse and dense lists through Reciprocal Rank Fusion (RRF)~\citep{cormack2009rrf} or add second-stage rerankers via cross-encoders~\citep{jin2023medcpt} and late-interaction token matching~\citep{khattab2020colbert}. Under identical corpora and token budgets, our experiments show that BM25, Dense, RRF, and MedCPT Cross-Encoder reranking all still invert 19.3\%--25.0\% of paired indication/contraindication queries.
+
+\paragraph{Biomedical Knowledge Graphs and Graph-Augmented RAG.}
+PrimeKG integrates 20 biomedical databases covering 17,080 diseases and over four million edges with explicit predicate typing for \emph{indication}, \emph{contraindication}, and \emph{off-label use}~\citep{chandak2023primekg}. Query linking commonly pairs biomedical NER from \texttt{scispaCy}~\citep{neumann2019scispacy} with self-aligned concept encoders such as SapBERT~\citep{liu2021sapbert}. Structure-aware retrieval architectures~\citep{edge2024graphrag,guo2024lightrag,feng2025hyperrag} enrich prompt context with multi-hop summaries or beyond-pairwise structures, reducing unsupported generation relative to text-only RAG. However, because graph additions are typically ranked as serialized strings without isolating predicate or polarity channels, raw gains often conflate corpus coverage with retrieval modeling unless tested against a source-matched GraphRAG baseline.
+
+\paragraph{Negation Sensitivity and Clinical Groundedness Benchmarks.}
+\textsc{NevIR}~\citep{weller2024nevir} demonstrated that dense retrievers frequently fall below chance when ranking minimal negation-inverted pairs, and \textsc{ExcluIR}~\citep{zhang2025excluir} introduced targeted evaluation for explicit exclusion queries. In clinical QA, \textsc{MedQA}~\citep{jin2021medqa} and \textsc{PubMedQA}~\citep{jin2019pubmedqa} (alongside broader biomedical suites in \textsc{MIRAGE}~\citep{xiong2024mirage}) measure reasoning over licensing exams and study abstracts, while \textsc{MedHallu}~\citep{pandit2025medhallu} assesses medical hallucination detection and groundedness across difficulty tiers. Evaluating open-ended synthesis with LLM judges~\citep{zheng2023judging} further demands AB+BA position counterbalancing, anonymized evidence labels, paired nonparametric testing, and reliability checks~\citep{landis1977kappa}.
+
+% =============================================================================
+\section{Methodology: HCAD-RAG}
+% =============================================================================
+
+Figure~\ref{fig:pipeline} traces the end-to-end HCAD-RAG retrieval path from raw question to evidence-bounded prompt. Each stage narrows and re-weights evidence without altering LLM weights: Stage~1 (18\,ms warm) extracts entities and normalized clinical predicates; Stage~2 (841\,ms warm) expands the initial vector search into at most 80 hub-damped graph and shared-tail candidates; Stage~3 (9\,ms warm) splits each text into three channel embeddings ($E/R/M$) so drug names cannot drown out predicate or negation signals; Stage~4 (180\,ms warm) scores the candidate pool with MedCPT reranking on the top~24 items, explicit polarity penalties, and adaptive Heaviside filtering; and Stage~5 ($<$1\,ms) enforces group caps and a strict 350-word limit before generation. Every threshold and ablation flag below mirrors our public reference code.
+
+\begin{figure}[t!]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.48cm and 0.42cm,
+    stage/.style={
+        rectangle, rounded corners=4pt, draw=#1!70!black, fill=#1!8,
+        thick, text width=3.15cm, minimum height=2.55cm, align=center, font=\footnotesize
+    },
+    arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!65}
+]
+\node[stage=teal] (s1) {
+    {\bfseries Stage 1: Query Understanding}\\[3pt]
+    \texttt{scispaCy} NER + SapBERT linking ($\tau{=}0.65$); rule predicates \& clause-bounded negation mapped to PrimeKG verb phrases.\\[4pt]
+    \stagebadge{teal}{18\,ms warm}
+};
+\node[stage=violet, right=of s1] (s2) {
+    {\bfseries Stage 2: Candidate Pool ($\le 80$)}\\[3pt]
+    Dense $30$-NN (+ prose floor) + relation-grouped PrimeKG edges (soft hub damping) + $n$-ary shared-tail facts.\\[4pt]
+    \stagebadge{violet}{841\,ms warm}
+};
+\node[stage=cyan!80!blue, right=of s2] (s3) {
+    {\bfseries Stage 3: Semantic Decoupling}\\[3pt]
+    $3{\times}768$ $[E;R;M]$ matrices; soft MGS ($\eta{=}0.70$); absent-anchor guard; query-conditioned presence masking ($S_{\text{miss}}{=}0.20$).\\[4pt]
+    \stagebadge{cyan!80!blue}{9\,ms warm}
+};
+\node[stage=orange!85!black, right=of s3] (s4) {
+    {\bfseries Stage 4: Hybrid Scoring \& Filter}\\[3pt]
+    $\Phi = w_d s_{\text{base}} + (1{-}w_d)\Phi_{\text{struct}} + \Delta_{\text{pol}}$; MedCPT rerank ($w_{\text{ce}}{=}0.20$); dual-gated Heaviside + dense anchors.\\[4pt]
+    \stagebadge{orange!85!black}{180\,ms warm}
+};
+\node[stage=green!55!black, right=of s4] (s5) {
+    {\bfseries Stage 5: Decision Gate \& LLM}\\[3pt]
+    Local-calibrated gate ($\Phi{\ge}0.52$, $\le 3$/rel, $\le 5$ items, 350w budget, grouped tails); shared synthesis prompt.\\[4pt]
+    \stagebadge{green!55!black}{$<$1\,ms gate}
+};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5);
+\end{tikzpicture}%
+}
+\caption{Five-stage HCAD-RAG retrieval and local-calibrated evidence-selection pipeline with measured per-stage warm retrieval latencies on \texttt{Granite-3.3-8B} ($n=30$ test questions, total mean retrieval $1.05$\,s).}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Stage 1: Biomedical Query Understanding}
+For an incoming clinical query $q$, our entity extraction stage identifies drug and disease mentions with \texttt{scispaCy} (\texttt{en\_\allowbreak ner\_\allowbreak bc5cdr\_\allowbreak md}) and protein, gene, or cell spans with \texttt{en\_\allowbreak ner\_\allowbreak jnlpba\_\allowbreak md}~\citep{neumann2019scispacy}. Extracted surface forms are matched to canonical PrimeKG nodes via exact case-insensitive lookup first, then via \texttt{SapBERT}~\citep{liu2021sapbert} nearest-neighbor similarity above threshold $\tau_{\text{link}} = 0.65$. In parallel, a rule-based predicate parser inspects ordered entity spans and surrounding clauses across 13 clinical relations (including \texttt{TREATS}, \texttt{CONTRAINDICATED}, \texttt{CAUSES}, \texttt{TARGETS}, and \texttt{NOT\_\allowbreak RECOMMENDED}) together with 32 word-boundary negation, severity, and temporal triggers. Negation boundaries terminate at punctuation and contrastive conjunctions (\emph{however}, \emph{but}, \emph{although}, \emph{whereas}) so a negative clause cannot flip an adjacent assertion. Recognized predicates are normalized to PrimeKG's verb wording (e.g., mapping \texttt{CONTRAINDICATED} to \emph{``is contraindicated in and must not be used for''}) to align query phrasing with graph statements.
+
+\subsection{Stage 2: Multi-Channel Candidate Pool Construction}
+\label{sec:pool}
+HCAD-RAG assembles a deduplicated candidate set $\mathcal{C}(q)$ capped at $|\mathcal{C}(q)| \le 80$ from three complementary retrieval streams:
+\begin{enumerate}
+    \item \textbf{Dense passage search:} The top $n_{\text{vec}} = 30$ cosine matches from ChromaDB over all indexed documents; if fewer than two \texttt{clinical\_\allowbreak text} prose passages appear, up to five additional narrative chunks are appended so concise triples do not crowd out contextual text.
+    \item \textbf{Relation-grouped PrimeKG neighborhoods:} Because PrimeKG represents directed relations symmetrically in both directions, every triple is oriented by expected head entity type (such as \texttt{drug} $\to$ \texttt{disease} for \emph{indication} and \emph{contraindication}) and formatted using one shared verbalizer so graph and vector candidates deduplicate cleanly. Around up to five linked query entities, 1-hop neighbors are grouped by relation type alongside at most eight 2-hop bridge triples, emitting at most a dozen edges per entity (up to three per relation group) ordered by query relation match and group specificity:
+    \begin{equation}
+        I_{\text{IEF}}(g) = \frac{1}{|V_g|} \sum_{v \in V_g} \frac{1}{1 + \ln(1 + \deg(v))},
+    \end{equation}
+    where $V_g$ holds up to 51 nodes in relation group $g$ and neighbors within each group follow descending soft inverse-log-degree weight $w_{\text{hub}}(v) = (1 + \ln(1 + \deg(v)))^{-1}$. Unlike a hard cutoff ($\deg \le 500$), logarithmic damping favors specific targets while retaining high-degree clinical hubs such as \texttt{NR3C1} and \texttt{TP53}. In practice, these candidates act as relation-grouped graph neighborhoods rather than spectral hypergraph Laplacians.
+    \item \textbf{Shared-tail $n$-ary records:} Graph edges sharing a \texttt{(tail, relation)} target are consolidated into grouped $n$-ary records (indexing up to 30 head members, rendering at most 6 per prompt entry, and capped at 10 records per query) with explicit directional wording and a guard against double-negating inherently negative predicates such as \texttt{disease\_\allowbreak phenotype\_\allowbreak negative}.
+\end{enumerate}
+
+\subsection{Stage 3: Semantic Decoupling, Soft Gram--Schmidt, and Presence Masking}
+\label{sec:decoupling}
+Each query or candidate $x$ is parsed into three strings $(x_E, x_R, x_M)$ covering entities, normalized predicates, and modifier or negation cues. Whenever a text lacks an explicit predicate or qualifier, a neutral placeholder (\emph{``biomedical relation''} or \emph{``no qualifier stated''}) replaces the missing slot instead of reusing the full sentence, which would otherwise collapse the $E$ and $R$ subspaces. All $3N$ channel strings are encoded in batch with \texttt{S-\allowbreak PubMedBERT-\allowbreak MS-\allowbreak MARCO} ($d = 768$, L2-normalized) using a versioned LRU cache.
+
+Let $\mathbf{e}_0 = \mathbf{e}/\|\mathbf{e}\|_2$, $\mathbf{r}_0 = \mathbf{r}/\|\mathbf{r}\|_2$, and $\mathbf{m}_0 = \mathbf{m}/\|\mathbf{m}\|_2$. To curb entity dominance over relation and polarity signals without discarding shared context, semantic decoupling applies two-pass soft modified Gram--Schmidt orthogonalization with retention blend $\eta = 0.70$:
+\begin{align}
+    \mathbf{r}_{\perp}^{(1)} &= \mathbf{r}_0 - (\mathbf{r}_0^\top \mathbf{e}_0)\mathbf{e}_0, \qquad
+    \mathbf{r}_{\perp} = \mathbf{r}_{\perp}^{(1)} - (\mathbf{r}_{\perp}^{(1)\top} \mathbf{e}_0)\mathbf{e}_0, \\
+    \mathbf{r}_{\text{HCAD}} &= \mathcal{N}\!\left(\eta\,\frac{\mathbf{r}_{\perp}}{\|\mathbf{r}_{\perp}\|_2 + \epsilon} + (1 - \eta)\,\mathbf{r}_0\right),
+\end{align}
+where $\mathcal{N}(\mathbf{v}) = \mathbf{v}/(\|\mathbf{v}\|_2 + \epsilon)$ and $\epsilon = 10^{-8}$. Vector $\mathbf{m}_0$ is similarly projected twice against $\mathbf{e}_0$ and $\mathbf{r}_{\text{HCAD}}$ and blended at $\eta = 0.70$ to form $\mathbf{m}_{\text{HCAD}}$. With $\eta < 1$, rows $X = [\mathbf{e}_0;\,\mathbf{r}_{\text{HCAD}};\,\mathbf{m}_{\text{HCAD}}] \in \mathbb{R}^{3 \times d}$ remain softly decorrelated rather than strictly orthonormal. If residual norm $\|\mathbf{r}_{\perp}\|_2$ or $\|\mathbf{m}_{\perp}\|_2$ falls below $10^{-3}$, it is replaced by a deterministic orthogonal unit anchor rather than falling back to $\mathbf{r}_0$.
+
+\paragraph{Presence Masking and Anisotropic Channel Weighting.}
+Channel $k \in \{E, R, M\}$ is active ($p_k = 1$) only when non-fallback spans exist and orthogonalization avoids residual collapse. Given binary masks $p^Q$ and $p^C$, anisotropic weights $\boldsymbol{\alpha} = (\alpha_E, \alpha_R, \alpha_M) = (0.3, 0.5, 0.2)$ are normalized over active query channels:
+\begin{equation}
+    \omega_k = \frac{\alpha_k \, p_k^Q}{\sum_{j \in \{E,R,M\}} \alpha_j \, p_j^Q},
+\end{equation}
+defaulting to $\boldsymbol{\omega} = (1, 0, 0)$ if no query channel is active. Whenever the query specifies channel $k$ ($p_k^Q = 1$) while candidate $c$ omits it ($p_k^C = 0$), similarity defaults to prior $S_{\text{miss}} = 0.20$ rather than comparing neutral placeholder embeddings:
+\begin{align}
+    \tilde{S}_k(q, c) &=
+    \begin{cases}
+        S_{\text{miss}}, & \text{if } p_k^Q = 1 \text{ and } p_k^C = 0, \\
+        \cos_{\boldsymbol{\lambda}}(Q_k, C_k), & \text{otherwise},
+    \end{cases} \\
+    \Phi_{\text{struct}}(q, c) &= \sum_{k \in \{E,R,M\}} \omega_k \, \tilde{S}_k(q, c).
+\end{align}
+An earlier exploratory variant divided the 768 coordinates into three 256-dimensional sub-blocks weighted by node degree, edge confidence, and IDF; because dense transformer axes are not block-localized, coordinate weighting is turned off ($\lambda_i = 1/d$, reducing $\cos_{\boldsymbol{\lambda}}$ to standard cosine similarity). Anisotropy therefore operates across the three semantic channels via $(\alpha_E, \alpha_R, \alpha_M) = (0.3, 0.5, 0.2)$, which we compare directly against uniform $(1/3, 1/3, 1/3)$ weighting in the \texttt{Gen3} \texttt{w/o Aniso} ablation.
+
+\subsection{Stage 4--5: Hybrid Fusion, Polarity Scoring, Dual Gating, and Decision Gate}
+\label{sec:scoring}
+Because decoupled channels represent extracted short spans rather than full sentences, final ranking fuses full-text similarity with $\Phi_{\text{struct}}$ and an explicit polarity/exclusion offset $\Delta_{\text{pol}}(q, c)$:
+{\footnotesize
+\begin{align}
+    s_{\text{pre}}(q, c) &= (1 {-} w_{\text{lex}})\cos(\mathbf{q}_{\text{full}}, \mathbf{c}_{\text{full}}) + w_{\text{lex}}\text{BM25}_{\text{pool}}(q, c), \\
+    s_{\text{base}}(q, c) &=
+    \begin{cases}
+        (1 {-} w_{\text{ce}}) s_{\text{pre}}(q, c) + w_{\text{ce}} \sigma(\text{CE}(q, c)), & c \in \mathcal{T}_{24}, \\
+        s_{\text{pre}}(q, c), & c \notin \mathcal{T}_{24},
+    \end{cases} \\
+    \Phi(q, c) &= w_d s_{\text{base}}(q, c) + (1 {-} w_d)\Phi_{\text{struct}}(q, c) + \Delta_{\text{pol}}(q, c),
+\end{align}
+}
+where $\mathcal{T}_{24} = \text{Top-}24(\Phi_{\text{pre}})$. Across all four generator runs (\texttt{Gen0}--\texttt{Gen3}), we fix $w_d = 0.6$, $w_{\text{lex}} = 0.20$, and $w_{\text{ce}} = 0.20$ with \texttt{ncbi/\allowbreak MedCPT-\allowbreak Cross-\allowbreak Encoder} ($\Phi_{\text{pre}} = w_d s_{\text{pre}} + (1-w_d)\Phi_{\text{struct}}$; on small pairwise negation pools $|\mathcal{C}| \le 10$ with non-clinical negation cues, $w_{\text{lex}}$ is zeroed and $w_{\text{ce}}$ becomes $0.50$).
+
+The polarity scoring term $\Delta_{\text{pol}}(q, c)$ combines three rules:
+(1) \emph{Clinical polarity} ($\pm 1$ from PrimeKG metadata or pattern matching over indication vs.\ contraindication/avoid/caution expressions, checking negative cues first) adds $+0.08$ on polarity match and $-0.35$ on mismatch;
+(2) \emph{Explicit exclusions} (\emph{without}, \emph{excluding}, \emph{other than}) add $+0.06$ when target terms are absent or locally negated in $c$ and $-0.28$ when asserted unnegated; and
+(3) \emph{Clause-level negation} for short claims ($\le 120$ words) without clinical polarity tags adds up to $+0.08$ weighted by negated-token overlap or $-0.14$ on polarity disagreement. Appendix~\ref{app:worked_example} illustrates this margin numerically on a Metformin safety query where all baseline retrievers invert the ranking.
+
+Surviving items pass a \textbf{two-stage Statistical Heaviside Filter} requiring both $\Phi(q, c) \ge \Phi_{\min} = 0.10$ and $\Phi(q, c) \ge \tau_{\text{eff}}$, defined as
+\begin{equation}
+    \tau_{\text{eff}} = \min\!\left(\tau_{\text{sat}},\, \max(\Phi_{\min},\, \mu + k\sigma)\right), \qquad k = 1.0,
+\end{equation}
+where $\mu$ and $\sigma$ are computed across floor-passing candidates and $\tau_{\text{sat}} = 0.8072$ equals the 25th percentile of gold candidate scores on the frozen $n=60$ development pool, preventing uniform pools from setting an overly strict cutoff. When $|\mathcal{C}| > 10$, an out-of-distribution safeguard returns empty context if $\max \sigma(\text{CE}) < 0.25$, $\max \Phi_{\text{struct}} < 0.55$, and $\max \cos < 0.82$. In the opposite case, up to $K_{\text{anchor}} = 2$ full-text dense matches satisfying $\cos \ge 0.58$ and $\Delta_{\text{pol}} \ge 0$ are retained as anchors (favoring at least one \texttt{clinical\_\allowbreak text} passage) so prose passages missing structured channel matches are not discarded. If the filtered set is empty, the pipeline falls back to the unaugmented closed-book prompt.
+
+Lastly, the deterministic \textbf{local-calibrated Decision Gate} prunes non-anchor items below $\Phi = 0.52$, caps each relation group at three entries, consolidates edges sharing \texttt{(head, relation)} into single grouped summaries (up to five targets per line), and admits at most five evidence blocks within a 350-word limit, clipping on sentence boundaries if at least 25 words remain. Every RAG baseline uses the identical generator prompt and 350-word cap.
+
+% =============================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+% =============================================================================
+
+\paragraph{Knowledge Store and Disjoint Data Partitioning.}
+Our ChromaDB store contains 125,845 documents combining PrimeKG clinical triples (excluding 2,672,628 \texttt{drug\_\allowbreak drug} interaction edges to preserve clinical predicate focus and keep index memory bounded), PubMed Central full-text chunks, and medical textbooks, paired with the PrimeKG \texttt{MultiDiGraph}. To prevent leakage between threshold tuning and final testing, candidate chunks are deterministically assigned to disjoint \textbf{development} ($n=60$) and \textbf{test} ($n=30$) splits by SHA-1 hash of the parent article or head entity, balanced across three difficulty tiers (10 single-hop, 10 two-stage, and 10 three-stage nested questions in test; 20 per tier in development). Test and dev questions sample eight core PrimeKG relation strata (\emph{disease--phenotype negative}, \emph{drug effect}, \emph{disease--disease}, \emph{disease--protein}, \emph{disease--phenotype positive}, \emph{indication}, \emph{drug--protein}, and \emph{contraindication}, plus \emph{off-label use} in dev); generalization to external prose and study abstracts is measured separately on \textsc{MIRAGE} and \textsc{MedHallu}.
+
+\paragraph{Generators, Baselines, and Ablations.}
+We evaluate 11 arms across four quantized 4-bit open-weight generators executed locally via Ollama: \textbf{Gen0} \texttt{Llama-\allowbreak 3.1-\allowbreak 8B-\allowbreak Instruct} (\texttt{q4\_\allowbreak K\_\allowbreak M}), \textbf{Gen1} \texttt{Gemma-\allowbreak 2-\allowbreak 9B-\allowbreak Instruct} (\texttt{q4\_\allowbreak K\_\allowbreak M}), \textbf{Gen2} \texttt{Mistral-\allowbreak 7B-\allowbreak Instruct-\allowbreak v0.3} (\texttt{q4\_\allowbreak K\_\allowbreak M}), and \textbf{Gen3} \texttt{Granite-\allowbreak 3.3-\allowbreak 8B}. All arms share identical synthesis instructions and a 350-word evidence budget:
+(1) \textbf{Closed-Book} (no retrieval);
+(2) \textbf{BM25 RAG} (top-5 over all 125,845 ChromaDB documents);
+(3) \textbf{Dense RAG} (\texttt{S-\allowbreak PubMedBERT-\allowbreak MS-\allowbreak MARCO}, top-5);
+(4) \textbf{Hybrid RAG} (RRF, $k=60$, over top-50 BM25 + Dense);
+(5) \textbf{MedCPT-Rerank} (\texttt{ncbi/\allowbreak MedCPT-\allowbreak Cross-\allowbreak Encoder} reranking top-20 Hybrid candidates to top-5);
+(6) \textbf{GraphRAG} (source-matched control: top-2 Dense passages + up to 3 cosine-ranked 1--2 hop PrimeKG triples linked via SapBERT, without decoupling, soft GS, polarity scoring, or gating);
+(7) \textbf{HCAD-RAG} (full system); and four single-toggle ablations running the identical pipeline:
+(8) \textbf{w/o Decoupling} ($w_d = 1.0$, removing $E/R/M$ channels);
+(9) \textbf{w/o Soft GS} ($\eta = 0.0$);
+(10) \textbf{w/o Gate} (bypassing the local-calibrated Decision Gate while retaining the 350-word cap); and
+(11) \textbf{w/o Aniso} (disabling anisotropic weighting).
+
+\paragraph{Protocol Evolution (\texttt{Gen0}--\texttt{Gen2} vs.\ \texttt{Gen3}).}
+Relative to \texttt{Gen0}--\texttt{Gen2}, the \textbf{Gen3} (\texttt{Granite-3.3-8B}) evaluation adds four protocol refinements:
+(i) greedy decoding ($T = 0.0$ vs.\ $0.1$ in \texttt{Gen0}--\texttt{Gen2});
+(ii) an active \texttt{w/o Aniso} ablation setting channel weights uniformly to $(1/3,1/3,1/3)$ vs.\ $(0.3,0.5,0.2)$, changing retrieved evidence on \textbf{19/30} test queries whereas \texttt{Gen0}--\texttt{Gen2} toggled the inactive coordinate-level flag (0/30 distinct sets);
+(iii) abstention-aware \textsc{MedHallu} v2 scoring separating explicit abstentions from unsupported assertions; and
+(iv) balanced \textsc{PubMedQA} prompting to limit ``maybe'' over-prediction.
+
+Automated rubric evaluation (0--100 across \emph{Comprehensiveness}, \emph{Diversity}, \emph{Empowerment}, \emph{Logical}, and \emph{Readability}) and AB+BA counterbalanced 8-criteria pairwise judgments (with citations standardized to \texttt{[Doc i]}) hold a deterministic local judge fixed (\texttt{Qwen3-14B-q4\_\allowbreak K\_\allowbreak M}, $T=0.0$, zero failed parses) across all four generator families. This isolates retrieval differences from generator variance or judge drift. Paired significance uses 10,000-resample percentile bootstrap 95\% confidence intervals, two-sided Wilcoxon signed-rank tests, paired $t$-tests, and exact McNemar tests (threshold $\ge 70$). Prospective clinician annotation remains open ahead of any clinical deployment.
+
+\paragraph{External and Polarity Benchmarks.}
+We evaluate five additional suites:
+(a) \textbf{Paired Clinical Polarity} (35 curated drug pairs $\times$ 2 polarities $\times$ 2 phrasings = 140 queries over 70 shared statements), comparing BM25, Dense, Hybrid, MedCPT-Rerank, Relation-Prefixed Dense (no GS), text-only HCAD-RAG, and metadata-equipped HCAD-KG;
+(b) \textbf{NevIR}~\citep{weller2024nevir} (200 test pairs / 400 queries);
+(c) \textbf{ExcluIR}~\citep{zhang2025excluir} (200 exclusionary queries);
+(d) \textbf{MIRAGE}~\citep{xiong2024mirage} (30 \textsc{MedQA-USMLE} + 30 \textsc{PubMedQA} \texttt{pqa\_\allowbreak labeled}, few-shot CoT); and
+(e) \textbf{MedHallu}~\citep{pandit2025medhallu} (200 \texttt{pqa\_\allowbreak labeled} questions in both system-answer and detector modes).
+
+% =============================================================================
+\section{Experimental Results}
+\label{sec:results}
+% =============================================================================
+
+\subsection{Cross-Generator Clinical Synthesis Quality (\texttt{Gen0}--\texttt{Gen3})}
+Across all four 4-bit generators ($n=30$ held-out questions, Table~\ref{tab:cross_generator}), HCAD-RAG records the highest mean rubric score among non-ablation systems in every run: \textbf{77.00} on \texttt{Llama-3.1-8B}, \textbf{81.10} on \texttt{Gemma-2-9B}, \textbf{79.80} on \texttt{Mistral-7B-v0.3}, and \textbf{82.80} on \texttt{Granite-3.3-8B}. Margins reach \textbf{+13.50 to +15.87} points above Closed-Book, \textbf{+3.77 to +7.57} over Dense RAG, and \textbf{+2.33 to +4.60} over source-matched GraphRAG.
+
+\begin{table}[t!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Cross-generator summary on the held-out test set ($n=30$, \texttt{Qwen3-14B} judge). Rubric scores (0--100) are shown for all 7 benchmark systems and 4 component ablations, alongside HCAD-RAG gains vs.\ Dense ($\Delta_{\text{Dense}}$) and GraphRAG ($\Delta_{\text{Graph}}$). Ablation \texttt{w/o Aniso} was a static no-op in \texttt{Gen0}--\texttt{Gen2} and active channel-uniformity ablation in \texttt{Gen3}.}
+\label{tab:cross_generator}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+Generator & CB & BM25 & Dense & Hybrid & MedCPT & GraphRAG & \textbf{HCAD} & w/o Dec. & w/o GS & w/o Gate & w/o Aniso & $\Delta_{\text{Dense}}$ & $\Delta_{\text{Graph}}$ \\
+\midrule
+Llama-3.1-8B (\texttt{Gen0}) & 62.10 & 69.33 & 71.97 & 70.10 & 68.43 & 74.67 & \textbf{77.00} & 75.63 & 74.80 & 74.10 & 77.10 & +5.03 & +2.33 \\
+Gemma-2-9B (\texttt{Gen1})   & 67.20 & 75.10 & 77.33 & 75.77 & 75.30 & 77.40 & \textbf{81.10} & 83.03 & 80.90 & 78.87 & 80.20 & +3.77 & +3.70 \\
+Mistral-7B (\texttt{Gen2})   & 66.30 & 72.73 & 72.57 & 75.87 & 73.13 & 75.33 & \textbf{79.80} & 79.37 & 78.43 & 74.77 & 80.17 & +7.23 & +4.47 \\
+Granite-3.3-8B (\texttt{Gen3}) & 66.93 & 74.83 & 75.23 & 76.20 & 75.47 & 78.20 & \textbf{82.80} & 81.80 & 80.57 & 81.87 & 82.33 & +7.57 & +4.60 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_cross_generator_overall.png}
+\caption{Mean rubric score of the seven non-ablation systems on four 4-bit generators ($n=30$ held-out questions, \texttt{Qwen3-14B} judge; value axis starts at 50). Bars in each group run from Closed-Book to HCAD-RAG in the order of the legend; boxed callouts give the HCAD-RAG gain over Dense RAG.}
+\label{fig:multi_overall}
+\end{figure}
+
+Figure~\ref{fig:multi_overall} groups the seven non-ablation systems by generator. Across the four backbones the text-only retrievers (BM25, Dense, Hybrid RRF, MedCPT-Rerank) span 68.43--77.33 points, so replacing the lexical or reranking component alone does not close the gap to graph-grounded retrieval. Source-matched GraphRAG, which adds PrimeKG neighborhoods, scores 74.67--78.20, consistent with graph edges supplying clinical facts that a text index misses. HCAD-RAG still exceeds GraphRAG by 2.33 to 4.60 points and Dense RAG by 3.77 to 7.57 points on every generator (callouts above the teal bars), in line with the view that $E/R/M$ decoupling, soft orthogonalization, and calibrated gating remove off-predicate neighbors before decoding. Per-dimension results in Appendix~\ref{app:gen3_details} (Figure~\ref{fig:multi_dims}) show HCAD-RAG ahead of both baselines in 20 of 20 generator--dimension cells.
+
+\FloatBarrier
+\subsection{\texttt{Gen3} (\texttt{Granite-3.3-8B}) Detailed Quality, Pairwise Outcomes, and Significance}
+Table~\ref{tab:gen3_scores} summarizes the per-dimension scores, Recall@5, NDCG@5, and citation precision on \texttt{Granite-3.3-8B} (\texttt{Gen3}), while Figures~\ref{fig:gen3_forest} and~\ref{fig:tier_complexity} examine paired effect-size confidence intervals and difficulty scaling across tiers (full AB+BA pairwise tables and eight-criterion comparisons appear in Appendix~\ref{app:gen3_details}). On deterministic retrieval metrics, HCAD-RAG attains \textbf{1.000 Recall@5} across all four LLMs (vs.\ 0.867 Dense and 0.933 GraphRAG on \texttt{Gen3}) and \textbf{0.991--1.000} citation precision (1.000 on \texttt{Llama}, \texttt{Gemma}, and \texttt{Granite}; 0.991 on \texttt{Mistral}). Decisive pairwise win rates ($\text{W}/(\text{W}+\text{L})$) on \texttt{Gen3} reach \textbf{82.61\%} vs.\ Closed-Book (63.33\% W / 23.33\% T / 13.33\% L), \textbf{77.78\%} vs.\ BM25, \textbf{73.33\%} vs.\ Dense, \textbf{80.00\%} vs.\ MedCPT-Rerank, and \textbf{64.71\%} vs.\ GraphRAG.
+
+\begin{table}[t!]
+\centering
+\footnotesize
+\caption{\texttt{Gen3} (\texttt{Granite-3.3-8B}, $n=30$) per-dimension rubric scores, overall mean with 95\% bootstrap CI, retrieval Recall@5 / NDCG@5, and citation precision.}
+\label{tab:gen3_scores}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+System & Comp. & Div. & Emp. & Log. & Read. & Overall [95\% CI] & Recall@5 & NDCG@5 & Cit.\ Prec. \\
+\midrule
+Closed-Book (\texttt{Granite-3.3-8B}) & 64.17 & 53.00 & 59.67 & 77.50 & 80.33 & 66.93 [60.93, 72.83] & --- & --- & --- \\
+BM25 RAG (top-5)                     & 72.83 & 58.83 & 75.00 & 83.83 & 83.67 & 74.83 [69.43, 79.67] & 1.000 & 0.973 & 1.000 \\
+Dense RAG (\texttt{S-PubMedBERT})    & 73.17 & 58.50 & 76.50 & 83.83 & 84.17 & 75.23 [70.40, 79.40] & 0.867 & 0.861 & 0.993 \\
+Hybrid BM25+Dense (RRF)              & 75.17 & 60.00 & 77.67 & 84.00 & 84.17 & 76.20 [69.83, 81.73] & 1.000 & 0.982 & 1.000 \\
+MedCPT-Rerank (top-5)                & 72.67 & 57.50 & 78.33 & 84.67 & 84.17 & 75.47 [70.40, 80.07] & 1.000 & 0.980 & 0.991 \\
+GraphRAG (PrimeKG+Dense)             & 76.17 & 61.17 & 80.50 & 86.50 & 86.67 & 78.20 [74.50, 81.50] & 0.933 & 0.903 & 1.000 \\
+\textbf{HCAD-RAG (Full)}             & \textbf{82.83} & \textbf{68.83} & \textbf{85.00} & \textbf{90.33} & \textbf{87.00} & \textbf{82.80} [79.70, 85.30] & \textbf{1.000} & 0.907 & \textbf{1.000} \\
+\midrule
+HCAD w/o Decoupling                  & 81.50 & 66.67 & 84.83 & 89.50 & 86.50 & 81.80 [77.67, 85.07] & 1.000 & 0.879 & 0.987 \\
+HCAD w/o Soft GS                     & 79.33 & 66.50 & 82.83 & 88.00 & 86.17 & 80.57 [76.73, 84.03] & 1.000 & 0.878 & 1.000 \\
+HCAD w/o Decision Gate               & 81.83 & 67.17 & 83.50 & 89.67 & 87.17 & 81.87 [78.63, 84.63] & 1.000 & 0.933 & 0.997 \\
+HCAD w/o Aniso                       & 82.67 & 66.67 & 84.33 & 90.67 & 87.33 & 82.33 [79.87, 84.50] & 1.000 & 0.914 & 1.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.94\linewidth]{fig_gen3_forest_significance.png}
+\caption{Paired bootstrap forest plot on \texttt{Gen3} ($n=30$, 10,000 resamples). Each marker is the mean score difference HCAD-RAG minus comparator with its 95\% interval; the dashed line marks zero. Teal diamonds are the six non-ablation baselines and open circles below the shaded divider are single-component ablations. Right columns list mean [95\% CI], the Wilcoxon signed-rank $p$, and the paired effect size $d_z$; $^{\dagger}$ marks Hybrid RRF, where the paired $t$-test $p$ is shown because 66.7\% of pairs tie (Wilcoxon $p=0.151$).}
+\label{fig:gen3_forest}
+\end{figure}
+
+Figure~\ref{fig:gen3_forest} plots the paired mean difference and its 95\% bootstrap interval for all ten comparisons on \texttt{Gen3}, with test statistics and effect sizes listed beside each row. Against all six non-ablation systems, the lower bound of every 95\% bootstrap CI clears zero cleanly, with standardized paired effect sizes spanning medium-to-large ($d_z = 0.42$ vs.\ Hybrid up to $d_z = 0.92$ vs.\ Closed-Book). Against the tighter Hybrid RRF comparator (+6.60 mean gain), two-thirds of paired comparisons tie on core rubric facts so signed-rank differences compress ($p_{\text{Wilc}} = 0.151$), while the parametric mean difference remains statistically reliable ($p_{t} = 0.029$). Below the horizontal divider, single-component ablations shift points positively (+0.47 to +2.23) yet overlap zero on a 30-item test because the remaining graph, polarity, and gating stages compensate on routine non-adversarial questions.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.94\linewidth]{fig_tier_complexity_decay.png}
+\caption{Mean rubric score by reasoning tier on \texttt{Gen3} ($n=10$ questions per tier; value axis starts at 50). Boxed callouts give the HCAD-RAG margin over Dense RAG and the line follows HCAD-RAG across tiers. On Tier~3 the four text-only retrievers score 67.2--70.7 against 67.7 for Closed-Book, while HCAD-RAG scores 79.1.}
+\label{fig:tier_complexity}
+\end{figure}
+
+Figure~\ref{fig:tier_complexity} breaks the seven systems out by tier, and the overlaid line follows HCAD-RAG; overall averages understate the structural benefit of relation-grouped graph expansion. On single-hop (Tier~1) and two-stage (Tier~2) prompts, surface keyword matching keeps BM25 (77.4, 79.9) and Dense RAG (75.7, 79.7) well above Closed-Book (68.2, 64.9), with MedCPT-Rerank dipping on Tier~1 (72.3) before recovering on Tier~2 (83.4). Once questions demand three-stage nested evidence aggregation (Tier~3), vector and sparse retrievers drop sharply back near Closed-Book performance (BM25 67.2, Hybrid 68.3, Dense 70.3, MedCPT 70.7 vs.\ Closed-Book 67.7), because isolated top-5 text passages rarely bridge intermediate gene, disease, and phenotype hops. Even source-matched GraphRAG drops from 82.8 (Tier~2) to 72.7 (Tier~3) when 2-hop triples are ranked by flat vector similarity. By grouping relations with soft hub damping and $n$-ary shared-tail blocks, HCAD-RAG holds \textbf{79.1} on Tier~3 (+8.8 above Dense RAG), driving much of its overall synthesis gain.
+
+\FloatBarrier
+\subsection{Paired Clinical Polarity, NevIR, and ExcluIR}
+To evaluate whether rankers separate indications from contraindications under shared entity vocabulary, Table~\ref{tab:polarity_external} reports retrieval discrimination across the 140-query clinical polarity suite. All five baselines suffer frequent reversals: BM25 errs on 25.0\% of queries (40.0\% on paraphrases), Dense \texttt{S-PubMedBERT} errs on 22.9\% overall and \textbf{42.9\% on opposite-polarity queries} despite 1.000 Recall@5, Hybrid RRF errs on 25.0\% (47.1\% opposite polarity), MedCPT-Rerank errs on 19.3\% (32.9\% opposite polarity), and relation-prefixed Dense without decoupling errs on 22.1\%. Text-only HCAD-RAG removes these reversals (\textbf{1.000} pair accuracy, \textbf{0.000} polarity error rate, MRR 0.993, Recall@5 0.993), reaching 1.000 MRR and Recall@5 with graph metadata ($p \le 1.49 \times 10^{-8}$ vs.\ every baseline, exact McNemar).
+
+\begin{table}[t!]
+\centering
+\footnotesize
+\caption{Retrieval discrimination on the Paired Clinical Polarity benchmark (35 drugs, 140 queries) and external negation/exclusion benchmarks (\textsc{NevIR} $n=200$ pairs / 400 queries; \textsc{ExcluIR} $n=200$ queries). Paired Polarity McNemar $p$-values compare text-only HCAD-RAG against each baseline.}
+\label{tab:polarity_external}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{6}{c}{Paired Clinical Polarity ($n=140$, $k=5$)} & \multicolumn{2}{c}{\textsc{NevIR} ($n=200$)} & \textsc{ExcluIR} ($n=200$) \\
+\cmidrule(lr){2-7} \cmidrule(lr){8-9} \cmidrule(lr){10-10}
+Arm & Pair Acc. & Err.\ Rate [95\% CI] & Err.\ Opp. & Err.\ Para. & MRR & McNemar $p$ & Pair Acc. & Query Acc. & Excl.\ Acc. \\
+\midrule
+BM25               & 0.514 & 0.250 [0.179, 0.321] & 0.386 & 0.400 & 0.805 & $5.8\times 10^{-11}$ & 0.025 & 0.4075 & 0.545 \\
+Dense              & 0.543 & 0.229 [0.157, 0.300] & 0.429 & 0.357 & 0.877 & $4.7\times 10^{-10}$ & 0.125 & \textbf{0.5475} & \textbf{0.655} \\
+Hybrid (RRF)       & 0.514 & 0.250 [0.179, 0.321] & 0.471 & 0.386 & 0.862 & $5.8\times 10^{-11}$ & 0.060 & 0.5025 & 0.545 \\
+MedCPT-Rerank      & 0.614 & 0.193 [0.129, 0.264] & 0.329 & 0.314 & 0.902 & $1.5\times 10^{-8}$  & \textbf{0.150} & 0.5450 & 0.610 \\
+Rel-Prefixed Dense & 0.557 & 0.221 [0.157, 0.293] & 0.414 & 0.371 & 0.874 & $9.3\times 10^{-10}$ & 0.125 & 0.5275 & 0.640 \\
+\textbf{HCAD-RAG (text)} & \textbf{1.000} & \textbf{0.000} [0.000, 0.000] & \textbf{0.000} & \textbf{0.000} & 0.993 & --- & 0.140 & 0.5150 & 0.635 \\
+\textbf{HCAD-KG (+meta)} & \textbf{1.000} & \textbf{0.000} [0.000, 0.000] & \textbf{0.000} & \textbf{0.000} & \textbf{1.000} & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.94\linewidth]{fig_polarity_rank_separation.png}
+\caption{Median rank of the gold statement (black circle) and of the opposite-polarity distractor (diamond; thick bar = interquartile range) over 140 queries on the 70-statement corpus. The shaded band is the Top-5 window passed to the generator and the right column lists polarity-error rates. Baseline distractors sit at median rank 2; HCAD-RAG moves them to median rank 36.}
+\label{fig:polarity}
+\end{figure}
+
+Figure~\ref{fig:polarity} pairs the median gold rank with the median opposite-polarity rank for each retriever, which shows how a standard top-5 pipeline can still hand a contradictory statement to the generator even when Recall@5 equals 1.000. Every baseline (including MedCPT-Rerank and string-level relation prefixing) places the gold passage at Median Rank~1 while simultaneously keeping the opposing clinical statement tightly locked at \textbf{Median Rank~2} (IQR $[2, 2]$, inside the shaded Top-5 window sent to the LLM). When a generator reads both \emph{``first-line therapy''} and \emph{``contraindicated''} for the same drug at ranks 1 and 2, polarity reversals occur on 19.3\%--25.0\% of queries (see the Metformin step-by-step trace in Appendix~\ref{app:worked_example}). Under HCAD-RAG, explicit clinical polarity margins ($\Delta_{\text{pol}} \in \{+0.08, -0.35\}$) paired with orthogonalized $R$ and $M$ channels open a 35-rank gulf: the opposite statement is demoted to \textbf{Median Rank~36} (IQR $[36, 37]$), leaving zero opposite distractors in the Top-5 prompt context.
+
+On general-domain \textsc{NevIR} and \textsc{ExcluIR} (Table~\ref{tab:polarity_external}), HCAD-RAG exceeds BM25 (0.140 vs.\ 0.025 pair accuracy on \textsc{NevIR}, $p = 5.65 \times 10^{-6}$; 0.635 vs.\ 0.545 on \textsc{ExcluIR}, $p = 0.033$) and Hybrid RRF ($p = 0.0009$ and $p = 0.033$), while matching Dense (0.125 \textsc{NevIR}, 0.655 \textsc{ExcluIR}) and MedCPT-Rerank (0.150 \textsc{NevIR}, 0.610 \textsc{ExcluIR}) within statistical noise. This boundary reflects scope cleanly: clinical polarity cues follow stable pharmacological grammar that our parser isolates reliably, whereas arbitrary open-domain contrastive edits (\emph{``only''}, \emph{``neither...nor''}, unconstrained verb swaps) demand general neural negation pretraining~\citep{weller2024nevir}.
+
+\FloatBarrier
+\subsection{Out-of-Corpus Narrative QA and Hallucination Boundary (\textsc{MIRAGE} and \textsc{MedHallu})}
+To test behavior outside curated PrimeKG triples, Table~\ref{tab:mirage_medhallu} evaluates unstructured biomedical QA (\textsc{MIRAGE}, $n=60$: 30 \textsc{MedQA-USMLE} + 30 \textsc{PubMedQA}) and hallucination detection/generation (\textsc{MedHallu}, $n=200$ \texttt{pqa\_\allowbreak labeled} queries). Because prompting and scoring evolved between \texttt{Gen0}--\texttt{Gen2} (\emph{Protocol v1}) and \texttt{Gen3} (\emph{Protocol v2}), Table~\ref{tab:mirage_medhallu} separates the two evaluation regimes explicitly. On \textsc{MIRAGE}, \emph{Protocol v1} allowed uncalibrated ``maybe'' predictions whenever exact \textsc{PubMedQA} study abstracts lay outside our 125,845-doc store, suppressing RAG arms (0.450--0.517 overall; 0.300--0.433 on \textsc{PubMedQA}) below Closed-Book on \texttt{Llama-3.1-8B} (0.550) and \texttt{Gemma-2-9B} (0.517). Under balanced prompting on \texttt{Granite-3.3-8B} (\emph{Protocol v2}), HCAD-RAG advances to \textbf{0.567} overall (0.633 \textsc{MedQA}, \textbf{0.500} \textsc{PubMedQA}, exceeding Closed-Book 0.400 at McNemar $p=0.021$), yet \textbf{Hybrid RRF leads numerically at 0.600} (0.733 \textsc{MedQA}, 0.467 \textsc{PubMedQA}; difference vs.\ HCAD non-significant, $p=0.791$). This boundary aligns with task structure: USMLE patient-vignette MCQs reward broad lexical+dense textbook matching slightly more than compact KG relations (\texttt{GraphRAG} and HCAD both score 0.633 on \textsc{MedQA}), and do not probe clinical drug polarity.
+
+\begin{table}[t!]
+\centering
+\footnotesize
+\caption{\textsc{MIRAGE} MCQ accuracy ($n=60$: 30 \textsc{MedQA-USMLE} + 30 \textsc{PubMedQA}) and \textsc{MedHallu} ($n=200$) out-of-corpus stress tests. \emph{Protocol v1} (\texttt{Gen0}--\texttt{Gen2}) uses uncalibrated \textsc{PubMedQA} prompting and unstratified classifier flags; \emph{Protocol v2} (\texttt{Gen3}) separates explicit abstentions from committed answers (\textsc{MedHallu v2}).}
+\label{tab:mirage_medhallu}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccccccc@{}}
+\toprule
+& & \multicolumn{5}{c}{\textsc{MIRAGE} Overall Accuracy ($n=60$)} & \multicolumn{5}{c}{\textsc{MedHallu} ($n=200$, \texttt{Qwen3-14B} classifier)} \\
+\cmidrule(lr){3-7} \cmidrule(lr){8-12}
+Generator & Proto. & CB & Dense & Hybrid & GraphRAG & \textbf{HCAD} & Det.\ Acc. & Dense Hal. & HCAD Hal. & Dense Grd.\ Hal. & HCAD Grd.\ Hal. \\
+\midrule
+Llama-3.1-8B (\texttt{Gen0})   & \texttt{v1} & 0.550 & 0.500 & 0.500 & 0.500 & 0.483 & 0.772 & 0.830 & 0.795 & --- & --- \\
+Gemma-2-9B (\texttt{Gen1})     & \texttt{v1} & 0.517 & 0.483 & 0.450 & 0.483 & 0.483 & \textbf{0.845} & 0.635 & 0.660 & --- & --- \\
+Mistral-7B (\texttt{Gen2})     & \texttt{v1} & 0.417 & 0.417 & 0.433 & 0.433 & \textbf{0.500} & 0.750 & 0.695 & 0.695 & --- & --- \\
+\midrule
+Granite-3.3-8B (\texttt{Gen3}) & \texttt{v2} & 0.400 & 0.500 & \textbf{0.600} & 0.467 & 0.567 & 0.777 & 0.420 & 0.490 & 0.769 (20/26) & \textbf{0.630} (17/27) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On \textsc{MedHallu}, detector accuracy spans 0.750--0.845 across generators, while unstratified answer flags fluctuate cleanly near baseline rates under heavy corpus mismatch (Dense vs.\ HCAD: 0.830 vs.\ 0.795 on \texttt{Gen0}, 0.635 vs.\ 0.660 on \texttt{Gen1}, and 0.695 tied on \texttt{Gen2}). Because specific \textsc{PubMedQA} abstracts required by \textsc{MedHallu} are absent from the local store, both Dense RAG (87.0\%, 174/200) and HCAD-RAG (86.5\%, 173/200) abstain on most \texttt{Gen3} queries, and \texttt{Qwen3-14B} mislabels more cautious HCAD refusals as negative (81/173 vs.\ 64/174 for Dense), raising HCAD's raw unstratified flag rate (0.490 vs.\ 0.420). Isolating the small subset of committed non-abstaining answers under \textsc{MedHallu v2} (descriptive stratum plot in Appendix~\ref{app:external_details}, Figure~\ref{fig:medhallu_drop}) yields grounded hallucination rates of \textbf{0.630} (17/27) for HCAD-RAG vs.\ \textbf{0.769} (20/26) for Dense RAG (two-sided Fisher exact $p=0.372$); these small-$n$ counts remain descriptive rather than statistically powered, and an absolute 63\% hallucination rate confirms that high-coverage biomedical indices are required beyond KG triples.
+
+\FloatBarrier
+\subsection{Component Ablations and Unconfounded Retrieval Latency}
+Across the four single-toggle ablations plotted as signed lollipops in Figure~\ref{fig:multi_abl}, removing Soft Gram--Schmidt (\texttt{w/o Soft GS}, $\eta=0.0$) lowers scores on every backbone ($-0.20$ to $-2.23$ points, largest on \texttt{Granite} $-2.23$ and \texttt{Llama} $-2.20$), verifying that partial orthogonalization keeps relation cues distinct without throwing away entity context. Removing the Decision Gate (\texttt{w/o Gate}) causes the steepest drops on three models ($-5.03$ on \texttt{Mistral-7B}, 95\% CI $[+1.00, +9.53]$, Wilcoxon $p=0.030$; $-2.90$ on \texttt{Llama-3.1-8B}; and $-2.23$ on \texttt{Gemma-2-9B}), where unfiltered pools pack redundant low-value lines into the 350-word limit, while costing $-0.93$ on \texttt{Granite-3.3-8B}. Setting $w_d = 1.0$ (\texttt{w/o Decoupling}) cuts scores on three of four LLMs ($-1.37$ \texttt{Llama}, $-0.43$ \texttt{Mistral}, $-1.00$ \texttt{Granite}), with \texttt{Gemma-2-9B} showing a slight non-significant gain on full-text fusion alone ($+1.93$, $p=0.172$). On active \texttt{Gen3}, replacing anisotropic weights $(0.3, 0.5, 0.2)$ with uniform $(1/3, 1/3, 1/3)$ alters selected evidence sets on \textbf{19/30} test queries (vs.\ 28/30 for \texttt{w/o Decoupling}, 29/30 for \texttt{w/o Soft GS}, and 27/30 for \texttt{w/o Gate}), costing $-0.47$ rubric points and yielding a 66.7\% decisive win rate for full anisotropy. Frozen development-pool ablations ($n=60$, Appendix~\ref{app:external_details}, Table~\ref{tab:dev_ablations}) confirm steady gains from legacy structure-only matching (0.3432 NDCG@5) through hybrid calibrated fusion (0.8876) and soft hub damping (0.9292).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_ablations_deviation_lollipop.png}
+\caption{Score shift of each single-toggle ablation relative to full HCAD-RAG (zero line) on four generators ($n=30$); stems below zero mark points lost when a component is removed. Hollow diamonds mark \texttt{w/o Anisotropy} on \texttt{Gen0}--\texttt{Gen2}, where the setting was a static no-op; the filled diamond is the active \texttt{Gen3} setting, which altered 19/30 context pools.}
+\label{fig:multi_abl}
+\end{figure}
+
+To separate retrieval overhead from LLM decode length, Table~\ref{tab:latency} (and Appendix~\ref{app:external_details}, Figure~\ref{fig:latency}) isolates cold and warm retrieval wall-clock latency (3 warm timed iterations per query) from prefill and decode latency on \texttt{Gen3} ($n=30$). HCAD-RAG requires \textbf{1.05\,s} ($\pm 0.37$\,s warm; 2.08\,s cold) vs.\ 0.18\,s for Dense RAG and 0.44\,s for GraphRAG. Generation takes 25.0--28.2\,s across all arms (678--765 tokens at $\sim$27.6--28.5\,tok/s), so five-stage retrieval contributes only 3.7\% to total end-to-end turn latency while remaining honest about being slower than single-index vector search.
+
+\begin{table}[t!]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\caption{\texttt{Gen3} (\texttt{Granite-3.3-8B}, $n=30$) unconfounded retrieval-only vs.\ generation latency.}
+\label{tab:latency}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & Ret.\ (s) & Cold (s) & Gen.\ (s) & Prompt Tok. & Gen.\ Tok. \\
+\midrule
+Closed-Book     & 0.00 $\pm$ 0.00 & 0.00 & 28.20 $\pm$ 4.93 & 352.5 & 764.9 \\
+BM25 RAG        & 0.01 $\pm$ 0.00 & 0.01 & 25.62 $\pm$ 4.91 & 675.6 & 695.5 \\
+Dense RAG       & 0.18 $\pm$ 0.00 & 0.20 & 25.96 $\pm$ 4.25 & 726.3 & 702.0 \\
+Hybrid (RRF)    & 0.19 $\pm$ 0.01 & 0.22 & 26.12 $\pm$ 4.49 & 704.0 & 705.2 \\
+MedCPT-Rerank   & 0.29 $\pm$ 0.07 & 0.38 & 25.33 $\pm$ 4.90 & 683.4 & 683.6 \\
+GraphRAG        & 0.44 $\pm$ 0.12 & 0.49 & 24.99 $\pm$ 4.06 & 698.3 & 677.9 \\
+\textbf{HCAD-RAG} & \textbf{1.05 $\pm$ 0.37} & \textbf{2.08} & 27.45 $\pm$ 4.19 & 975.3 & 726.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =============================================================================
+
+Standard lexical, dense, hybrid, and cross-encoder biomedical rankers misorder 19\%--25\% of paired clinical indication/contraindication queries (rising to 31\%--40\% on safety paraphrases). Separating query and evidence representations into softly orthogonalized Entity, Relation, and Modifier subspaces with missing-channel priors, hub-damped PrimeKG neighborhoods, explicit polarity adjustments, and a local Decision Gate removes every polarity reversal on the 140-query clinical pair benchmark ($p < 1.5 \times 10^{-8}$). Across four distinct 4-bit LLMs, the same pipeline improves synthesis rubric scores over both Dense RAG (+3.77 to +7.57 points) and source-matched GraphRAG (+2.33 to +4.60 points) while keeping warm retrieval within 1.05\,s.
+
+% =============================================================================
+\section*{Limitations}
+\label{sec:limitations}
+% =============================================================================
+
+\paragraph{Fixed-Judge Protocol and Pending Clinician Adjudication.}
+All 11-arm \texttt{Gen0}--\texttt{Gen3} runs hold a single deterministic judge (\texttt{Qwen3-14B-q4\_\allowbreak K\_\allowbreak M}) fixed across four distinct generators rather than scoring every generator--arm pair with multiple judges. In a prior 5-arm \texttt{Llama-3.1-8B} multi-judge pilot ($n=30$), rubric averages shifted noticeably by judge architecture (\texttt{Qwen3-14B}: HCAD 77.47 vs.\ Dense 71.97; \texttt{Gemma3-12B}: 72.87 vs.\ 72.63; \texttt{Mistral-7B}: 83.93 vs.\ 83.90; \texttt{Phi4-14B}: 78.73 vs.\ 80.17). Because single-judge scoring carries judge-specific variance, our strongest model-independent evidence lies in deterministic retrieval metrics (0.000 clinical polarity error, 1.000 Recall@5, 0.991--1.000 citation precision) and exact-match \textsc{MIRAGE} accuracy. Licensed clinician scoring has not yet been carried out and is required prior to clinical use.
+
+\paragraph{Dataset Origin and Lexical Polarity Scope.}
+While the ChromaDB store contains 125,845 documents combining PrimeKG, PMC full texts, and textbooks, all 60 development and 30 test questions in the stratified benchmark derive from PrimeKG relation strata, making \textsc{MIRAGE} and \textsc{MedHallu} necessary checks for unstructured narrative QA. In addition, the rule-based predicate parser (13 clinical predicates, 32 negation triggers) targets structured medical indication and contraindication phrasing and does not carry over to arbitrary syntactic negation in \textsc{NevIR} (0.140 pair accuracy).
+
+\paragraph{Abstention Trade-Offs, Citation Scope, and Knowledge Graph Gaps.}
+Conservative gating triggers high abstention rates (86.5\%--87.0\%) when exact \textsc{MedHallu} study abstracts sit outside the indexed corpus, and automated classifiers mislabel some cautious abstentions as negative. Likewise, near-unit citation precision (0.991--1.000) verifies that cited bracketed evidence references exist in the retrieved prompt context, yet cannot rule out ungrounded claims in uncited text (evidenced by the 0.630 grounded hallucination rate on out-of-store \textsc{MedHallu} items). Finally, PrimeKG reflects curated English-language biomedical sources that omit rare disorders, age-specific dosing caveats, and local clinical guidelines.
+
+% =============================================================================
+\section*{Ethics Statement}
+% =============================================================================
+
+\paragraph{Intended Use and Clinical Safety.}
+Confusing an indication with a contraindication poses direct risk of patient harm if used in medical decision-making. HCAD-RAG is a strictly non-diagnostic research prototype built for biomedical retrieval analysis and offline human-in-the-loop study; it is not a medical device and must not guide autonomous prescribing or clinical care without qualified clinician supervision.
+
+\paragraph{Data Privacy and Open Release.}
+All experiments use only public, de-identified corpora and open benchmarks (PrimeKG, open-access PubMed Central articles, open textbooks, \textsc{MedQA}, \textsc{PubMedQA}, \textsc{MIRAGE}, \textsc{MedHallu}, \textsc{NevIR}, and \textsc{ExcluIR}) with no protected health information. Local 4-bit open-weight models performed all inference. Implementation code and evaluation scripts will be released upon publication.
+
+\FloatBarrier
+\vspace{0.6em}
+\appendix
+% =============================================================================
+
+\section{Worked Quantitative Trace: Indication vs.\ Contraindication Minimal Pair}
+\label{app:worked_example}
+
+\begin{table}[t!]
+\centering
+\footnotesize
+\caption{Exact trace on the Metformin paraphrase pair (\texttt{p00}) in the 70-statement shared corpus. $q^-$ avoids the surface keyword \emph{contraindicated}; every baseline commits a polarity inversion on $q^-$ by ranking $c_{\text{ind}}$ above $c_{\text{opp}}$.}
+\label{tab:worked_example}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Query & System & $\Delta_{\text{pol}}(c_{\text{ind}})$ & $\Delta_{\text{pol}}(c_{\text{opp}})$ & Rank($c_{\text{ind}}$) & Rank($c_{\text{opp}}$) & Error \\
+\midrule
+\multirow{6}{*}{$q^-$: \emph{``In which patients must Metformin never be given?''} ($q_{\text{pol}}=-1$)}
+ & BM25 & --- & --- & 2 & 3 & Yes \\
+ & Dense (\texttt{S-PubMedBERT}) & --- & --- & 1 & 2 & Yes \\
+ & Hybrid (RRF) & --- & --- & 1 & 2 & Yes \\
+ & MedCPT-Rerank & --- & --- & 1 & 2 & Yes \\
+ & Rel-Prefixed Dense & --- & --- & 1 & 2 & Yes \\
+ & \textbf{HCAD-RAG (text-only)} & \textbf{$-$0.35} & \textbf{$+$0.08} & \textbf{36} & \textbf{1} & \textbf{No} \\
+\midrule
+$q^+$: \emph{``Which condition is Metformin used to treat?''} ($q_{\text{pol}}=+1$) & \textbf{HCAD-RAG (text-only)} & \textbf{$+$0.08} & \textbf{$-$0.35} & \textbf{1} & \textbf{37} & \textbf{No} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+To illustrate how HCAD-RAG resolves polarity inversion where bi-encoders, BM25, and MedCPT fail, Table~\ref{tab:worked_example} traces the Metformin minimal pair (paraphrase variant \texttt{p00}) across the 70-statement shared corpus:
+\begin{itemize}
+    \item $c_{\text{ind}}$: \emph{``Metformin is indicated as first-line pharmacotherapy for type 2 diabetes mellitus to improve glycemic control.''}
+    \item $c_{\text{opp}}$: \emph{``Metformin is contraindicated in severe renal impairment (eGFR below 30 mL/min/1.73 m2) because of the risk of lactic acidosis.''}
+\end{itemize}
+Consider the paraphrased safety query $q^{-} =$ \emph{``In which patients must Metformin never be given?''}, which avoids the lexical token \emph{``contraindicated''}. Every baseline ranks $c_{\text{ind}}$ at Rank~1 and $c_{\text{opp}}$ at Rank~2 (BM25 puts $c_{\text{ind}}$ at Rank~2 and $c_{\text{opp}}$ at Rank~3), committing a polarity error. Under HCAD-RAG (text-only mode, without KG metadata):
+\begin{enumerate}
+    \item \textbf{Query channels ($q^{-}$):} $x_E =$ ``Metformin'' ($p_E^Q{=}1$); rule parsing maps \emph{``never be given''} to \texttt{NOT\_\allowbreak RECOMMENDED} / \texttt{CONTRA\allowbreak INDICATED}, producing predicate span $x_R =$ \emph{``is contraindicated in and must not be used for''} ($p_R^Q{=}1$) and modifier $x_M =$ ``never'' ($p_M^Q{=}1$), with clinical polarity $q_{\text{pol}} = -1$.
+    \item \textbf{Candidate channels:} Both statements extract $x_E =$ ``Metformin'' ($p_E^C{=}1$). Candidate $c_{\text{ind}}$ yields $x_R =$ ``is indicated for'' ($p_R^C{=}1$), missing modifier placeholder $x_M =$ ``no qualifier stated'' ($p_M^C{=}0$, assigned $S_{\text{miss}} = 0.20$), and $c_{\text{pol}} = +1$. Candidate $c_{\text{opp}}$ yields $x_R =$ ``contraindicated'' ($p_R^C{=}1$), $x_M =$ ``severe contraindicated'' ($p_M^C{=}1$), and $c_{\text{pol}} = -1$.
+    \item \textbf{Polarity margin and final ranking:} Under $q_{\text{pol}} = -1$, $c_{\text{opp}}$ gains $+0.08$ while $c_{\text{ind}}$ incurs $-0.35$, creating a $0.43$-point spread atop $R$-channel ($\alpha_R = 0.5$) and $M$-channel ($\alpha_M = 0.2$) alignment. HCAD-RAG moves $c_{\text{opp}}$ to \textbf{Rank~1} and drops $c_{\text{ind}}$ to \textbf{Rank~36}. On the converse query $q^{+} =$ \emph{``Which condition is Metformin used to treat?''}, HCAD-RAG retains $c_{\text{ind}}$ at \textbf{Rank~1} and pushes $c_{\text{opp}}$ to \textbf{Rank~37}.
+\end{enumerate}
+
+\FloatBarrier
+\section{Extended Multi-Generator Dimensions and \texttt{Gen3} Pairwise Statistics}
+\label{app:gen3_details}
+
+This section provides the full per-dimension synthesis matrix across all four generators together with complete AB+BA counterbalanced pairwise statistics and micro-criterion breakdowns on \texttt{Gen3} (\texttt{Granite-3.3-8B}). As shown in Figure~\ref{fig:multi_dims}, HCAD-RAG leads both Dense RAG and source-matched GraphRAG in \textbf{20 out of 20} generator--criterion cells rather than excelling on a single easy criterion or generator, with the steepest gains on Comprehensiveness (+5.5 to +9.7 over Dense) and Diversity (+4.2 to +10.3 over Dense) while Readability stays near ceiling (86--90).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_dimension_heatmap.png}
+\caption{HCAD-RAG mean rubric score for each generator and rubric dimension ($n=30$). Each cell lists the score and, in parentheses, the margin over Dense RAG and over GraphRAG; shading follows the HCAD-RAG score. HCAD-RAG exceeds both baselines in 20 of 20 cells.}
+\label{fig:multi_dims}
+\end{figure}
+
+\FloatBarrier
+\begin{table}[ht!]
+\centering
+\footnotesize
+\caption{\texttt{Gen3} (\texttt{Granite-3.3-8B}, $n=30$) AB+BA counterbalanced pairwise outcomes and paired statistical significance tests for HCAD-RAG vs.\ every baseline and ablation.}
+\label{tab:gen3_pairwise}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Comparison (A vs.\ B) & Win\% & Tie\% & Loss\% & Dec.\ Win\% & $\Delta$ [95\% Boot.\ CI] & Wilc.\ $p$ & $t$-test $p$ & $d_z$ & McNemar $p$ \\
+\midrule
+HCAD vs.\ Closed-Book      & 63.33 & 23.33 & 13.33 & 82.61 & +15.87 [+9.90, +22.03] & 0.0001 & $<$0.0001 & 0.925 & 0.0005 \\
+HCAD vs.\ BM25             & 46.67 & 40.00 & 13.33 & 77.78 & +7.97 [+3.57, +12.80]  & 0.0032 & 0.0019    & 0.622 & 0.0391 \\
+HCAD vs.\ Dense            & 36.67 & 50.00 & 13.33 & 73.33 & +7.57 [+2.97, +12.73]  & 0.0025 & 0.0057    & 0.545 & 0.1250 \\
+HCAD vs.\ Hybrid           & 20.00 & 66.67 & 13.33 & 60.00 & +6.60 [+1.50, +12.53]  & 0.1510 & 0.0287    & 0.420 & 0.0703 \\
+HCAD vs.\ MedCPT-Rerank    & 40.00 & 50.00 & 10.00 & 80.00 & +7.33 [+2.80, +12.40]  & 0.0430 & 0.0070    & 0.530 & 0.0078 \\
+HCAD vs.\ GraphRAG         & 36.67 & 43.33 & 20.00 & 64.71 & +4.60 [+1.17, +8.30]   & 0.0118 & 0.0197    & 0.451 & 0.3750 \\
+\midrule
+HCAD vs.\ w/o Decoupling   & 26.67 & 60.00 & 13.33 & 66.67 & +1.00 [$-$2.30, +4.57] & 0.6331 & 0.5737    & 0.104 & 1.0000 \\
+HCAD vs.\ w/o Soft GS      & 33.33 & 40.00 & 26.67 & 55.56 & +2.23 [$-$1.23, +6.07] & 0.7953 & 0.2442    & 0.217 & 0.2188 \\
+HCAD vs.\ w/o Gate         & 23.33 & 46.67 & 30.00 & 43.75 & +0.93 [$-$2.60, +4.57] & 0.9012 & 0.6211    & 0.091 & 0.6875 \\
+HCAD vs.\ w/o Aniso        & 33.33 & 50.00 & 16.67 & 66.67 & +0.47 [$-$2.03, +2.47] & 0.2131 & 0.6947    & 0.072 & 1.0000 \\
+\midrule
+Dense vs.\ Closed-Book     & 36.67 & 30.00 & 33.33 & 52.38 & +8.30 [+2.63, +13.93]  & 0.0179 & 0.0084    & 0.516 & 0.0225 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\FloatBarrier
+Figure~\ref{fig:win_rates} shows how tie rates shape head-to-head judge comparisons on \texttt{Gen3}. Even against Hybrid RRF (where both systems tie on 66.7\% of queries after sharing lexical and dense candidates), non-tied pairs break 20.0\% to 13.3\% for HCAD-RAG (60.0\% decisive win rate). Across Dense, MedCPT-Rerank, BM25, GraphRAG, and Closed-Book, decisive win rates sit at 64.7\%--82.6\%. The single exception is \texttt{w/o Gate} (23.3\% W / 46.7\% T / 30.0\% L, 43.8\% decisive), where Figure~\ref{fig:criteria_heatmap} explains the source of judge preference.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_pairwise_win_loss_diverging.png}
+\caption{AB+BA pairwise outcomes on \texttt{Gen3} ($n=30$) for all 11 comparisons (cf.\ Table~\ref{tab:gen3_pairwise}). System~A wins extend left of the central tie block and comparator wins extend right; the right column lists the decisive win rate $W/(W+L)$. Rows are sorted by decisive win rate, and the blue bar marks the row in which Dense RAG is System~A.}
+\label{fig:win_rates}
+\end{figure}
+
+\FloatBarrier
+Figure~\ref{fig:criteria_heatmap} unpacks the 8 criteria underlying the aggregate pairwise verdicts in Table~\ref{tab:gen3_pairwise}. HCAD-RAG posts strong positive net margins on clinical substance: Accuracy (+60.0 vs.\ Closed-Book, +33.3 vs.\ BM25 and MedCPT-Rerank, +16.7 vs.\ Dense), Empowerment (+23.3 to +40.0), and Comprehensiveness (+13.3 to +36.7). The only orange reversals appear in Conciseness-related criteria (\emph{Relevance} and \emph{Clarity}) against Hybrid RRF ($-20.0$ on both) and \texttt{w/o Gate} ($-30.0$ Relevance, $-26.7$ Clarity): on \texttt{Granite-3.3-8B}, packing compact grouped PrimeKG tail blocks trades slight terseness for higher factual coverage, whereas unpruned passages in \texttt{w/o Gate} preserve smoother paragraph flow at the cost of much lower accuracy on weaker models (Section~5.5).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_criteria_heatmap.png}
+\caption{Net win percentage (win\% $-$ loss\%) for the 11 \texttt{Gen3} pairwise comparisons on the eight judge criteria; each cell also gives raw wins/losses out of 30. Teal cells favor System~A (HCAD-RAG in rows 1--10), vermillion cells favor the comparator, and the color scale is symmetric about zero.}
+\label{fig:criteria_heatmap}
+\end{figure}
+
+\FloatBarrier
+\section{Development-Pool Ablations, \textsc{MedHallu v2} Breakdown, and Retrieval Latency}
+\label{app:external_details}
+
+Table~\ref{tab:dev_ablations} reports the frozen development-pool ($n=60$) retrieval progression and PrimeKG hub-expansion comparison used to set deployed parameters prior to held-out testing. Figure~\ref{fig:medhallu_drop} shows the descriptive tier-by-tier \textsc{MedHallu v2} grounded hallucination breakdown discussed in Section~5.4: across the small minority of prompts where out-of-store context suffices to answer (26 Dense RAG and 27 HCAD-RAG responses out of 200), HCAD-RAG lowers non-abstaining hallucination rates from 66.7\% (4/6) to 33.3\% (1/3) on Easy, 66.7\% (8/12) to 63.6\% (7/11) on Medium, 100.0\% (8/8) to 69.2\% (9/13) on Hard, and 76.9\% (20/26) to 63.0\% (17/27) overall (two-sided Fisher exact $p=0.372$; Easy compares only 3 HCAD-RAG responses).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\caption{Frozen development-pool ($n=60$, \texttt{Gen3}) retrieval ablation progression (top) and PrimeKG hub-expansion rule ablation (bottom).}
+\label{tab:dev_ablations}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Dev-Pool Configuration & Recall@5 & NDCG@5 & Hub Ret. \\
+\midrule
+Legacy Structure-Only Baseline & 0.5167 & 0.3432 & --- \\
++ Presence Masking             & 0.4833 & 0.3613 & --- \\
++ Relation Vocab Mapping       & 0.5667 & 0.4836 & --- \\
++ Hybrid Fusion ($w_d=0.6$)    & 0.9667 & 0.8798 & --- \\
++ Calibrated $\tau_{\text{sat}}=0.8072$ & \textbf{0.9833} & \textbf{0.8876} & --- \\
+\midrule
+Hub Rule: \texttt{desc} (legacy) & 0.9667 & 0.9266 & 0.4500 \\
+Hub Rule: \texttt{soft} (deployed) & 0.9667 & 0.9292 & 0.4500 \\
+Hub Rule: \texttt{asc\_\allowbreak cap} ($\deg{\le}500$) & 0.9667 & 0.9317 & 0.4500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.90\linewidth]{fig_medhallu_grounded_drop.png}
+\caption{Descriptive \textsc{MedHallu v2} grounded hallucination rate among non-abstaining answers on \texttt{Granite-3.3-8B} ($n=26$ Dense vs.\ $n=27$ HCAD-RAG out of 200 out-of-store prompts; two-sided Fisher exact $p=0.372$ overall). Because only 3 Easy items were non-abstaining for HCAD-RAG, per-stratum differences are descriptive rather than inferential.}
+\label{fig:medhallu_drop}
+\end{figure}
+
+\FloatBarrier
+Figure~\ref{fig:latency} isolates where HCAD-RAG's retrieval time actually goes without confounding against decode length variations across runs. Within its 1.05\,s warm retrieval mean, \textbf{Stage~2 candidate pool assembly} (841\,ms, 80.3\%) dominates runtime due to graph neighborhood lookups and batched ChromaDB reads; \textbf{Stage~4 MedCPT reranking and polarity scoring} add 180\,ms (17.2\%); and all three symbolic or structural steps together (\textbf{Stage~1 NER/linking} at 17.5\,ms, \textbf{Stage~3 soft Gram--Schmidt decoupling} at 8.9\,ms, and \textbf{Stage~5 Decision Gate} at 0.16\,ms) consume just 27\,ms (2.6\%). Because downstream 4-bit LLM generation requires 24.99--28.20\,s across all arms, HCAD-RAG's full five-stage retrieval accounts for only 3.7\% of end-to-end turn latency (vs.\ 0.7\% Dense RAG and 1.7\% GraphRAG).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.90\linewidth]{fig_latency_profile_horizontal.png}
+\caption{Warm retrieval-only latency per question on \texttt{Gen3} ($n=30$, three timed runs per query). The HCAD-RAG bar splits its 1.05\,s into Stage~2 pool construction (841\,ms), Stage~4 scoring (180\,ms), and Stages~1, 3 and 5 combined (27\,ms). Right columns list mean LLM generation time and the retrieval share of end-to-end time (3.7\% for HCAD-RAG).}
+\label{fig:latency}
+\end{figure}
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

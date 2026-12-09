@@ -1,0 +1,52 @@
+{
+  "system": "detector_llama3.1-8b-instruct-q4_K_M",
+  "evaluation_mode": "detector",
+  "num_samples": 200,
+  "num_classifications": 400,
+  "classifier_model": "llama3.1:8b-instruct-q4_K_M",
+  "note": "detector mode measures only the classifier LLM on fixed gt/hallucinated pairs - it does NOT evaluate the RAG pipeline.",
+  "overall": {
+    "precision": 0.9658,
+    "recall": 0.565,
+    "specificity": 0.98,
+    "f1": 0.7129,
+    "accuracy": 0.7725,
+    "tp": 113,
+    "fp": 4,
+    "tn": 196,
+    "fn": 87
+  },
+  "easy": {
+    "precision": 0.9706,
+    "recall": 0.6,
+    "specificity": 0.9818,
+    "f1": 0.7416,
+    "accuracy": 0.7909,
+    "tp": 33,
+    "fp": 1,
+    "tn": 54,
+    "fn": 22
+  },
+  "medium": {
+    "precision": 0.9756,
+    "recall": 0.5797,
+    "specificity": 0.9855,
+    "f1": 0.7273,
+    "accuracy": 0.7826,
+    "tp": 40,
+    "fp": 1,
+    "tn": 68,
+    "fn": 29
+  },
+  "hard": {
+    "precision": 0.9524,
+    "recall": 0.5263,
+    "specificity": 0.9737,
+    "f1": 0.678,
+    "accuracy": 0.75,
+    "tp": 40,
+    "fp": 2,
+    "tn": 74,
+    "fn": 36
+  }
+}

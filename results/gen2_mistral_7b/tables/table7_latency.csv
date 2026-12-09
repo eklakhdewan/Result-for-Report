@@ -1,0 +1,12 @@
+system,retrieval_mean_s,retrieval_std_s,generation_mean_s,generation_std_s,prompt_tokens,generated_tokens,tokens_per_s,abstention_rate,n
+Mistral-7B-Instruct-v0.3 (Zero-Retrieval / Closed-Book),0.0,0.0,38.999,8.324,335.3,665.1,28.3,0.0,30
+BM25 RAG (top-5),0.0089,0.0034,26.536,7.135,675.1,679.0,26.42,0.0,30
+"Dense RAG (S-PubMedBERT, top-5)",0.1939,0.0136,24.094,5.963,723.6,630.3,26.99,0.0,30
+"Hybrid BM25+Dense RAG (RRF, top-5)",0.2108,0.0153,25.753,5.1,702.8,671.6,26.81,0.0,30
+"Cross-Encoder Rerank RAG (MedCPT, top-5)",0.3041,0.0708,24.333,4.762,682.3,634.5,26.8,0.0,30
+"GraphRAG (PrimeKG 2-hop + Dense, top-5)",0.4771,0.153,25.055,6.588,696.3,653.7,26.67,0.0,30
+HCAD-RAG,1.1514,0.4597,22.683,4.648,966.5,579.4,26.75,0.0,30
+HCAD-RAG w/o Decoupling,1.1663,0.4538,25.017,5.364,980.7,619.1,25.75,0.0,30
+HCAD-RAG w/o Soft Gram-Schmidt,1.1556,0.4634,24.082,4.207,985.9,606.3,26.25,0.0,30
+HCAD-RAG w/o Anisotropic Weighting,1.1395,0.4551,24.013,4.756,966.5,623.9,26.15,0.0,30
+HCAD-RAG w/o Decision Gate,1.1347,0.4238,23.266,5.746,958.3,591.7,26.47,0.0,30

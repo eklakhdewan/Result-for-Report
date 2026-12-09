@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+system & mode & n & f1 & hallucination\_rate & accuracy \\
+\midrule
+Dense RAG (S-PubMedBERT, top-5) & system\_answers & 200 & - & 0.64 & - \\
+detector\_gemma2-9b-instruct-q4\_K\_M & detector & 200 & 0.86 & - & 0.84 \\
+HCAD-RAG & system\_answers & 200 & - & 0.66 & - \\
+\bottomrule
+\end{tabular}
+\caption{MedHallu evaluation}
+\label{tab:table8_medhallu}
+\end{table}

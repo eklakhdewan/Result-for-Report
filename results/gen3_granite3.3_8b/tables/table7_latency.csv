@@ -1,0 +1,12 @@
+system,retrieval_mean_s,retrieval_std_s,generation_mean_s,generation_std_s,prompt_tokens,generated_tokens,tokens_per_s,abstention_rate,n
+Granite-3.3-8B (Zero-Retrieval / Closed-Book),0.0,0.0,28.201,4.933,352.5,764.9,28.5,0.0,30
+BM25 RAG (top-5),0.0075,0.0028,25.62,4.911,675.6,695.5,28.04,0.0,30
+"Dense RAG (S-PubMedBERT, top-5)",0.1786,0.0038,25.959,4.255,726.3,702.0,27.88,0.0,30
+"Hybrid BM25+Dense RAG (RRF, top-5)",0.1946,0.0069,26.12,4.49,704.0,705.2,27.8,0.0,30
+"Cross-Encoder Rerank RAG (MedCPT, top-5)",0.287,0.0683,25.335,4.903,683.4,683.6,27.79,0.0,30
+"GraphRAG (PrimeKG 2-hop + Dense, top-5)",0.4417,0.1155,24.989,4.056,698.3,677.9,27.77,0.0,30
+HCAD-RAG,1.047,0.3735,27.45,4.191,975.3,726.5,27.59,0.0,30
+HCAD-RAG w/o Decoupling,1.0621,0.3777,28.001,3.455,989.6,743.8,27.66,0.0,30
+HCAD-RAG w/o Soft Gram-Schmidt,1.0504,0.3731,28.011,4.267,993.9,744.4,27.72,0.0,30
+HCAD-RAG w/o Anisotropic Weighting,1.0531,0.3608,26.644,3.326,968.3,710.0,27.8,0.0,30
+HCAD-RAG w/o Decision Gate,1.0506,0.3772,25.963,4.242,964.4,695.1,27.81,0.0,30

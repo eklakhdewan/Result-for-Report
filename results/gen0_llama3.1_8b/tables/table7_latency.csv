@@ -1,0 +1,12 @@
+system,retrieval_mean_s,retrieval_std_s,generation_mean_s,generation_std_s,prompt_tokens,generated_tokens,tokens_per_s,abstention_rate,n
+Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book),0.0,0.0,50.935,7.104,278.2,655.4,25.74,0.0,30
+BM25 RAG (top-5),0.0076,0.0029,25.438,6.165,540.9,607.0,24.5,0.0,30
+"Dense RAG (S-PubMedBERT, top-5)",0.18,0.0044,23.029,5.18,586.4,587.1,26.17,0.0,30
+"Hybrid BM25+Dense RAG (RRF, top-5)",0.199,0.0072,21.724,3.689,568.4,541.0,25.6,0.0,30
+"Cross-Encoder Rerank RAG (MedCPT, top-5)",0.2875,0.0644,22.943,3.935,546.6,561.0,25.02,0.0,30
+"GraphRAG (PrimeKG 2-hop + Dense, top-5)",0.452,0.1219,23.042,3.597,563.3,568.9,25.17,0.0,30
+HCAD-RAG,0.2293,0.2081,24.824,4.921,592.6,610.0,25.2,0.0,30
+HCAD-RAG w/o Decoupling,0.2449,0.2051,24.244,4.225,620.5,596.5,25.19,0.0,30
+HCAD-RAG w/o Soft Gram-Schmidt,0.2371,0.2028,23.394,3.56,604.5,575.6,25.22,0.0,30
+HCAD-RAG w/o Anisotropic Weighting,0.237,0.2023,23.304,3.724,592.6,582.0,25.16,0.0,30
+HCAD-RAG w/o Decision Gate,0.2379,0.2044,22.844,4.07,618.5,563.1,25.15,0.0,30

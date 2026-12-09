@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lllllllllll}
+\toprule
+comparison & judge & n & mean\_a & mean\_b & mean\_diff & ci\_low & ci\_high & wilcoxon\_p & t\_test\_p & mcnemar\_p \\
+\midrule
+hcad\_vs\_hcad\_single\_channel & consensus & 30 & 74.60 & 73.50 & 1.10 & -4.40 & 6.50 & 0.67 & 0.70 & 1.00 \\
+hcad\_vs\_hcad\_single\_channel & ollama:qwen3:14b-q4\_K\_M & 30 & 74.60 & 73.50 & 1.10 & -4.40 & 6.50 & 0.67 & 0.70 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Paired significance tests on overall score}
+\label{tab:table5_significance}
+\end{table}

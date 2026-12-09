@@ -1,0 +1,23 @@
+{
+  "pool": "dev",
+  "num_samples": 60,
+  "k": 5,
+  "degree_cap": 500,
+  "desc": {
+    "mean_ndcg_at_k": 0.8852,
+    "mean_recall_at_k": 0.9181,
+    "canonical_hub_retention_rate": 0.5
+  },
+  "soft": {
+    "mean_ndcg_at_k": 0.881,
+    "mean_recall_at_k": 0.9097,
+    "canonical_hub_retention_rate": 0.4333
+  },
+  "asc_cap": {
+    "mean_ndcg_at_k": 0.8882,
+    "mean_recall_at_k": 0.9264,
+    "canonical_hub_retention_rate": 0.4333
+  },
+  "deployed_rule": "soft",
+  "note": "desc is the legacy hub-favoring baseline; asc_cap keeps only deg<=cap nodes and is expected to lose canonical high-degree targets (NR3C1, major diseases). soft is the deployed rule: specific neighbors win the truncation slice, hubs stay reachable."
+}

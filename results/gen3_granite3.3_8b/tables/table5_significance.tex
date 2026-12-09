@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lllllllllll}
+\toprule
+comparison & judge & n & mean\_a & mean\_b & mean\_diff & ci\_low & ci\_high & wilcoxon\_p & t\_test\_p & mcnemar\_p \\
+\midrule
+hcad\_vs\_closed\_book & consensus & 30 & 82.80 & 66.93 & 15.87 & 9.90 & 22.03 & 0.00 & 0.00 & 0.00 \\
+hcad\_vs\_closed\_book & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 66.93 & 15.87 & 9.90 & 22.03 & 0.00 & 0.00 & 0.00 \\
+hcad\_vs\_bm25 & consensus & 30 & 82.80 & 74.83 & 7.97 & 3.57 & 12.80 & 0.00 & 0.00 & 0.04 \\
+hcad\_vs\_bm25 & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 74.83 & 7.97 & 3.57 & 12.80 & 0.00 & 0.00 & 0.04 \\
+hcad\_vs\_dense & consensus & 30 & 82.80 & 75.23 & 7.57 & 2.97 & 12.73 & 0.00 & 0.01 & 0.12 \\
+hcad\_vs\_dense & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 75.23 & 7.57 & 2.97 & 12.73 & 0.00 & 0.01 & 0.12 \\
+hcad\_vs\_hybrid & consensus & 30 & 82.80 & 76.20 & 6.60 & 1.50 & 12.53 & 0.15 & 0.03 & 0.07 \\
+hcad\_vs\_hybrid & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 76.20 & 6.60 & 1.50 & 12.53 & 0.15 & 0.03 & 0.07 \\
+hcad\_vs\_reranker & consensus & 30 & 82.80 & 75.47 & 7.33 & 2.80 & 12.40 & 0.04 & 0.01 & 0.01 \\
+hcad\_vs\_reranker & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 75.47 & 7.33 & 2.80 & 12.40 & 0.04 & 0.01 & 0.01 \\
+hcad\_vs\_graphrag & consensus & 30 & 82.80 & 78.20 & 4.60 & 1.17 & 8.30 & 0.01 & 0.02 & 0.38 \\
+hcad\_vs\_graphrag & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 78.20 & 4.60 & 1.17 & 8.30 & 0.01 & 0.02 & 0.38 \\
+hcad\_vs\_hcad\_no\_decoupling & consensus & 30 & 82.80 & 81.80 & 1.00 & -2.30 & 4.57 & 0.63 & 0.57 & 1.00 \\
+hcad\_vs\_hcad\_no\_decoupling & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 81.80 & 1.00 & -2.30 & 4.57 & 0.63 & 0.57 & 1.00 \\
+hcad\_vs\_hcad\_no\_gs & consensus & 30 & 82.80 & 80.57 & 2.23 & -1.23 & 6.07 & 0.80 & 0.24 & 0.22 \\
+hcad\_vs\_hcad\_no\_gs & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 80.57 & 2.23 & -1.23 & 6.07 & 0.80 & 0.24 & 0.22 \\
+hcad\_vs\_hcad\_no\_gate & consensus & 30 & 82.80 & 81.87 & 0.93 & -2.60 & 4.57 & 0.90 & 0.62 & 0.69 \\
+hcad\_vs\_hcad\_no\_gate & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 81.87 & 0.93 & -2.60 & 4.57 & 0.90 & 0.62 & 0.69 \\
+hcad\_vs\_hcad\_no\_aniso & consensus & 30 & 82.80 & 82.33 & 0.47 & -2.03 & 2.47 & 0.21 & 0.69 & 1.00 \\
+hcad\_vs\_hcad\_no\_aniso & ollama:qwen3:14b-q4\_K\_M & 30 & 82.80 & 82.33 & 0.47 & -2.03 & 2.47 & 0.21 & 0.69 & 1.00 \\
+dense\_vs\_closed\_book & consensus & 30 & 75.23 & 66.93 & 8.30 & 2.63 & 13.93 & 0.02 & 0.01 & 0.02 \\
+dense\_vs\_closed\_book & ollama:qwen3:14b-q4\_K\_M & 30 & 75.23 & 66.93 & 8.30 & 2.63 & 13.93 & 0.02 & 0.01 & 0.02 \\
+\bottomrule
+\end{tabular}
+\caption{Paired significance tests on overall score}
+\label{tab:table5_significance}
+\end{table}

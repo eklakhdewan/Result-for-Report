@@ -1,0 +1,85 @@
+{
+  "figures": {
+    "dimension_scores": "/kaggle/working/TRIAGE/results/figures/dimension_scores.png",
+    "difficulty_tiers": "/kaggle/working/TRIAGE/results/figures/difficulty_tiers.png",
+    "win_rates": "/kaggle/working/TRIAGE/results/figures/win_rates.png",
+    "latency_performance": "/kaggle/working/TRIAGE/results/figures/latency_performance.png",
+    "latency_breakdown": "/kaggle/working/TRIAGE/results/figures/latency_breakdown.png",
+    "citation_grounding": "/kaggle/working/TRIAGE/results/figures/citation_grounding.png",
+    "polarity_benchmark": "/kaggle/working/TRIAGE/results/figures/polarity_benchmark.png",
+    "hallucination::detector_llama3.1-8b-instruct-q4_K_M": "/kaggle/working/TRIAGE/results/figures/hallucination_tiers_detector_llama3.1-8b-instruct-q4_k_m.png",
+    "hallucination::HCAD-RAG": "/kaggle/working/TRIAGE/results/figures/hallucination_tiers_hcad-rag.png",
+    "methodology_pipeline": "/kaggle/working/TRIAGE/results/figures/methodology_pipeline.png"
+  },
+  "tables": {
+    "table3_scores": "/kaggle/working/TRIAGE/results/tables/table3_scores.csv",
+    "table4_win_rates": "/kaggle/working/TRIAGE/results/tables/table4_win_rates.csv"
+  },
+  "figure_series": {
+    "win_rates": [
+      {
+        "comparison": "hcad_vs_closed_book",
+        "win_pct": 3.33,
+        "tie_pct": 93.33,
+        "loss_pct": 3.33,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_bm25",
+        "win_pct": 6.67,
+        "tie_pct": 93.33,
+        "loss_pct": 0.0,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_dense",
+        "win_pct": 3.33,
+        "tie_pct": 96.67,
+        "loss_pct": 0.0,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "hcad_vs_hybrid",
+        "win_pct": 3.33,
+        "tie_pct": 96.67,
+        "loss_pct": 0.0,
+        "table": "table4_win_rates"
+      },
+      {
+        "comparison": "dense_vs_closed_book",
+        "win_pct": 0.0,
+        "tie_pct": 100.0,
+        "loss_pct": 0.0,
+        "table": "table4_win_rates"
+      }
+    ],
+    "dimension_scores": [
+      {
+        "system": "Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book)",
+        "overall_score": 83.5,
+        "table": "table3_scores"
+      },
+      {
+        "system": "BM25 RAG (top-5)",
+        "overall_score": 83.33,
+        "table": "table3_scores"
+      },
+      {
+        "system": "Dense RAG (S-PubMedBERT, top-5)",
+        "overall_score": 83.9,
+        "table": "table3_scores"
+      },
+      {
+        "system": "Hybrid BM25+Dense RAG (RRF, top-5)",
+        "overall_score": 84.23,
+        "table": "table3_scores"
+      },
+      {
+        "system": "HCAD-RAG",
+        "overall_score": 83.93,
+        "table": "table3_scores"
+      }
+    ]
+  },
+  "consistency_problems": []
+}

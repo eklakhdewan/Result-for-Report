@@ -1,0 +1,8 @@
+<!-- Pairwise outcomes from system A's perspective (judge consensus, AB+BA counterbalanced) -->
+| comparison | system_a | system_b | n | win_pct | tie_pct | loss_pct | decisive_win_rate_pct |
+|---|---|---|---|---|---|---|---|
+| hcad_vs_closed_book | HCAD-RAG | Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book) | 30 | 36.67 | 50.00 | 13.33 | 73.33 |
+| hcad_vs_bm25 | HCAD-RAG | BM25 RAG (top-5) | 30 | 13.33 | 63.33 | 23.33 | 36.36 |
+| hcad_vs_dense | HCAD-RAG | Dense RAG (S-PubMedBERT, top-5) | 30 | 13.33 | 63.33 | 23.33 | 36.36 |
+| hcad_vs_hybrid | HCAD-RAG | Hybrid BM25+Dense RAG (RRF, top-5) | 30 | 13.33 | 60.00 | 26.67 | 33.33 |
+| dense_vs_closed_book | Dense RAG (S-PubMedBERT, top-5) | Llama-3.1-8B-Instruct (Zero-Retrieval / Closed-Book) | 30 | 43.33 | 50.00 | 6.67 | 86.67 |

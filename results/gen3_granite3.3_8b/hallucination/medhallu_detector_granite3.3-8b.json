@@ -1,0 +1,52 @@
+{
+  "system": "detector_granite3.3-8b",
+  "evaluation_mode": "detector",
+  "num_samples": 200,
+  "num_classifications": 400,
+  "classifier_model": "granite3.3:8b",
+  "note": "detector mode measures only the classifier LLM on fixed gt/hallucinated pairs - it does NOT evaluate the RAG pipeline.",
+  "overall": {
+    "precision": 0.7094,
+    "recall": 0.94,
+    "specificity": 0.615,
+    "f1": 0.8086,
+    "accuracy": 0.7775,
+    "tp": 188,
+    "fp": 77,
+    "tn": 123,
+    "fn": 12
+  },
+  "easy": {
+    "precision": 0.7857,
+    "recall": 1.0,
+    "specificity": 0.7273,
+    "f1": 0.88,
+    "accuracy": 0.8636,
+    "tp": 55,
+    "fp": 15,
+    "tn": 40,
+    "fn": 0
+  },
+  "medium": {
+    "precision": 0.7111,
+    "recall": 0.9275,
+    "specificity": 0.6232,
+    "f1": 0.805,
+    "accuracy": 0.7754,
+    "tp": 64,
+    "fp": 26,
+    "tn": 43,
+    "fn": 5
+  },
+  "hard": {
+    "precision": 0.6571,
+    "recall": 0.9079,
+    "specificity": 0.5263,
+    "f1": 0.7624,
+    "accuracy": 0.7171,
+    "tp": 69,
+    "fp": 36,
+    "tn": 40,
+    "fn": 7
+  }
+}

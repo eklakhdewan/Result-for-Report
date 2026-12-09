@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lllllllllll}
+\toprule
+comparison & judge & n & mean\_a & mean\_b & mean\_diff & ci\_low & ci\_high & wilcoxon\_p & t\_test\_p & mcnemar\_p \\
+\midrule
+hcad\_vs\_closed\_book & consensus & 30 & 83.93 & 83.50 & 0.43 & -0.77 & 1.50 & 0.08 & 0.47 & 1.00 \\
+hcad\_vs\_closed\_book & ollama:mistral:7b-instruct-v0.3-q4\_K\_M & 30 & 83.93 & 83.50 & 0.43 & -0.77 & 1.50 & 0.08 & 0.47 & 1.00 \\
+hcad\_vs\_bm25 & consensus & 30 & 83.93 & 83.33 & 0.60 & -0.53 & 1.80 & 0.33 & 0.34 & 1.00 \\
+hcad\_vs\_bm25 & ollama:mistral:7b-instruct-v0.3-q4\_K\_M & 30 & 83.93 & 83.33 & 0.60 & -0.53 & 1.80 & 0.33 & 0.34 & 1.00 \\
+hcad\_vs\_dense & consensus & 30 & 83.93 & 83.90 & 0.03 & -0.97 & 1.07 & 0.91 & 0.95 & 1.00 \\
+hcad\_vs\_dense & ollama:mistral:7b-instruct-v0.3-q4\_K\_M & 30 & 83.93 & 83.90 & 0.03 & -0.97 & 1.07 & 0.91 & 0.95 & 1.00 \\
+hcad\_vs\_hybrid & consensus & 30 & 83.93 & 84.23 & -0.30 & -1.67 & 1.03 & 0.78 & 0.68 & 1.00 \\
+hcad\_vs\_hybrid & ollama:mistral:7b-instruct-v0.3-q4\_K\_M & 30 & 83.93 & 84.23 & -0.30 & -1.67 & 1.03 & 0.78 & 0.68 & 1.00 \\
+dense\_vs\_closed\_book & consensus & 30 & 83.90 & 83.50 & 0.40 & -0.70 & 1.33 & 0.04 & 0.45 & 1.00 \\
+dense\_vs\_closed\_book & ollama:mistral:7b-instruct-v0.3-q4\_K\_M & 30 & 83.90 & 83.50 & 0.40 & -0.70 & 1.33 & 0.04 & 0.45 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Paired significance tests on overall score}
+\label{tab:table5_significance}
+\end{table}
